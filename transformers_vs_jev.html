@@ -935,7 +935,7 @@
       panelRect(x,y,w,34,'#362b1a','#c69b45',6)+centerText(x+w/2,y+22,label,sz,gold,700);
     const plot = (name,content) => `<svg viewBox="0 0 920 355" class="w-full h-full" role="img" aria-label="${escapeText(name)}">${content}</svg>`;
     function specialTokens() {
-      return plot('한 후보를 감싸는 두 특수 토큰. 후보가 길어져도 같은 종료 토큰의 위치를 찾아 문맥 벡터를 읽습니다.',`
+      return plot('Kev는 각 부서 설명의 끝에 같은 기호를 붙이고, 해당 위치에서 부서별 정보를 읽습니다.',`
         ${svgText(22,27,'사람이 적은 후보',16,ink,700)}
         ${panelRect(190,2,708,43)}
         ${centerText(544,30,optionsText[0],18,ink,600)}
@@ -950,17 +950,16 @@
         ${centerText(540,141,'이름과 설명은 여러 토큰으로 나뉩니다',14,muted)}
         ${centerText(812,141,'후보 종료  ·  ID 248050',14,gold,600)}
         <path d="M22 166H898" stroke="#33485f"/>
-        ${svgText(22,196,'경계를 정하는 이유',17,ink,700)}
-        ${svgText(190,196,'설명 길이가 달라도, 어디서 한 후보가 끝나는지 알 수 있습니다.',17,ink,600)}
+        ${svgText(22,196,'종료 기호의 역할',17,ink,700)}
+        ${svgText(190,196,'설명 길이가 달라도 끝에 붙인 기호가 부서별 정보를 읽을 자리를 알려 줍니다.',17,ink,600)}
         ${[1,2].map((d,k)=>{
           const y=215+52*k,w=k?368:241;
           return panelRect(22,y,w,36)+svgText(36,y+24,optionsText[d],15,ink,600)+
-            readChip(w+30,y+1,137,'<|box_end|>')+arrowLine(w+170,607,y+18,gold);
+            readChip(w+30,y+1,137,'<|box_end|>')+arrowLine(w+170,607,y+18,gold)+
+            panelRect(616,y,282,36,'#0a2d2e','#287464',6)+
+            centerText(757,y+24,readouts[0].at[d]+'번에서 '+deptNames[d]+' 정보 읽기',15,'#a7f3d0',700);
         }).join('')}
-        ${panelRect(616,214,282,90,'#0a2d2e','#287464')}
-        ${centerText(757,250,'모델이 문맥을 읽은 뒤',16,'#a7f3d0',600)}
-        ${centerText(757,278,'이 위치에서 후보 정보를 꺼냅니다',15,ink,700)}
-        ${centerText(460,339,'ID는 토큰의 고유 번호입니다. 같은 종료 토큰이 여러 위치에서 같은 번호로 쓰입니다.',15,muted)}
+        ${centerText(460,339,'ID는 기호의 종류를, 위치 번호는 입력에서 그 기호가 놓인 자리를 나타냅니다.',15,muted)}
       `);
     }
 
@@ -1004,41 +1003,6 @@
           '세 후보의 첫 토큰은 ID가 4로 같습니다. 이 토큰의 위치는 각각 16, 28, 37입니다.',
           '영어 지시문은 맞는 후보에는 yes, 나머지에는 no를 표시하라는 뜻입니다.'
         ][m],15,c,600)}`);
-    }
-
-    function contextPrimer() {
-      const drawVector=(x,y,v,color)=>v.map((value,k)=>
-        `<rect x="${x+k*18}" y="${y}" rx="3.5" width="15" height="23" fill="${color}" opacity="${value}"/>`).join('');
-      const a=[.34,.68,.22,.54,.8,.45,.24,.61];
-      const b=[[.85,.28,.46,.24,.74,.55,.95,.42],[.21,.56,.95,.73,.34,.15,.56,.82]];
-      return plot('Kev에서 두 후보 종료 위치의 토큰 ID는 같아도 출력 벡터는 달라집니다.',`
-        ${centerText(128,24,'① 같은 토큰으로 시작',16,gold,700)}
-        ${centerText(462,24,'② 문맥을 반영하며 벡터 갱신',16,'#7dd3fc',700)}
-        ${centerText(796,24,'③ 위치별 벡터 추출',16,'#6ee7b7',700)}
-        ${[0,1].map(d=>{
-          const y=43+126*d;
-          return `${panelRect(16,y,224,112,'#211f21','#7c6437')}
-            ${centerText(128,y+28,'<|box_end|>',16,gold,700)}
-            ${centerText(128,y+52,`ID 248050   ·   위치 ${readouts[0].at[d]}`,14,muted,600)}
-            ${drawVector(58,y+69,a,gold)}
-            ${arrowLine(243,270,y+56)}
-            ${panelRect(274,y,372,112,'#0c2138','#396383')}
-            ${svgText(292,y+31,'문의',14,'#7dd3fc',650)}
-            ${svgText(353,y+31,'같은 주문이 두 번 결제됐습니다.',15,ink,650)}
-            ${svgText(292,y+65,'후보',14,'#7dd3fc',650)}
-            ${svgText(353,y+65,optionsText[d],15,ink,650)}
-            ${svgText(292,y+95,d===0?'첫 번째 후보 설명까지 참조 가능':'첫 번째와 두 번째 후보 설명까지 참조 가능',13.5,muted)}
-            <path d="M586 ${y+26}H601L625 ${y+54}L601 ${y+61}H570" fill="none" stroke="#7dd3fc" stroke-width="1.5"/>
-            <circle cx="625" cy="${y+54}" r="4.5" fill="#7dd3fc"/>
-            ${arrowLine(649,678,y+56,'#6ee7b7')}
-            ${panelRect(681,y,223,112,'#0b2d31','#287769')}
-            ${centerText(792,y+29,`${deptNames[d]}의 벡터  ${vectorName(d)}`,16,'#a7f3d0',700)}
-            ${drawVector(722,y+44,b[d],'#6ee7b7')}
-            ${centerText(792,y+93,`위치 ${readouts[0].at[d]}에서 읽기`,14,ink,600)}`;
-        }).join('')}
-        ${centerText(460,313,'ID는 그대로입니다. 여러 층을 거치는 동안 각 위치의 숫자 배열이 달라집니다.',16.5,ink,700)}
-        ${centerText(460,341,'각 모델은 정해진 위치에서 이 배열을 꺼내 후보별 점수를 계산합니다.',14.5,muted)}
-      `);
     }
 
     // The first two encoders concatenate token IDs. Showing their labels in order
@@ -1105,7 +1069,7 @@
         '문의와 부서 설명을 함께 읽습니다.'
       ][m];
       const outputLabel=[decision?'공통 비교 기준 q':`선택지 벡터를 k${'₁₂₃'[d]}로 변환`,'채점층의 중간 계산 결과','어휘 출력층에서 두 점수 추출'][m];
-      const stage=['Qwen3.5','mmBERT + 질문 유형 + 2개 층','UltraBERT'][m];
+      const stage=['Qwen3.5 · 어텐션','mmBERT + 질문 유형 + 2개 층','UltraBERT'][m];
       return plot(`${focus} 문맥. ${desc} ${token}의 위치 ${r.at[d]}에서 벡터를 읽습니다.`,`
         ${cards}
         ${panelRect(16,160,888,54,'#111e33','#405572')}
@@ -1114,11 +1078,11 @@
         <path d="M${center} 214v10H460v13m-5-6 5 6 5-6" fill="none" stroke="${c}" stroke-width="1.8"/>
         ${panelRect(16,241,277,83,'#0c1d30','#344b64')}
         ${centerText(154,270,stage,14.5,c,700)}
-        ${centerText(154,301,m===0?'왼쪽 문맥을 반영':'양쪽 문맥을 반영',17,ink,650)}
+        ${centerText(154,301,m===0?'그 자리까지의 문맥 반영':'양쪽 문맥을 반영',17,ink,650)}
         ${arrowLine(297,328,282,c)}
         ${panelRect(332,241,256,83,'#0d2531','#327481')}
         ${centerText(460,270,`${focus} 정보 추출`,15,c,700)}
-        ${centerText(460,301,`위치 ${r.at[d]}의 벡터  ${vectorName(d)}`,17,ink,700)}
+        ${centerText(460,301,`${r.at[d]}번의 문맥 벡터  ${vectorName(d)}`,17,ink,700)}
         ${arrowLine(592,623,282,c)}
         ${panelRect(627,241,277,83,'#102338','#344b64')}
         ${centerText(765,270,outputLabel,14.5,c,650)}
@@ -1340,10 +1304,10 @@
         '맨 뒤에 넣은 문의도 각 부서 앞의 마스크에 반영됩니다',
         '각 마스크에서 yes와 no에 점수를 매깁니다'
       ][m],[
-        '각 위치에서는 그 자리까지의 내용만 읽습니다. 48번은 부정거래팀의 설명이 끝나는 위치이고, 49번은 세 부서를 비교할 기준을 만드는 위치입니다.',
+        'Kev는 각 위치에서 그 자리까지 입력된 내용만 참고합니다. 어텐션은 그중 어떤 단어의 정보를 얼마나 반영할지 계산합니다.',
         '각 마스크는 왼쪽의 질문과 오른쪽의 부서 설명, 고객 문의를 함께 읽습니다. 같은 마스크를 넣어도 위치와 주변 단어가 달라 부서마다 다른 선택지 벡터가 나옵니다.',
         '마스크 양쪽에 있는 문의와 부서 설명을 함께 읽습니다. 같은 문의라도 부서의 담당 업무에 따라 yes와 no의 점수가 달라집니다.'
-      ][m],[m===0?'왼쪽 문맥':'양방향 문맥','후보 선택'],()=>contextNote(m),()=>exploreContext(m));
+      ][m],[m===0?'어텐션':'양방향 문맥','후보 선택'],()=>contextNote(m),()=>exploreContext(m));
       const score=step(4,'SCORING',[
         '공통 기준 q를 세 부서의 정보 k와 각각 비교합니다',
         '같은 채점층이 부서마다 점수를 하나씩 계산합니다',
@@ -1478,7 +1442,7 @@
     }
     function contextNote(m) {
       if (m===0) return [
-        '**선택지 벡터**는 부서별 정보를 담은 숫자 배열입니다. 28번에서 결제팀 **h₁**, 36번에서 기술지원팀 **h₂**, 48번에서 부정거래팀 **h₃**를 가져옵니다.',
+        '**문맥 벡터 h**는 각 위치에 반영된 정보를 담은 숫자 배열입니다. 부서 설명 끝에서 읽은 **h₁**(결제팀), **h₂**(기술지원팀), **h₃**(부정거래팀)가 선택지 벡터입니다.',
         '49번 **결정 토큰**에서 가져온 전체 입력 정보 **h_dec**로 공통 기준 **q**를 만듭니다. 세 선택지 벡터는 각각 **k₁, k₂, k₃**로 바꿉니다.'
       ];
       return [hLegend,m===1?
@@ -1706,20 +1670,6 @@
       ],
       [
         [
-          "후보 위치",
-          "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py#L87-L130"
-        ],
-        [
-          "Kev PointerHead",
-          "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py#L205-L223"
-        ],
-        [
-          "어텐션 원리",
-          "https://arxiv.org/pdf/1706.03762#page=4"
-        ]
-      ],
-      [
-        [
           "Kev-4B 모델 카드",
           "https://huggingface.co/jaredpalmer/kev-4b/blob/6cfce5c2fa4b4bd64026336ab649c5ca78857d52/README.md"
         ],
@@ -1758,6 +1708,10 @@
         [
           "Kev-4B",
           "https://huggingface.co/jaredpalmer/kev-4b/blob/6cfce5c2fa4b4bd64026336ab649c5ca78857d52/README.md"
+        ],
+        [
+          "어텐션 원리",
+          "https://arxiv.org/pdf/1706.03762#page=4"
         ]
       ],
       [
@@ -2364,19 +2318,10 @@
         section:'02 SPECIAL TOKENS', shortTitle:'특수 토큰의 역할과 정보를 읽는 위치',
         kicker:'OPEN MODELS  /  SPECIAL TOKENS',
         title:"<strong class='text-sky-300'>특수 토큰</strong>은 후보의 경계와 정보를 읽을 위치를 알려 줍니다",
-        subtitle:'특수 토큰은 입력을 구성하는 프로그램이 특정 역할을 위해 넣는 기호입니다. Kev는 각 후보의 시작과 끝에 기호를 하나씩 넣고, 종료 기호에서 후보 정보를 읽습니다.',
+        subtitle:'특수 토큰은 프로그램이 특정한 역할을 위해 입력에 넣는 기호입니다. Kev는 각 부서의 설명이 끝나는 자리를 표시하고, 문맥을 읽은 뒤 그 자리에서 부서별 정보를 가져옵니다.',
         tags:['입력 구성','후보 경계','정보 추출'],
-        note:'여기서는 입력에서 맡는 역할을 기준으로 설명합니다. <|box_end|>는 여러 글자로 보이지만 Kev에는 토큰 한 개로 들어갑니다.',
+        note:'**<|box_end|>**는 여러 글자로 보이지만 하나의 토큰입니다. 이 예시에서 두 부서의 종료 기호는 ID가 248050으로 같고, 위치는 36번과 48번입니다.',
         renderVisual:specialTokens
-      },
-      {
-        section:'02 CONTEXT',shortTitle:'같은 토큰에 서로 다른 문맥이 담기는 과정',
-        kicker:'OPEN MODELS  /  CONTEXT',
-        title:"같은 특수 토큰도 <strong class='text-sky-300'>문맥에 따라 다른 정보</strong>를 담습니다",
-        subtitle:'모델은 각 토큰을 숫자 배열인 벡터로 바꿉니다. 어텐션은 다른 위치의 정보를 얼마나 반영할지 계산합니다. 같은 토큰도 위치별로 참조하는 문맥이 달라지면 서로 다른 벡터가 됩니다.',
-        tags:['어텐션','문맥 벡터'],
-        note:'**h**는 한 위치의 문맥을 담은 숫자 배열입니다. **h₁**은 첫 후보, **h₂**는 두 번째 후보에서 읽은 배열입니다. 칸의 색은 값의 차이를 보여 주는 예시입니다.',
-        renderVisual:contextPrimer
       },
       {
         section: "02 KEV",
@@ -2482,7 +2427,7 @@
         tags:['채점 방식','정확도'],
         note:[
           '**%p**는 두 정확도를 뺀 퍼센트포인트입니다. 각 수치는 논문에서 같은 방식으로 여러 차례 학습한 결과의 평균입니다.',
-          '세 번째 행은 20장의 방식으로 학습한 결과입니다. 같은 점수에 두 확률 변환을 적용하면 1위는 그대로입니다. 이 실험은 학습 과정부터 달리했습니다.'
+          '세 번째 행은 앞장에서 설명한 방식으로 학습한 결과입니다. 같은 점수에 두 확률 변환을 적용하면 1위는 그대로입니다. 이 실험은 학습 과정부터 달리했습니다.'
         ],
         renderVisual:trainingResults
       },
