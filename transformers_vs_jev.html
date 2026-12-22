@@ -94,7 +94,7 @@
     .mini-control:hover,.panel-nav button:hover { background:#213149; color:#fff }
     .panel-nav button[aria-pressed=true] {color:#6ee7b7; background:#062f2c; border-color:#059669}
     #slideCard {min-width:0}
-    #slideCard h1,#slideCard p,.family-row {word-break:keep-all;overflow-wrap:anywhere}
+    #slideCard h1,#slideCard p {word-break:keep-all;overflow-wrap:anywhere}
     .canvas-wrap {display:flex;align-items:center;flex:1;min-height:0;padding-top:12px}
     .canvas-body {width:100%;height:100%;max-height:410px;display:flex;align-items:center;justify-content:center;min-width:0}
     .canvas-body svg {min-height:0}
@@ -113,12 +113,7 @@
     @media (max-width:760px) {.token-input,.token-input code {font-size:13px}.token-input code {padding:10px}}
     @media (min-width:1024px) and (max-height:810px) {.token-input code {font-size:14px;margin:6px 0;padding:10px;line-height:1.45}}
     .panel-view>:first-child {margin-block:auto}
-    .family-list {display:grid;gap:6px;height:100%;grid-template-rows:repeat(5,minmax(52px,1fr));font-size:clamp(12px,1.06vw,14px)}
-    .family-row {background:#0b0f17;border:1px solid #253349;display:grid;grid-template-columns:1fr 1.75fr 1.55fr;align-items:center;gap:12px;border-radius:9px;padding:6px 16px;color:#e5e7eb}
-    .family-row small {display:block;font-size:11px;color:#9ca3af}
-    .family-row>span:last-child {color:#bfccd9}
     .model-link {color:#6ee7b7;font-weight:700;text-align:left}
-    .family-row:nth-child(even) .model-link {color:#7dd3fc}
     .study,.normalization {font-size:14px;line-height:1.5;color:#cbd5e1}
     .study p,.normalization p {margin-top:12px;font-size:13px;color:#b1bece}
     .evidence {width:100%;font-variant-numeric:tabular-nums;background:#0b0f17;border:1px solid #253349}
@@ -158,14 +153,12 @@
       #slideCard h1 {font-size:24px}
       .panel-set {gap:6px}
       .study {font-size:13px}
-      .family-row {padding-block:3px}
     }
     @media(max-width:1023px) {
       #slideCard {max-height:none;min-height:560px;padding:20px;overflow:visible}
       .canvas-body {max-height:none;min-height:360px}
       .canvas-wrap {align-items:stretch}
       .panel-view {overflow:visible;scrollbar-gutter:auto}
-      .family-row {grid-template-columns:1fr 1.4fr 1.4fr}
       .panel-view>svg {flex:auto}
       .study,.normalization {font-size:12px}
 
@@ -186,10 +179,7 @@
       .canvas-body .mb-1 {flex-wrap:wrap;justify-content:center}
       .canvas-body .mb-1 span {display:none}
       .canvas-body .mb-1 button {padding:5px 7px;font-size:11px}
-      .family-row,.api-grid,.catalog-results article {grid-template-columns:1fr;gap:6px}
-      .family-row {padding:12px;font-size:13px}
-      .family-list {height:auto;grid-template-rows:none}
-      .family-row small {display:inline-block;margin-right:10px}
+      .api-grid,.catalog-results article {grid-template-columns:1fr;gap:6px}
       .evidence th,.evidence td {padding:7px 4px;font-size:11px}
       .study th:nth-child(2) {width:28%}
       .bar-cell {gap:2px}
@@ -282,37 +272,20 @@
     .term-note>div+div {margin-top:2px}
     .chapter .cover-definition {font-size:1.17cqw;line-height:1.6;color:#acc3d9;margin-top:2.4cqw;max-width:36em}
     .comparison-options {align-items:center}
-    .comparison-options span {font-weight:600;font-size:13px;color:#b7cde6;margin-right:6px}
-    .shortlist {font-size:14px;display:grid;gap:9px;color:#ced9e7}
-    .shortlist-focus {color:#e2e8f0;background:#0c192b;border-left:3px solid #38bdf8;border-radius:4px;padding:11px 15px;line-height:1.55;word-break:keep-all}
-    .shortlist-focus b {color:#7dd3fc;margin-right:10px}
-    .shortlist-head,.shortlist-row {display:grid;grid-template-columns:1fr 1.42fr .85fr 1.3fr;gap:14px;align-items:center;padding:12px 18px}
-    .shortlist-head {color:#bae6fd;font-weight:700;padding-block:3px}
-    .shortlist-row {background:#0b0f17;border:1px solid #253349;border-radius:9px;word-break:keep-all}
-    .shortlist-row:nth-child(odd) .model-link {color:#7dd3fc}
-    .shortlist-note {color:#bacbe1;font-size:13px;margin:3px 0}
-    .shortlist-tail {display:flex;gap:12px;align-items:center;justify-content:space-between;color:#e2e8f0;word-break:keep-all}
-    .shortlist-tail button {color:#6ee7b7}
+    .graph-switch {display:flex;gap:6px;padding-left:12px;margin-left:6px;border-left:1px solid #415572}
+    [data-point] {cursor:pointer;outline:none}
+    [data-point] .point-ring {stroke-opacity:0}
+    [data-point][aria-pressed=true] .point-ring,[data-point]:focus-visible .point-ring {stroke-opacity:1}
+    [data-point] text {paint-order:stroke;stroke:#0b1324;stroke-width:3px;pointer-events:none}
+    @media(max-width:760px) {.graph-switch {padding:0;margin:0;border:0}}
     @media(max-height:810px) and (min-width:1024px) {
       .term-note {margin-top:4px;font-size:13px}
-      .shortlist {font-size:13px;gap:6px}
-      .shortlist-row {padding-block:9px}
     }
     @media(max-width:1023px) and (orientation:portrait) {
       .chapter .cover-definition {font-size:3.1cqw;margin-top:3.2cqw}
     }
-    @media(min-width:1024px) {
-      .presenting .shortlist {font-size:16px;gap:14px}
-      .presenting .shortlist-row {padding-block:18px}
-      .presenting .shortlist-note {font-size:14px}
-    }
     @media(max-width:760px) and (orientation:portrait) {
       .term-note {font-size:12.5px}
-      .comparison-options span {width:100%;text-align:center}
-      .shortlist {font-size:13px}
-      .shortlist-head {display:none}
-      .shortlist-row {grid-template-columns:1fr 1fr;gap:6px;padding:10px}
-      .shortlist-tail {flex-direction:column;align-items:flex-start;gap:8px}
     }
 
     /* Fullscreen has a single slide surface. The toolbar floats over it on demand. */
@@ -367,9 +340,6 @@
       .presenting .canvas-body svg {min-height:0}
       .presenting #slideCard .zoom-figure {display:none}
       .presenting .panel-view {overflow:auto}
-      .presenting .family-list {height:100%;grid-template-rows:repeat(5,minmax(52px,1fr))}
-      .presenting .family-row {grid-template-columns:1fr 1.75fr 1.55fr;padding:6px 16px}
-      .presenting .family-row small {display:block}
       .presenting .api-grid {grid-template-columns:1fr 1fr}
 
 
@@ -634,11 +604,10 @@
     };
 
     // Panels share slide navigation and keep their selection when revisited.
-    const selectedTab = {backbone:0, families:0, kev:0, laya:0, ultra:0, context0:0, context1:0, context2:0, layout0:0, layout1:0, layout2:0};
+    const selectedTab = {backbone:0, handoff:0, kev:0, laya:0, ultra:0, context0:0, context1:0, context2:0, layout0:0, layout1:0, layout2:0};
     function tabbed(group, labels, views) {
       const selected = selectedTab[group];
-      const back=group==="families"?`<button type="button" data-result="chart">← 성능 비교</button>`:"";
-      const tabs = back+labels.map((label,i) => `<button data-panel="${group}" data-index="${i}" aria-pressed="${selected===i}">${label}</button>`).join('');
+      const tabs = labels.map((label,i) => `<button data-panel="${group}" data-index="${i}" aria-pressed="${selected===i}">${label}</button>`).join('');
       return `<div class="panel-set"><div class="panel-nav">${tabs}</div><div class="panel-view">${views[selected]}</div></div>`;
     }
 
@@ -737,84 +706,9 @@
         </svg>`;
     }
 
-    // Model links use the exact repository ID from the catalogue.
-    const families = [
-      ['후보 채점', [
-        ['포인터', 'Kev · JevAny', 'jaredpalmer/kev-4b', '결정 위치와 후보 끝에서 읽은 벡터를 비교합니다.', '후보와 함께 입력 길이가 늘어납니다.'],
-        ['독립 채점', 'Open-Jev · Zefan Cai', 'ZefanCai/Open-Jev-9B', '각 후보의 벡터를 점수 하나로 바꿉니다.', '후보별 계산 비용을 확인합니다.'],
-        ['어휘 로짓', 'JevK5 · Mapika', 'alibiserikbay/JevK5', '각 후보를 나타내는 토큰의 점수를 읽습니다.', 'JevK5는 16개 초과 시 반복 판독합니다.'],
-        ['고정 투영', 'AutoTrust · JEV', 'autotrust/AutoTrust-Decider-Mini-9B', '정해진 개수의 점수 중 실제 후보에 해당하는 값만 읽습니다.', '한 번에 채점할 수 있는 후보 수가 정해집니다.'],
-        ['번호 트라이', 'LLM-as-Jev', 'Athekunal/llm-jev-qwen3-4b', '후보 번호의 공통 토큰 경로를 공유합니다.', '여러 토큰으로 된 번호도 채점합니다.']
-      ]],
-      ['인코더와 유사도', [
-        ['마커 + MLP', 'Laya · Von', 'convaiinnovations/laya', '선택지 앞 마커의 표현을 학습한 층으로 채점합니다.', 'Laya는 유형 임베딩도 더합니다.'],
-        ['어휘 판독', 'UltraBERT-JEV', 'Athekunal/ultrabert-jev-380m-sigmoid-norm', '마스크 위치의 yes 또는 yes−no를 사용합니다.', '정규화에 따라 분포가 달라집니다.'],
-        ['이중 인코더', 'jevhome-E', 'jevhome/jevhome-E', '상태와 후보를 분리해 인코딩합니다.', '후보 표현의 재사용을 검토합니다.'],
-        ['교차 인코더', 'jevhome Ettin', 'jevhome/jevhome-ettin-1b', '상태와 후보를 함께 읽어 상호작용을 반영합니다.', '입력이 바뀌면 함께 다시 계산합니다.'],
-        ['대조 학습', 'CLM-8B', 'Contrastive-LM/CLM-v0.1-8B', '고정 Qwen3-8B 위에 상태·행동 투영을 학습합니다.', '공개 헤드 외에 백본이 필요합니다.']
-      ]],
-      ['질문과 문맥', [
-        ['분기 분리', 'Kev', 'jaredpalmer/kev-9b', '백본에 따라 인과 마스크 또는 질문별 행을 씁니다.', '서빙 시 공통 접두사를 재사용합니다.'],
-        ['공동 판독', 'Clef · Clef-2', 'Cloudflare/clef', '여러 질문의 후보를 한 헤드에서 함께 채점합니다.', '질문 추가·삭제의 영향을 시험합니다.'],
-        ['양방향', 'd3 · pplx-decider', 'vllm-sr/d3', 'Qwen 기반 모델도 문맥 양쪽을 볼 수 있습니다.', '인과적 KV 재사용을 전제할 수 없습니다.'],
-        ['양방향', 'Nemotron Decision', 'nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16', 'Ministral 3 기반의 양방향 어텐션을 사용합니다.', 'BF16과 NVFP4의 측정치를 구분합니다.'],
-        ['질문별 실행', 'GLiDE 0.4B', 'fastino/GLiDE-0.4B', '질문별 입력을 마이크로배치로 묶습니다.', 'API 호출 수와 모델 실행 수를 구분합니다.']
-      ]],
-      ['후보 수와 추가 연산', [
-        ['포인터', 'JevAny Pointer', 'SimpleJev/JevAny-Qwen3.5-4B-LoRA', '후보 위치를 가리켜 문맥 한도 안에서 최대 4,096개를 다룹니다.', '긴 후보는 문맥 한도에 먼저 닿습니다.'],
-        ['토큰 판독', 'JevAny Direct', 'SimpleJev/JevAny-Qwen3.5-4B-Direct-Token-LoRA', '같은 Qwen3.5-4B에서 후보 토큰을 직접 읽습니다.', '이 판본은 최대 255개를 지원합니다.'],
-        ['인코더', 'Julia-1', 'SupersonicLabs/Julia-1', 'mmBERT-small과 학습한 헤드로 2~20개를 한 번에 비교합니다.', '20개를 넘는 문제는 별도 처리가 필요합니다.'],
-        ['질문별 실행', 'OpenJev 2', 'openjev/OpenJev-2', '질문마다 한 번씩 모델을 실행합니다.', '질문 수에 따른 처리량을 측정합니다.'],
-        ['적응형 추론', 'AnyJev · Tacit', 'morriszjm/Tacit-4B', '기본은 결정당 한 번 실행하고 적응형 설정에서 일부를 재검토합니다.', '추가 추론 비율과 지연을 함께 기록합니다.']
-      ]],
-      ['한국어와 멀티모달', [
-        ['한국어·이미지', 'Kanana-2-v-decide', 'kakaocorp/kanana-2-v-decide-3b-2611', '상태·질문과 후보 임베딩의 코사인 유사도를 씁니다.', '한국어·영어 후보 표현을 비교합니다.'],
-        ['한국어 특화', 'K-Decision v2', 'onyul-ai/K-Decision-9B-v2', 'Qwen3.5-9B 기반의 한국어 결정 모델입니다.', '학습에 쓴 평가와 외부 평가를 구분합니다.'],
-        ['다국어', 'Laya multilingual', 'convaiinnovations/laya-multilingual', 'mmBERT-base를 사용하는 약 322M 판본입니다.', '언어별 잘림과 보정 오차를 측정합니다.'],
-        ['이미지·영상', 'Valen · OneJev · d1', 'Valen-Team/Valen-Decision-1.5-4B', '영상과 텍스트의 정보를 함께 판단에 씁니다.', '버전별 입력 형식과 Box 지원을 구분합니다.'],
-        ['오디오', 'Qwen Audio Jev', 'FunAudioLLM/Qwen-Audio-3.1-Jev', '오디오와 질문을 받아 구조화된 답을 반환합니다.', '비상업·동일조건변경허락 표기가 있습니다.']
-      ]],
-      ['배포와 라이선스', [
-        ['어댑터', 'Open-Jev-9B', 'ZefanCai/Open-Jev-9B', 'ZefanCai는 LoRA와 헤드를 배포합니다.', 'Apache-2.0 · 기반 모델 별도'],
-        ['동명 주의', 'OpenJev 2', 'openjev/OpenJev-2', 'openjev 조직의 별도 Qwen4 MoE 모델입니다.', 'CC BY-NC 4.0 · 비상업 조건'],
-        ['버전 주의', 'Bespoke Nimble', 'bespokelabs/Bespoke-Nimble-9B-v3', '초기 9B는 Apache-2.0으로 배포됐습니다.', '9B-v3와 v4-max는 CC BY-NC 4.0'],
-        ['개별 약관', 'Liquid d1', 'LiquidAI/d1-2B', 'd1은 LFM 약관을, Kanana는 별도 약관을 씁니다.', '적용 버전의 이용 조건을 확인합니다.'],
-        ['학습·서빙', 'Unsloth · vLLM', '', 'FastDecisionModel은 로더이며 vLLM은 서빙 도구입니다.', '도구와 가중치의 라이선스를 구분합니다.']
-      ]]
-    ];
-    const linkedVariants = {
-      'Kev · JevAny': ['SimpleJev/JevAny-Qwen3.5-4B-LoRA'],
-      'JevK5 · Mapika': ['Mapika/decider-4b'],
-      'Laya · Von': ['wfzyx/von'],
-      'Clef · Clef-2': ['Cloudflare/clef-2'],
-      'd3 · pplx-decider': ['perplexity-ai/pplx-decider-v1.3'],
-      'Valen · OneJev · d1': ['OmniJev/OneJev1.6-0.8B','LiquidAI/d1-2B']
-    };
-    function modelButtons(name,id) {
-      if (!id) return `<b>${name}</b>`;
-      const ids = [id,...(linkedVariants[name] || [])];
-      const labels = linkedVariants[name] ? name.split(' · ') : [name];
-      return labels.map((label,i)=>`<button class="model-link" data-model="${ids[i]}">${label} ↗</button>`).join(' ');
-    }
-    function renderFamilies() {
-      return tabbed('families', families.map(f=>f[0]), families.map(([,rows]) => `
-        <div class="family-list">
-          ${rows.map(([type,name,id,mechanism,limit])=>`
-            <div class="family-row"><div><small>${type}</small>
-            ${modelButtons(name,id)}</div>
-            <span>${mechanism}</span><span>${limit}</span></div>`).join('')}
-        </div>`));
-    }
-
     // Shared input, independent tokenizers and readouts. Only the worked examples use invented scores.
     const backboneNote = '백본(Backbone)은 문의·질문·후보를 읽고 각 토큰의 문맥을 숫자 배열로 담아내는 모델 본체입니다.';
-    const examples = [
-      {pieces:[['결제','팀'],['기술','지원','팀'],['부','정','거래','팀']]},
-      {pieces:[['결','제','팀'],['기술','지','원','팀'],['부','정','거','래','팀']]},
-      {counts:[9,15,15]}
-    ];
     const deptNames = departments.map(d=>d.tokens.join(''));
-    let inspectDept = 0;
     let comparisonView = 'chart';
     const svgText = (x,y,value,size=15,fill='#e2e8f0',weight=500,anchor='start') =>
       `<text x="${x}" y="${y}" fill="${fill}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${escapeText(value)}</text>`;
@@ -1161,33 +1055,6 @@
       `);
     }
 
-    function architectureChart(d) {
-      const counts=examples.map(m=>m.pieces?m.pieces[d].length:m.counts[d]);
-      return plot(`${optionsText[d]}을 입력할 때 세 모델이 문맥을 모으는 위치와 채점 방식`,`
-        ${svgText(18,24,'같은 문의',14,'#7dd3fc',700)}
-        ${svgText(107,24,inquiry,16,ink,650)}
-        ${svgText(464,24,'같은 후보',14,'#7dd3fc',700)}
-        ${svgText(555,24,optionsText[d],16,ink,650)}
-        <path d="M16 40H904" stroke="#32475f"/>
-        ${['모델','후보에서 읽는 위치','반영하는 문맥','점수와 확률 계산'].map((s,i)=>centerText([92,310,549,790][i],66,s,14,muted,700)).join('')}
-        ${readouts.map((r,m)=>{
-          const y=80+90*m,c=modelColors[m],markX=m===0?303:181;
-          return `${panelRect(12,y,896,79,'#0b192b','#30445f',10)}
-            ${centerText(92,y+32,profiles[m].name,16,c,750)}
-            ${centerText(92,y+56,`이름 ${counts[m]}토큰`,13,muted,550)}
-            ${readChip(markX,y+10,129,r.token,14)}
-            ${centerText(m===0?236:371,y+32,deptNames[d]+' …',14,ink,650)}
-            ${centerText(306,y+64,`${m===0?'설명 뒤':'이름 앞'}   ·   위치 ${r.at[d]}에서 벡터 추출`,13.5,gold,600)}
-            ${arrowLine(436,456,y+39,c)}
-            ${centerText(553,y+32,['왼쪽에서만 →','→ 양쪽에서 ←','→ 양쪽에서 ←'][m],15,c,650)}
-            ${centerText(553,y+56,['문의부터 이 후보까지','질문 · 후보들 · 문의','문의 · 지시 · 후보들'][m],14,ink,600)}
-            ${arrowLine(651,671,y+39,c)}
-            ${m===0?centerText(789,y+19,'<|fim_suffix|> → 공통 기준 q',13,gold,650):''}
-            ${centerText(789,y+(m===0?40:31),['부서별 k와 공통 기준 q의 내적','같은 채점층으로 부서별 채점','yes 점수 − no 점수'][m],15,ink,650)}
-            ${centerText(789,y+(m===0?64:57),['크기·온도 조정 → 소프트맥스','세 점수 → 소프트맥스','시그모이드 → 합으로 나눔'][m],13.5,c,600)}`;
-        }).join('')}
-      `);
-    }
     // The paper reports means over training runs. These are not checkpoint scores.
     function trainingResults() {
       const rows=[
@@ -1219,33 +1086,27 @@
     }
 
     // Keep public measurements separate from the illustrative scoring examples.
-    function benchmarkResults(support) {
+    function benchmarkResults() {
       const [kev,laya]=modelColors;
-      const rows=support?[
-        ['영어 문의','정답 수',[19,19],24,' / 24','두 모델 동률'],
-        ['일본어 문의','정답 수',[18,18],24,' / 24','두 모델 동률'],
-        ['영어 응답 시간','중앙값 · 짧을수록 빠름',[460,20],500,' ms','Laya가 440 ms 짧음'],
-        ['일본어 응답 시간','중앙값 · 짧을수록 빠름',[465,20],500,' ms','Laya가 445 ms 짧음']
-      ]:[
+      const rows=[
         ['평균 정확도','높을수록 좋음',[74.5,57.9],100,'%','Kev가 16.6%p 높음'],
         ['응답 시간 중앙값','짧을수록 빠름',[187,15],200,' ms','Laya가 약 92% 짧음'],
         ['예측 확률의 오차','작을수록 좋음',[6.2,15.5],20,'%p','Kev가 9.3%p 작음']
       ];
-      const label=support?'가상 고객 문의를 세 팀 중 한 곳으로 배정  ·  언어별 24건':'공개 평가 13개 데이터셋  ·  3,880문항  ·  RTX 5090';
-      const summary=support?'같은 수의 문의를 맞혔지만, 두 언어 모두 Laya의 응답 시간이 더 짧았습니다.':
-        'Kev의 예측 확률이 실제 정답률에 더 가까웠습니다. 응답 시간 중앙값은 Laya가 172 ms 짧았습니다.';
+      const label='공개 평가 13개 데이터셋  ·  3,880문항  ·  RTX 5090';
+      const summary='Kev의 예측 확률이 실제 정답률에 더 가까웠습니다. 응답 시간 중앙값은 Laya가 172 ms 짧았습니다.';
       return plot(label+'. '+rows.map(([name,,values,,unit])=>name+' Kev-4B '+values[0]+unit+', Laya '+values[1]+unit).join('. '),`
         ${svgText(20,24,label,15,ink,650)}
         ${[kev,laya].map((color,i)=>`<circle cx="${599+i*174}" cy="19" r="5" fill="${color}"/>
           ${svgText(612+i*174,24,i?'Laya · 322M':'Kev-4B',15,color,700)}`).join('')}
         <path d="M14 40H906M14 297H906" stroke="#374861"/>
         ${rows.map(([metric,hint,values,max,unit,delta],i)=>{
-          const h=support?63:84, y=43+h*i+h/2;
+          const h=84, y=43+h*i+h/2;
           return `${i?`<path d="M14 ${y-h/2}H906" stroke="#25354b"/>`:''}
             ${svgText(21,y-4,metric,16,ink,700)}
             ${svgText(21,y+17,hint,13.5,muted,500)}
             ${values.map((v,j)=>{
-              const dy=y+(j?1:-1)*(support?12:15),color=j?laya:kev;
+              const dy=y+(j?1:-1)*15,color=j?laya:kev;
               return `${svgText(273,dy+5,j?'Laya':'Kev-4B',14,color,650,'end')}
                 <rect x="290" y="${dy-6}" width="300" height="12" rx="5" fill="#203049"/>
                 <rect x="290" y="${dy-6}" width="${v/max*300}" height="12" rx="5" fill="${color}"/>
@@ -1257,23 +1118,213 @@
       `);
     }
 
-    const resultTabs=['공개 평가 3,880문항','고객 문의 24건','구조 다시 보기','언어와 배포 조건'];
+    function threeModels() {
+      const rows=[
+        ['기반 모델','Qwen3.5','mmBERT','UltraBERT'],
+        ['모델 크기','약 40억 개','약 3억 2,200만 개','약 3억 8,000만 개'],
+        ['부서 정보 위치','각 부서 설명 끝','각 부서 이름 앞','각 부서 이름 앞'],
+        ['점수 계산','전체 입력과 각 부서 비교','같은 채점층으로 각각 평가','yes 점수 − no 점수']
+      ];
+      const col=i=>270+251*i;
+      return plot('Kev와 Laya는 Ollaya의 동일 평가 결과이며 UltraBERT-JEV는 별도 연구 결과입니다.',`
+        ${profiles.map(({name},i)=>centerText(col(i),27,i?name:'Kev-4B',20,modelColors[i],750)).join('')}
+        ${rows.map(([label,...values],r)=>`
+          <path d="M14 ${44+43*r}H906" stroke="#2b3d55"/>
+          ${svgText(21,72+43*r,label,15,muted,600)}
+          ${values.map((v,i)=>centerText(col(i),72+r*43,v,16,ink,600)).join('')}`).join('')}
+        ${svgText(21,251,'평가 문항',15,muted,600)}
+        ${svgText(21,292,'평균 정확도',15,muted,600)}
+        ${panelRect(145,222,498,87,'#0c2031','#315972')}
+        ${panelRect(653,222,249,87,'#1c1d35','#514b7c')}
+        ${centerText(394,249,'Ollaya  ·  같은 3,880문항',15,'#bae6fd',650)}
+        ${centerText(777,249,'논문  ·  별도 5,015문항',15,'#ddd6fe',650)}
+        ${['74.5%','57.9%','72.1%'].map((v,i)=>centerText(col(i),292,v,26,modelColors[i],750)).join('')}
+        ${centerText(460,341,'두 평가의 문제가 달라 세 모델의 정확도 순위를 매길 수 없습니다.',16,gold,650)}
+      `);
+    }
+
+    // Selected JevBench v1.8.55 rows, 2026-12-22. Use the published adjusted
+    // median directly. Columns: name, label, Capability, ms, USD/1k, hosted.
+    const decisionData=[
+      ["Jev 1.16.0", "Jev 1.16", 89.4, 155.51, 0.044252, true],
+      ["Jev 1.13.0", "Jev 1.13", 77.1, 242.9, 0.032275, true],
+      ["H2O-Lightning 31B v1.3.4", "H2O 31B", 87.9, 254.07, 0.021226, false],
+      ["Strands Decider v2 31B", "", 90.4, 371.52, 0.024895, false],
+      ["MetaDecision 31B Rain", "MetaDecision", 88.3, 729.25, 0.031722, false],
+      ["Starlord 4B v2.4", "", 81.0, 220.42, 0.009363, false],
+      ["Strands Decider v2 E2B", "Strands E2B", 60.7, 191.66, 0.002516, false],
+      ["Kev 27B", "", 78.9, 524.46, 0.028919, false],
+      ["Kev 4B 연구용 사전판", "Kev 4B*", 44.0, 294.5, 0.005457, false],
+      ["Kev 0.6B 연구용 사전판", "", 36.9, 263.18, 0.003362, false],
+      ["Laya", "Laya", 17.0, 953.68, 0.003934, false],
+      ["Jev Local", "Jev Local", 57.5, 1092.43, 0.00519, false]
+    ];
+    let axis='time', highlighted=0;
+    const pointColor=i=>decisionData[i][5]?'#6ee7b7':i===8||i===10?gold:'#7dd3fc';
+    function pointInfo(i){
+      const [name,,score,ms,usd,hosted]=decisionData[i];
+      return [
+        [name,pointColor(i),18], [hosted?'서비스 호출 실측 · 공개 요금':'직접 실행 · 시간과 비용 추정',muted,14],
+        ['종합 성능',muted,15],[score.toFixed(1)+'점',ink,23],
+        ['응답 시간 중앙값',muted,15],[Math.round(ms).toLocaleString('ko-KR')+' ms',axis==='time'?pointColor(i):ink,23],
+        ['1,000건당 비용',muted,15],['$'+usd.toFixed(4),axis==='cost'?pointColor(i):ink,23]
+      ];
+    }
+    function decisionChart(){
+      const time=axis==='time', ticks=time?[1200,600,300,150]:[64,32,16,8,4,2];
+      const x=v=>58+512*Math.log2(ticks[0]/v)/(ticks.length-1);
+      const y=v=>293-2.53*v;
+      const labels=time?{0:[-12,-9],2:[-9,-15],4:[0,-13],6:[0,26],8:[0,-14],10:[29,-14],11:[41,-14]}:
+        {0:[-9,29],2:[57,5],4:[-5,-19],6:[0,-14],8:[-12,25],10:[0,-14],11:[-22,-14]};
+      return `<svg viewBox="0 0 920 355" class="w-full h-full" role="group" aria-label="결정 모델 12종의 종합 성능과 ${time?'응답 시간':'비용'}">
+        ${svgText(15,21,'종합 성능 ↑',14,muted,700)}
+        ${svgText(586,21,'JevBench  v1.8.55   /   2026.12.22',14,muted,600,'end')}
+        ${[0,20,40,60,80,100].map(v=>`<path d="M58 ${y(v)}H570" stroke="#304158"/>${svgText(46,y(v)+5,String(v),13.5,muted,550,'end')}`).join('')}
+        ${ticks.map(v=>`<path d="M${x(v)} 40V293" stroke="#394b63" stroke-dasharray="3 5"/>${centerText(x(v),314,time?String(v):'$'+(v/1000).toFixed(3),13.5,muted,550)}`).join('')}
+        ${centerText(314,343,time?'응답 시간 중앙값 (ms)   →   오른쪽일수록 빠름':'1,000건당 비용 (달러)   →   오른쪽일수록 저렴',15,'#bae6fd',650)}
+        ${decisionData.map(([,label,score,ms,usd],i)=>{
+          const cx=x(time?ms:1000*usd),cy=y(score),color=pointColor(i),offset=labels[i];
+          return `<g data-point="${i}" role="button" aria-pressed="${i===highlighted}" tabindex="0"
+            aria-label="${escapeText(pointInfo(i).map(r=>r[0]).join(' '))}" transform="translate(${cx} ${cy})">
+            <circle class="point-ring" r="11" stroke="${color}" fill="transparent" stroke-width="1.6"/>
+            <circle r="6.8" fill="${color}" stroke="#0b1220" stroke-width="1.6"/>
+            ${offset?svgText(offset[0],offset[1],label,14,color,700,i===0&&time?'end':'middle'):''}
+          </g>`;
+        }).join('')}
+        ${panelRect(618,10,292,300)}
+        <g data-detail aria-live="polite">${pointDetail()}</g>
+        ${centerText(764,340,'점에 마우스를 올리거나 눌러 보세요.',14,muted,550)}
+      </svg>`;
+    }
+    function pointDetail(){
+      return pointInfo(highlighted).map(([t,c,s],i)=>centerText(764,[42,65,107,136,179,208,251,280][i],t,s,c,650)).join('')+
+        '<path d="M638 81H890" stroke="#304158"/>';
+    }
+    function showPoint(root){
+      const detail=root.querySelector('#slideCard [data-detail]');
+      if(!detail)return;
+      detail.innerHTML=pointDetail();
+      root.querySelectorAll('#slideCard [data-point]').forEach(g=>g.setAttribute('aria-pressed',String(Number(g.dataset.point)===highlighted)));
+    }
+    function pointEvent(e){
+      const point=e.target.closest('#slideCard [data-point]');
+      if(!point)return;
+      if(e.type==='keydown'){
+        if(!['Enter',' '].includes(e.key))return;
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      if(highlighted===Number(point.dataset.point))return;
+      highlighted=Number(point.dataset.point);
+      showPoint(document);
+    }
+    function bindPoints(root){
+      for(const type of ['pointerover','click','focusin','keydown'])root.addEventListener(type,pointEvent);
+    }
+    const resultTabs=['공개 평가 3,880문항','세 모델 비교','결정 모델 성능 그래프'];
     function compareDepartments(){
-      if(comparisonView==='catalog')return renderFamilies();
-      const views={chart:()=>benchmarkResults(false),support:()=>benchmarkResults(true),
-        structure:()=>architectureChart(inspectDept),deployment:shortlist};
+      const views={chart:benchmarkResults,models:threeModels,scatter:decisionChart};
       const buttons=Object.keys(views).map((id,i)=>
         `<button type="button" data-result="${id}" aria-pressed="${comparisonView===id}">${resultTabs[i]}</button>`).join('');
-      const swap=comparisonView==='structure'?`<div class="panel-nav comparison-options" role="group" aria-label="비교할 부서">
-          ${deptNames.map((name,i)=>`<button type="button" data-dept="${i}" aria-pressed="${i===inspectDept}">${name}</button>`).join('')}
-        </div>`:'';
+      const axes=comparisonView!=='scatter'?'':`<span class="graph-switch" role="group" aria-label="가로축">
+        <button data-axis="time" aria-pressed="${axis==='time'}">응답 시간</button>
+        <button data-axis="cost" aria-pressed="${axis==='cost'}">비용</button></span>`;
       return `<div class="panel-set">
-        <div class="panel-nav comparison-options" role="group" aria-label="공개 실험과 모델 정보">
-          ${buttons}<button type="button" data-families>다른 공개 모델 보기</button>
-        </div>
-        ${swap}
-        <div class="panel-view" aria-live="polite">${views[comparisonView]()}</div>
+        <div class="panel-nav comparison-options" role="group" aria-label="공개 실험과 모델 정보">${buttons}${axes}</div>
+        <div class="panel-view">${views[comparisonView]()}</div>
       </div>`;
+    }
+
+    // Results refer to the scoped step in each case. Units differ across studies.
+    function caseMetrics(before,rows){
+      return `<path d="M12 151H908M12 190H908M12 243H908M12 296H908" stroke="#31435a"/>
+        ${svgText(25,178,'비교 항목',15,muted,650)}
+        ${centerText(397,178,before,15,'#7dd3fc',650)}
+        ${centerText(609,178,'Jev 적용',15,'#6ee7b7',700)}
+        ${centerText(806,178,'변화',15,muted,650)}
+        ${rows.map(([label,old,value,delta],i)=>{
+          const y=224+53*i;
+          return svgText(25,y,label,16,ink,600)+centerText(397,y,old,18,'#bae6fd',650)+
+            centerText(609,y,value,20,'#6ee7b7',750)+centerText(806,y,delta,17,ink,650);
+        }).join('')}`;
+    }
+    function caseStep(x,y,w,h,label,caption,c='#7dd3fc'){
+      return panelRect(x,y,w,h,c===modelColors[1]?'#082927':'#0c1b2e',c===modelColors[1]?'#257960':'#335372')+
+        centerText(x+w/2,y+h/2-6,label,18,c,700)+centerText(x+w/2,y+h/2+21,caption,15,ink,550);
+    }
+    function relayCase(){
+      return plot('Relay의 WhatsApp 문의 분류. 월 5만 건 기준 Bedrock 호출 약 75% 감소. 10만 건의 분류 비용 추정치는 450달러에서 0.84달러로 감소.',`
+        ${caseStep(15,26,188,91,'WhatsApp','학부모의 교재 문의')}
+        ${arrowLine(208,249,72)}
+        ${caseStep(256,26,226,91,'Jev 1.13','문의 의도 11가지 중 선택','#6ee7b7')}
+        <path d="M482 72H522V37H552M522 72V107H552" fill="none" stroke="#5c91b5" stroke-width="2"/>
+        ${[0,1].map(i=>{
+          const y=37+70*i,c=i?'#7dd3fc':'#6ee7b7';
+          return arrowLine(546,565,y,c)+panelRect(572,y-27,333,54)+
+            centerText(739,y-3,i?'확신이 낮거나 사진이 포함된 문의':'예측 확률 85% 이상인 단순 문의',15,c,700)+
+            centerText(739,y+17,i?'Amazon Bedrock에서 추가 처리':'인사 응답이나 학년 확인을 바로 처리',14.5,ink,550);
+        }).join('')}
+        ${caseMetrics('기존 처리',[
+          ['월 5만 건 중 Bedrock 호출','50,000회','약 12,500회','약 75% 감소'],
+          ['평균 처리 시간','약 1,630 ms','약 438 ms','약 73% 단축'],
+          ['분류 비용 추정 · 10만 건','$450.00','$0.84','약 99.8% 절감']
+        ])}
+      `);
+    }
+    function caseFlow(steps){
+      return steps.map(([title,subtitle],i)=>{
+        const x=14+i*313;
+        return caseStep(x,19,266,111,title,subtitle,modelColors[i===1?1:0])+
+          (i<2?arrowLine(x+273,x+305,74):'');
+      }).join('');
+    }
+    function hiringCase(){
+      return plot('Jack & Jill의 채용 후보 1차 평가. 후보 1,000명당 평가 비용은 약 88% 줄고 면담 요청 후보 포함률은 93.9%에서 94.6%로 나타났습니다.',`
+        ${caseFlow([['매일 후보 6,000명','채용 공고 한 건 기준'],['Jev가 2,000명 선별','공고와 후보의 적합도 평가'],['다른 AI가 상세 검토','채용 담당자에게 추천']])}
+        ${caseMetrics('Gemini 3.1 Flash Lite',[
+          ['후보 1,000명당 평가 비용','$0.755','$0.092','약 88% 절감'],
+          ['공고당 평가 시간 중앙값','20.3초','10.3초','약 49% 단축'],
+          ['면담 요청 후보 포함률','93.9%','94.6%','+0.7%p']
+        ])}
+      `);
+    }
+    function sqlCase(){
+      return plot('MotherDuck의 뉴스 기사 10만 건 분류 실험. GPT-5.6 Terra 대비 Jev는 약 48배 빠르고 비용은 약 98.7% 낮았습니다.',`
+        ${caseFlow([['뉴스 기사 10만 건','데이터베이스에서 불러오기'],['Jev로 주제 분류','기사마다 네 가지 중 하나 선택'],['분류 결과 검증','정답과 비교해 정확도 계산']])}
+        ${caseMetrics('GPT-5.6 Terra',[
+          ['기사 10만 건 분류 비용','$37.58','$0.50','약 98.7% 절감'],
+          ['전체 처리 시간','31분 59초','40초','약 48배 빠름'],
+          ['분류 정확도','88%','89%','+1%p']
+        ])}
+      `);
+    }
+
+    const decisionRules=['자동 배정 기준 85%','자동 배정 기준 95%'];
+    function handoff(threshold){
+      const pct=Math.round(ticketAnswer.probabilities[ticketAnswer.choice]*100);
+      const auto=pct>=threshold;
+      const color=auto?'#6ee7b7':gold;
+      return plot(`결제팀 예측 확률 ${pct}%, 배정 기준 ${threshold}%. ${auto?'결제팀에 자동 배정':'담당자가 검토'}`,`
+        ${svgText(17,28,'01   고객 문의',16,'#7dd3fc',700)}
+        ${svgText(323,28,'02   Jev의 판단',16,'#6ee7b7',700)}
+        ${svgText(628,28,'03   업무 처리',16,color,700)}
+        ${panelRect(15,49,243,158)}
+        ${centerText(137,119,'“같은 주문이',22,ink,700)}
+        ${centerText(137,154,'두 번 결제됐습니다.”',22,ink,700)}
+        ${arrowLine(268,310,128)}
+        ${panelRect(320,49,244,158,'#082927','#257960')}
+        ${centerText(442,96,'결제팀',21,ink,700)}
+        ${centerText(442,144,pct+'%',40,'#6ee7b7',750)}
+        ${centerText(442,181,deptNames.slice(1).map((name,i)=>name+' '+Math.round(ticketAnswer.probabilities[departments[i+1].id]*100)+'%').join('  ·  '),14,muted,550)}
+        ${arrowLine(574,616,128,color)}
+        ${panelRect(626,49,279,158)}
+        ${centerText(766,92,pct+'% '+(auto?'≥':'<')+' '+threshold+'%',21,color,700)}
+        ${centerText(766,139,auto?'결제팀에 자동 배정':'담당자 검토 요청',22,ink,750)}
+        ${centerText(766,177,auto?'담당 부서에서 결제 내역 확인':'문의 내용을 확인한 뒤 배정',15,muted,550)}
+        <path d="M15 244H905" stroke="#33475f"/>
+        ${centerText(460,283,'부서 선택은 Jev가 맡고, 복잡한 사유 설명은 생성형 LLM이 도울 수 있습니다.',18,ink,650)}
+        ${centerText(460,325,'실제 문의로 오배정률과 자동 처리 비율을 확인한 뒤 운영 기준을 정합니다.',16,'#a7f3d0',650)}
+      `);
     }
 
     // Shared slide structure, separate explanations for each checkpoint.
@@ -1430,8 +1481,6 @@
         `<div><b>※</b>${escapeText(line).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</div>`).join('');
     }
     const hLegend='**h**는 한 위치의 문맥을 담은 숫자 배열입니다. **h₁, h₂, h₃**의 아래 숫자는 후보 순서입니다.';
-    const compareLegend='**q**는 전체 입력에서 만든 비교 기준이고 **k**는 각 후보에서 만든 비교용 벡터입니다.';
-    const innerProduct='**q · k**는 두 벡터에서 같은 자리의 값을 곱해 모두 더한 값입니다.';
     function kevProfileNote() {
       if (selectedTab.backbone===1) return [
         '**h_last**는 마지막 토큰의 벡터, **W_lm_head**는 어휘 점수로 바꾸는 가중치입니다. **d**는 벡터 길이, **K**는 후보 수입니다.',
@@ -1484,32 +1533,14 @@
         '**응답 시간**은 요청을 보내고 답을 받기까지 걸린 시간입니다. 모델 크기와 실행 방식이 달라 속도 차이 전체를 채점 방식만으로 설명할 수는 없습니다.',
         '**예측 확률의 오차(ECE)**는 비슷한 확률끼리 묶어 예측 확률과 실제 정답률의 차이를 평균한 값입니다. Laya가 답하지 못한 27문항은 오답으로 집계했습니다.'
       ];
-      if(comparisonView==='support')return [
-        '**실험 환경**은 MacBook Pro M3 16GB입니다. 각 모델에 맞는 실행 도구로 문의를 한 건씩 처리했습니다. 시간은 언어별 24건의 중앙값입니다.',
-        '같은 가상 문의를 영어와 일본어로 평가했습니다. 표본이 작고 한국어는 포함되지 않아 실제 업무에서는 따로 검증해야 합니다.'
+      if(comparisonView==='models')return [
+        '**모델 크기**는 학습으로 조정하는 숫자(파라미터)의 개수입니다. 세 모델 모두 선택지마다 점수를 하나씩 냅니다.',
+        '**UltraBERT-JEV**의 72.1%는 yes와 no의 점수 차이를 쓰고 시그모이드로 정규화해 여러 번 학습한 결과의 평균입니다.'
       ];
-      if(comparisonView==='catalog')return '각 모델명은 공개 저장소 정보로 연결됩니다. 저장소 목록에는 크기별 판본과 추가 학습용 가중치도 포함됩니다.';
-      if(comparisonView==='deployment')return '세 모델은 대표 판본을 기준으로 비교합니다. 학습 언어와 공개 실험의 평가 언어는 다를 수 있습니다.';
-      return [compareLegend+' '+innerProduct,
-        '노란색은 후보 정보를 꺼내는 토큰입니다. 이름과 설명을 함께 입력해 부서명에 걸친 토큰만 셌습니다.'];
-    }
-
-    function shortlist() {
-      const rows=[
-        ['Kev-4B','jaredpalmer/kev-4b','영어 평가 · 한국어 검증 필요','문의 텍스트','기반 모델 + 어댑터·포인터'],
-        ['Laya · 322M','convaiinnovations/laya-multilingual','다국어 지원 · 업무 평가 필요','문의 텍스트','전체 가중치'],
-        ['UltraBERT-JEV · 380M','Athekunal/ultrabert-jev-380m-sigmoid-norm','영어 실험 · 한국어 검증 필요','문의 텍스트','모델 가중치 · sigmoid-norm']
+      return [
+        '**종합 성능(Capability)**은 문제를 푸는 능력과 예측 확률이 실제 정답률에 맞는 정도를 종합한 점수입니다. 3.5점 이내의 차이는 우열을 가리기 어렵습니다.',
+        '**가로축**은 한 칸마다 값이 절반으로 줄어듭니다. 직접 실행한 모델은 통신 시간을 반영해 보정한 시간과 추정 비용을 사용했습니다. * Kev 4B는 연구용 사전판입니다.'
       ];
-      return `<div class="shortlist">
-        <div class="shortlist-focus"><b>대표 판본 세 가지</b> 모델명을 누르면 해당 저장소의 배포 정보와 라이선스를 확인할 수 있습니다.</div>
-        <div class="shortlist-head"><span>대표 판본</span><span>① 언어와 검증 범위</span><span>② 입력 형태</span><span>③ 배포 파일</span></div>
-        ${rows.map(([name,id,lang,input,weights])=>`<div class="shortlist-row">
-          ${modelButtons(name,id)}<span>${lang}</span><span>${input}</span><span>${weights}</span>
-        </div>`).join('')}
-        <div class="shortlist-note">세 판본의 모델 카드에는 Apache-2.0이 표시돼 있습니다. 별도로 받는 기반 모델의 조건도 확인합니다.</div>
-        <div class="shortlist-tail"><span>전체 저장소에서 기반 모델과 배포 형식, 라이선스를 확인할 수 있습니다.</span>
-          <button type="button" class="mini-control" onclick="openCatalog()">전체 저장소 ${models.length}개 검색 ↗</button></div>
-      </div>`;
     }
 
     const catalog = document.getElementById('catalog');
@@ -1879,43 +1910,18 @@
           "Laya",
           "https://bench.ollaya.dev/models/laya:multilingual"
         ]
-      ]
+      ],
+      [
+        ["Relay · AWS Builder Center","https://builder.aws.com/content/3JlQxHqfYLxrkI1YW5TwrtMpAXh/how-pairing-jev-with-aws-strands-sdk-cut-our-whatsapp-agent-latency-by-73percent-and-triage-costs-by-99percent"],
+        ["Relay · 후속 전환 사례","https://builder.aws.com/content/3KEKGWLQm10oTrOIkkTQabRaXzJ/we-moved-from-jev-to-aws-strands-decider-and-shaved-52percent-latency-slashed-costs-by-88percent-and-reclaimed-data-sovereignty"]
+      ],
+      [["TypeSafe · Jack & Jill 도입 결과","https://typesafe.ai/blog/jack-jill-jev-case-study"]],
+      [["MotherDuck · 10만 건 분류 실험","https://motherduck.com/blog/motherduck-supports-jev/"]],
+      [["Relay · 분류 후 자동 처리 기준","https://builder.aws.com/content/3JlQxHqfYLxrkI1YW5TwrtMpAXh/how-pairing-jev-with-aws-strands-sdk-cut-our-whatsapp-agent-latency-by-73percent-and-triage-costs-by-99percent"]]
     ];
     const extraSources = {
-      support: [['Hirose · 고객 문의 분류 실험','https://www.hirose-paper-mfg.com/blog/jev-vs-open-source-zero-shot-classifiers/']],
-      structure: [
-      [
-        "Kev PointerHead",
-        "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py#L205-L223"
-      ],
-      [
-        "채점층",
-        "https://github.com/NandhaKishorM/laya/blob/9b405a99f7b0de710d5bb27ff2621a7f86ef7db6/laya/common.py#L740-L816"
-      ],
-      [
-        "어휘 점수",
-        "https://github.com/Athe-kunal/decision-models/blob/a61411b5582975b72b8a3deb63edcc44375311a1/src/decision_models/models/encoder.py#L202-L270"
-      ],
-      [
-        "Kev 기반 토크나이저",
-        "https://huggingface.co/Qwen/Qwen3.5-4B-Base/blob/1001bb4d826a52d1f399e183466143f4da7b741b/tokenizer.json"
-      ],
-      [
-        "Laya",
-        "https://huggingface.co/convaiinnovations/laya-multilingual/blob/d271d5625fc09acfb6e28398584275fdbec9134f/tokenizer/tokenizer.json"
-      ],
-      [
-        "UltraBERT 380M",
-        "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/tokenizer.json"
-      ]
-    ],
-      deployment: [['Kev-4B','https://huggingface.co/jaredpalmer/kev-4b'],['Laya','https://huggingface.co/convaiinnovations/laya-multilingual'],['UltraBERT-JEV','https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm']],
-      catalog: [
-      [
-        "JevBench 모델 목록",
-        "https://jevbench.github.io/#models"
-      ]
-    ]
+      models:[slideSources[20][0],slideSources[19][0],["Kev-4B","https://huggingface.co/jaredpalmer/kev-4b"],["Laya","https://huggingface.co/convaiinnovations/laya-multilingual"],["UltraBERT-JEV","https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm"]],
+      scatter:[["JevBench · v1.8.55","https://benchmarkheaven.com/jev-models#jev-bubbles"],["평가 및 보정 방법","https://benchmarkheaven.com/jev-models/methodology"]]
     };
     function references(slide) {
       const links=(slide.renderVisual===compareDepartments && extraSources[comparisonView]) || slideSources[slide.number-1];
@@ -2432,25 +2438,101 @@
         renderVisual:trainingResults
       },
       {
-        section:'02 RESULTS',shortTitle:'Kev와 Laya · 분류 정확도와 응답 시간',
+        section:'02 RESULTS',shortTitle:'공개 모델 비교와 결정 모델 성능 그래프',
         kicker:'OPEN MODELS  /  BENCHMARKS',
         get title() {return {
           chart:"<strong class='text-sky-300'>Kev</strong>는 정확도가 높았고, <strong class='text-emerald-300'>Laya</strong>는 응답이 빨랐습니다",
-          support:'고객 문의 24건에서는 두 모델의 정답 수가 같았습니다',
-          structure:'부서별 정보를 읽는 위치와 채점 방식이 다릅니다',
-          deployment:'사용할 언어와 실행에 필요한 파일을 확인합니다',
-          catalog:'다른 공개 모델의 구조와 사용 조건'
+          models:'세 모델은 선택지의 점수를 서로 다른 방식으로 계산합니다',
+          scatter:'결정 모델의 성능과 처리 시간, 비용을 함께 비교합니다'
         }[comparisonView]},
         get subtitle() {return {
           chart:'Kev는 포인터로 선택지를 비교하고, Laya는 하나의 채점층으로 각 선택지에 점수를 매깁니다. Ollaya가 두 모델을 같은 장비와 문제로 평가했습니다.',
-          support:'Hirose는 영어와 일본어로 작성한 같은 문의를 세 팀으로 분류했습니다. 이 실험의 시간은 앞선 공개 평가와 다른 장비에서 측정했습니다.',
-          structure:'Kev는 부서별 정보를 공통 기준과 비교합니다. Laya는 공유 채점층으로 점수를 계산하고, UltraBERT-JEV는 yes와 no의 점수 차이를 씁니다.',
-          deployment:'발표에 사용한 세 모델의 공개 파일과 평가 언어를 비교합니다. 모델명을 누르면 해당 저장소의 정보가 열립니다.',
-          catalog:'구조와 용도별로 묶은 공개 모델입니다. 모델명을 누르면 해당 저장소의 정보가 열립니다.'
+          models:'Kev는 전체 입력과 각 선택지를 비교합니다. Laya와 UltraBERT-JEV는 모두 선택지 앞에 마스크를 넣지만, 그 자리에서 점수를 구하는 방법이 다릅니다.',
+          scatter:'JevBench에 등재된 결정 모델 중 12종을 골랐습니다. 오른쪽 위일수록 성능이 높고 처리 시간이 짧거나 비용이 낮습니다. UltraBERT-JEV는 이 평가에 없습니다.'
         }[comparisonView]},
-        tags:['공개 평가','적용 조건'],
+        tags:['공개 평가','성능 비교'],
         note:comparisonNote,
         renderVisual:compareDepartments
+      },
+      {
+        section:'03 APPLICATIONS',titlePage:'3부',shortTitle:'Jev 적용 사례와 도입 기준',
+        renderVisual:()=>`
+          <div class="cover chapter">
+            <div class="cover-copy">
+              <div class="cover-eyebrow">PART 03 &nbsp; / &nbsp; JEV IN PRACTICE</div>
+              <h1>Jev <span>적용 사례</span></h1>
+              <p>상담 분류부터 채용 후보 선별, 뉴스 분류까지<br>반복되는 판단을 Jev에 맡긴 결과를 살펴봅니다.</p>
+              <div class="cover-definition">어떤 작업을 바꿨는지, 시간과 비용을 얼마나 줄였는지,<br>결과의 품질은 어떻게 확인했는지 비교합니다.</div>
+            </div>
+            <svg class="cover-figure" viewBox="0 0 480 420" fill="none" role="img" aria-label="여러 입력을 Jev가 분류해 자동 처리와 추가 검토로 나누는 그림">
+              <defs><linearGradient id="caseCore" x1="0" x2="1" y1="0" y2="1">
+                <stop stop-color="#1e5690"/><stop offset="1" stop-color="#073535"/>
+              </linearGradient></defs>
+              <path d="M12 108H464M12 210H464M12 312H464M72 35V385M214 35V385M388 35V385" stroke="#80bfff" stroke-dasharray="3 6" opacity=".3"/>
+              ${[0,1,2].map(i=>`<g transform="translate(16 ${74+102*i})">
+                <path d="M109 34C143 34 118 ${136-102*i} 154 ${136-102*i}" stroke="#7dd3fc" stroke-width="2" class="sig-flow"/>
+                ${panelRect(0,0,108,68,'#0e233b','#41729b',12)}
+                <path d="M18 19H89M18 34H${60+12*i}M18 49H${85-15*i}" stroke="#8acdfb" stroke-width="4" stroke-linecap="round"/>
+              </g>`).join('')}
+              <path d="M262 210C310 210 274 108 332 108M262 210C310 210 274 312 332 312" class="sig-flow-slow" stroke-width="2" stroke="#63e8c0"/>
+              <g transform="translate(214 210)">
+                <circle r="71" stroke="#50d8ce" stroke-opacity=".35" stroke-dasharray="3 7"/>
+                <circle r="56" fill="url(#caseCore)" stroke="#7dd3fc" stroke-width="2"/>
+                <text text-anchor="middle" y="9" style="font-size:28px;font-weight:800" fill="#e0f2fe">Jev</text>
+              </g>
+              ${[0,1].map(i=>`<g transform="translate(329 ${61+204*i})">
+                ${panelRect(0,0,132,94,i?'#11253f':'#082927',i?'#558ace':'#349b88',14)}
+                <g stroke="${i?'#7dd3fc':'#6ee7b7'}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  ${i?'<circle cx="62" cy="30" r="12"/><path d="M71 39L82 50"/>':'<path d="M50 32L61 43L82 21"/>'}
+                </g>
+                ${centerText(66,75,i?'추가 검토':'자동 처리',16,ink,650)}
+              </g>`).join('')}
+            </svg>
+          </div>`
+      },
+      {
+        section:'03 APPLICATIONS',shortTitle:'Relay · WhatsApp 문의 분류',
+        kicker:'01  /  RELAY   ·   WHATSAPP ON AWS',tags:['운영 사례','AWS Strands'],
+        title:"Relay는 문의를 먼저 분류해 <strong class='text-emerald-300'>Bedrock 호출을 약 75% 줄였습니다</strong>",
+        subtitle:'Relay는 교재 거래 서비스에 들어오는 문의를 Jev로 분류했습니다. 간단한 문의는 정해진 절차로 처리하고, 복잡한 문의만 AWS의 생성형 AI 서비스인 Bedrock에 보냈습니다.',
+        note:[
+          '**분류 비용**은 Claude 3.5 Sonnet과 Jev로 각각 10만 건의 의도를 분류할 때의 추정치입니다. 후속 상담 비용과 AWS 전체 이용료는 제외했습니다.',
+          '**처리 시간**은 처리 경로별 소요 시간을 이용 비율에 따라 평균한 값입니다. Relay는 이후 자체 운영하는 Strands Decider 2B로 전환했습니다.'
+        ],
+        renderVisual:relayCase
+      },
+      {
+        section:'03 APPLICATIONS',shortTitle:'Jack & Jill · 채용 후보 선별',
+        kicker:'02  /  JACK &amp; JILL   ·   RECRUITING',tags:['운영 사례','채용 공고 150건 검증'],
+        title:"Jack &amp; Jill은 <strong class='text-emerald-300'>1차 후보 평가 비용을 약 88% 줄였습니다</strong>",
+        subtitle:'채용 공고마다 6,000명을 평가해 2,000명을 추리는 단계에 Jev를 도입했습니다. 채용 담당자가 면담을 요청한 후보가 이 단계에서 얼마나 남았는지도 확인했습니다.',
+        note:[
+          '**면담 요청 후보 포함률**은 채용 담당자가 만나고 싶어 한 사람 중 1차 명단에 남은 비율입니다. 0.7%p 차이는 통계적으로 유의하지 않았습니다.',
+          '실제 공고 150건에서 같은 후보를 두 모델로 평가했습니다. 시간과 비용은 상세 검토 이전의 **1차 평가** 기준입니다.'
+        ],
+        renderVisual:hiringCase
+      },
+      {
+        section:'03 APPLICATIONS',shortTitle:'MotherDuck · 뉴스 기사 10만 건 분류',
+        kicker:'03  /  MOTHERDUCK   ·   SQL CLASSIFICATION',tags:['공개 실험','AG News'],
+        title:"MotherDuck은 <strong class='text-emerald-300'>뉴스 기사 10만 건을 40초 만에 분류했습니다</strong>",
+        subtitle:'MotherDuck은 데이터베이스 안에서 Jev를 호출해 각 기사의 주제를 분류했습니다. 같은 기사로 GPT-5.6 Terra와 처리 시간, 비용, 정확도를 비교했습니다.',
+        note:[
+          '**SQL**은 데이터베이스에서 자료를 조회하고 처리하는 언어입니다. MotherDuck의 **prompt_jev()** 함수로 조회하면서 각 행에 분류 결과를 붙일 수 있습니다.',
+          'AG News의 기사 10만 건을 사용한 공개 실험입니다. 비용은 공개 요금 기준이며 시간은 10만 건 전체를 처리한 시간입니다.'
+        ],
+        renderVisual:sqlCase
+      },
+      {
+        section:'03 CONCLUSION',shortTitle:'결론 · Jev로 자동 처리할 범위 정하기',
+        kicker:'CONCLUSION   /   FROM PREDICTION TO ACTION',tags:['1장 예시','자동 배정 기준'],
+        title:"Jev가 부서를 고르면, <strong class='text-emerald-300'>업무 기준에 따라 자동 배정 여부를 정합니다</strong>",
+        subtitle:'첫 장의 중복 결제 문의에서 Jev는 결제팀이 담당 부서일 확률을 89%로 예측했습니다. 자동 배정 기준을 바꿔 두 처리 경로를 비교해 보세요.',
+        note:[
+          '**89%**는 이 문의에서 결제팀이 정답일 것으로 모델이 예측한 확률입니다. 두 배정 기준은 설명을 위한 예시입니다.',
+          '**도입 전 검증**에는 정답을 확인한 한국어 문의가 필요합니다. 잘못 배정한 건수와 재검토 비용까지 포함해 기존 방식과 비교합니다.'
+        ],
+        renderVisual:()=>tabbed('handoff',decisionRules,[handoff(85),handoff(95)])
       }
     ];
     // =========================================================================
@@ -2561,24 +2643,21 @@
         button.setAttribute('aria-pressed',String(zoomed));
         button.textContent=zoomed ? '전체 보기' : '도표 확대';
       }
-      if (button.hasAttribute('data-families')) {
-        comparisonView='catalog';
+      if (button.dataset.axis) {
+        axis=button.dataset.axis;
         refreshView();
       }
       if (button.dataset.result) {
         comparisonView=button.dataset.result;
         refreshView();
       }
-      if (button.hasAttribute('data-dept')) {
-        inspectDept=Number(button.dataset.dept);
-        refreshView();
-      }
-      if (button.dataset.model) openCatalog(button.dataset.model);
       if (button.dataset.panel) {
         selectedTab[button.dataset.panel] = Number(button.dataset.index);
         refreshView();
       }
     });
+
+    bindPoints(slideCard);
 
     function initDots() {
       dotNav.innerHTML = '';
@@ -2729,7 +2808,7 @@
       if (e.pointerType==='mouse' && e.clientY > innerHeight-80) revealTools();
     });
     document.getElementById('stageArea').addEventListener('click',e=>{
-      if (e.target.closest('input,button,a,select,label,pre,.zoomed')) return;
+      if (e.target.closest('input,button,a,select,label,pre,.zoomed,[data-point]')) return;
       if (presentTools.classList.contains('revealed')) presentTools.classList.remove('revealed');
       else revealTools();
     });
@@ -2775,7 +2854,7 @@
       touchStartX = e.changedTouches[0].screenX;
     }, { passive: true });
     stageArea.addEventListener('touchend', (e) => {
-      if (e.target.closest('input,button,a,select,pre,.zoomed') || e.changedTouches.length!==1) return;
+      if (e.target.closest('input,button,a,select,pre,.zoomed,[data-point]') || e.changedTouches.length!==1) return;
       const dx = touchStartX - e.changedTouches[0].screenX;
       if (Math.abs(dx) > 50) {
         if (dx > 0) nextSlide();
