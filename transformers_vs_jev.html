@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>생성형 LLM과 Jev형 결정 모델의 출력 방식 비교</title>
-  <!-- Static Tailwind utilities for offline presentation -->
-  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.fixed{position:fixed}.relative{position:relative}.inset-0{inset:0}.z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mb-1{margin-bottom:.25rem}.mb-5{margin-bottom:1.25rem}.ml-3{margin-left:.75rem}.mr-1{margin-right:.25rem}.mr-3{margin-right:.75rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-full{height:100%}.max-h-\[83vh\]{max-height:83vh}.min-h-0{min-height:0}.min-h-\[500px\]{min-height:500px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2{width:.5rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-\[\#1F2937\]{--tw-border-opacity:1;border-color:rgb(31 41 55/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.border-gray-700{--tw-border-opacity:1;border-color:rgb(55 65 81/var(--tw-border-opacity,1))}.border-gray-800{--tw-border-opacity:1;border-color:rgb(31 41 55/var(--tw-border-opacity,1))}.border-gray-800\/80{border-color:rgba(31,41,55,.8)}.border-indigo-400{--tw-border-opacity:1;border-color:rgb(129 140 248/var(--tw-border-opacity,1))}.border-sky-400{--tw-border-opacity:1;border-color:rgb(56 189 248/var(--tw-border-opacity,1))}.border-sky-500\/30{border-color:rgba(14,165,233,.3)}.bg-\[\#0B0F17\]{--tw-bg-opacity:1;background-color:rgb(11 15 23/var(--tw-bg-opacity,1))}.bg-\[\#0B0F17\]\/\[\.96\]{background-color:rgba(11,15,23,.96)}.bg-\[\#111827\]{--tw-bg-opacity:1;background-color:rgb(17 24 39/var(--tw-bg-opacity,1))}.bg-\[\#111827\]\/90{background-color:rgba(17,24,39,.9)}.bg-\[\#111827\]\/95{background-color:rgba(17,24,39,.95)}.bg-\[\#1F2937\]{--tw-bg-opacity:1;background-color:rgb(31 41 55/var(--tw-bg-opacity,1))}.bg-\[\#1F2937\]\/80{background-color:rgba(31,41,55,.8)}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-gray-700{--tw-bg-opacity:1;background-color:rgb(55 65 81/var(--tw-bg-opacity,1))}.bg-indigo-500\/20{background-color:rgba(99,102,241,.2)}.bg-indigo-500\/25{background-color:rgba(99,102,241,.25)}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-sky-500\/20{background-color:rgba(14,165,233,.2)}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:rgba(56,189,248,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-indigo-400{--tw-gradient-to:rgba(129,140,248,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#818cf8 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-emerald-400{--tw-gradient-to:#34d399 var(--tw-gradient-to-position)}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:.75rem}.pb-3\.5{padding-bottom:.875rem}.pb-8{padding-bottom:2rem}.pr-1{padding-right:.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem}.text-lg,.text-xl{line-height:1.75rem}.text-xl{font-size:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-gray-100{--tw-text-opacity:1;color:rgb(243 244 246/var(--tw-text-opacity,1))}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235/var(--tw-text-opacity,1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-50{--tw-text-opacity:1;color:rgb(249 250 251/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.shadow-\[0_24px_64px_rgba\(0\2c 0\2c 0\2c 0\.75\)\]{--tw-shadow:0 24px 64px rgba(0,0,0,.75);--tw-shadow-colored:0 24px 64px var(--tw-shadow-color)}.shadow-\[0_24px_64px_rgba\(0\2c 0\2c 0\2c 0\.75\)\],.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.outline{outline-style:solid}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-emerald-400\/40{--tw-ring-color:rgba(52,211,153,.4)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:border-gray-600:hover{--tw-border-opacity:1;border-color:rgb(75 85 99/var(--tw-border-opacity,1))}.hover\:border-sky-500\/60:hover{border-color:rgba(14,165,233,.6)}.hover\:bg-\[\#161F30\]:hover{--tw-bg-opacity:1;background-color:rgb(22 31 48/var(--tw-bg-opacity,1))}.hover\:bg-\[\#1F2937\]:hover{--tw-bg-opacity:1;background-color:rgb(31 41 55/var(--tw-bg-opacity,1))}.hover\:bg-\[\#374151\]:hover{--tw-bg-opacity:1;background-color:rgb(55 65 81/var(--tw-bg-opacity,1))}.hover\:bg-gray-500:hover{--tw-bg-opacity:1;background-color:rgb(107 114 128/var(--tw-bg-opacity,1))}.hover\:bg-gray-700:hover{--tw-bg-opacity:1;background-color:rgb(55 65 81/var(--tw-bg-opacity,1))}.hover\:text-gray-200:hover{--tw-text-opacity:1;color:rgb(229 231 235/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:block{display:block}.sm\:flex{display:flex}.sm\:min-h-\[580px\]{min-height:580px}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:gap-2\.5{gap:.625rem}.sm\:p-4{padding:1rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:flex{display:flex}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:p-5{padding:1.25rem}.md\:p-9{padding:2.25rem}.md\:text-\[27px\]{font-size:27px}}@media (min-width:1024px){.lg\:flex{display:flex}.lg\:aspect-\[16\/9\]{aspect-ratio:16/9}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (min-width:1280px){.xl\:flex{display:flex}.xl\:hidden{display:none}}</style>
+  <style>*,:after,:before{--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000}/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}h1,h2{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}button,input,select{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button{-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}h1,h2,p{margin:0}dialog{padding:0}input::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}svg{display:block;vertical-align:middle}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.inset-0{inset:0}.z-20{z-index:20}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mb-1{margin-bottom:.25rem}.mb-5{margin-bottom:1.25rem}.ml-3{margin-left:.75rem}.mr-3{margin-right:.75rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-full{height:100%}.max-h-\[83vh\]{max-height:83vh}.min-h-\[500px\]{min-height:500px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2{width:.5rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-\[\#1F2937\]{--tw-border-opacity:1;border-color:rgb(31 41 55/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.border-gray-700{--tw-border-opacity:1;border-color:rgb(55 65 81/var(--tw-border-opacity,1))}.border-gray-800{--tw-border-opacity:1;border-color:rgb(31 41 55/var(--tw-border-opacity,1))}.border-gray-800\/80{border-color:rgba(31,41,55,.8)}.border-sky-500\/30{border-color:rgba(14,165,233,.3)}.bg-\[\#0B0F17\]{--tw-bg-opacity:1;background-color:rgb(11 15 23/var(--tw-bg-opacity,1))}.bg-\[\#0B0F17\]\/\[\.96\]{background-color:rgba(11,15,23,.96)}.bg-\[\#111827\]{--tw-bg-opacity:1;background-color:rgb(17 24 39/var(--tw-bg-opacity,1))}.bg-\[\#111827\]\/90{background-color:rgba(17,24,39,.9)}.bg-\[\#111827\]\/95{background-color:rgba(17,24,39,.95)}.bg-\[\#1F2937\]{--tw-bg-opacity:1;background-color:rgb(31 41 55/var(--tw-bg-opacity,1))}.bg-\[\#1F2937\]\/80{background-color:rgba(31,41,55,.8)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-gray-700{--tw-bg-opacity:1;background-color:rgb(55 65 81/var(--tw-bg-opacity,1))}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:rgba(56,189,248,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-indigo-400{--tw-gradient-to:rgba(129,140,248,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#818cf8 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-emerald-400{--tw-gradient-to:#34d399 var(--tw-gradient-to-position)}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:.75rem}.pb-3\.5{padding-bottom:.875rem}.pb-8{padding-bottom:2rem}.pr-1{padding-right:.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem}.text-lg,.text-xl{line-height:1.75rem}.text-xl{font-size:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-gray-100{--tw-text-opacity:1;color:rgb(243 244 246/var(--tw-text-opacity,1))}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235/var(--tw-text-opacity,1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-50{--tw-text-opacity:1;color:rgb(249 250 251/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.shadow-\[0_24px_64px_rgba\(0\2c 0\2c 0\2c 0\.75\)\]{--tw-shadow:0 24px 64px rgba(0,0,0,.75)}.shadow-\[0_24px_64px_rgba\(0\2c 0\2c 0\2c 0\.75\)\],.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-emerald-400\/40{--tw-ring-color:rgba(52,211,153,.4)}.backdrop-blur-md{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.hover\:border-gray-600:hover{--tw-border-opacity:1;border-color:rgb(75 85 99/var(--tw-border-opacity,1))}.hover\:border-sky-500\/60:hover{border-color:rgba(14,165,233,.6)}.hover\:bg-\[\#161F30\]:hover{--tw-bg-opacity:1;background-color:rgb(22 31 48/var(--tw-bg-opacity,1))}.hover\:bg-\[\#1F2937\]:hover{--tw-bg-opacity:1;background-color:rgb(31 41 55/var(--tw-bg-opacity,1))}.hover\:bg-\[\#374151\]:hover{--tw-bg-opacity:1;background-color:rgb(55 65 81/var(--tw-bg-opacity,1))}.hover\:bg-gray-500:hover{--tw-bg-opacity:1;background-color:rgb(107 114 128/var(--tw-bg-opacity,1))}.hover\:bg-gray-700:hover{--tw-bg-opacity:1;background-color:rgb(55 65 81/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:block{display:block}.sm\:min-h-\[580px\]{min-height:580px}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:gap-2\.5{gap:.625rem}.sm\:p-4{padding:1rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:flex{display:flex}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:p-5{padding:1.25rem}.md\:p-9{padding:2.25rem}.md\:text-\[27px\]{font-size:27px}}@media (min-width:1024px){.lg\:flex{display:flex}.lg\:aspect-\[16\/9\]{aspect-ratio:16/9}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (min-width:1280px){.xl\:flex{display:flex}.xl\:hidden{display:none}}</style>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
@@ -59,25 +58,6 @@
     .node-pulse {
       animation: subtlePulse 2.4s ease-in-out infinite;
     }
-    /* Custom Range Slider */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: #1F2937;
-      height: 6px;
-      border-radius: 999px;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #34D399;
-      border: 2px solid #0B0F17;
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
-      cursor: pointer;
-    }
     /* Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0B0F17; }
@@ -114,26 +94,6 @@
     @media (min-width:1024px) and (max-height:810px) {.token-input code {font-size:14px;margin:6px 0;padding:10px;line-height:1.45}}
     .panel-view>:first-child {margin-block:auto}
     .model-link {color:#6ee7b7;font-weight:700;text-align:left}
-    .study,.normalization {font-size:14px;line-height:1.5;color:#cbd5e1}
-    .study p,.normalization p {margin-top:12px;font-size:13px;color:#b1bece}
-    .evidence {width:100%;font-variant-numeric:tabular-nums;background:#0b0f17;border:1px solid #253349}
-    .evidence th,.evidence td {padding:clamp(4px,.75vh,8px) 16px;text-align:right;border-bottom:1px solid #202d40}
-    .evidence th:first-child {text-align:left}
-    .evidence th {color:#e2e8f0;font-weight:600}
-    .evidence thead {background:#1f2937}
-    .study th:nth-child(2) {width:45%}
-    .normalization b {display:block;margin-bottom:18px;color:#fcd34d}
-    .bar-cell {display:flex;align-items:center;gap:12px;justify-content:flex-end}
-    .bar-cell strong {width:4em;color:var(--bar)}
-    .bar-track {background:#1e293b;border-radius:3px;flex:1}
-    .bar-track i {display:block;background:var(--bar);height:9px;border-radius:3px}
-    .decoder {--bar:#7dd3fc}.encoder {--bar:#fbbf24}
-    .api-grid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .api-grid article {min-width:0;padding:15px 18px;background:#0b0f17;border:1px solid #2a384c;border-radius:10px;color:#d1d5db;font-size:14px}
-    .api-grid b {display:block;color:#6ee7b7;margin-bottom:8px}
-    .api-grid article:nth-child(even) b {color:#7dd3fc}
-    .api-grid pre {font:12px/1.7 'JetBrains Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
-
     .thumb {display:grid;place-items:center;width:100%;height:98px;overflow:hidden;background:#0b0f17;border:1px solid #263345;border-radius:6px;position:relative;pointer-events:none}
     .preview {position:absolute;width:940px;height:380px;transform:scale(.235);display:flex;align-items:center;justify-content:center}
     #catalog {background:#111827;color:#f9fafb;margin:auto;width:min(1120px,95vw);max-width:none;height:min(86dvh,830px);border:1px solid #334155;border-radius:16px;overflow:hidden}
@@ -152,7 +112,6 @@
       #slideCard {padding:20px 28px;min-height:min(510px,74vh);max-height:calc(100dvh - 122px)}
       #slideCard h1 {font-size:24px}
       .panel-set {gap:6px}
-      .study {font-size:13px}
     }
     @media(max-width:1023px) {
       #slideCard {max-height:none;min-height:560px;padding:20px;overflow:visible}
@@ -160,8 +119,6 @@
       .canvas-wrap {align-items:stretch}
       .panel-view {overflow:visible;scrollbar-gutter:auto}
       .panel-view>svg {flex:auto}
-      .study,.normalization {font-size:12px}
-
 
       #dotNav + div {display:none}
     }
@@ -176,17 +133,8 @@
       .canvas-body {min-height:290px;flex-direction:column}
       .panel-set {gap:8px}
       .panel-nav button {padding:5px 8px;font-size:11px}
-      .canvas-body .mb-1 {flex-wrap:wrap;justify-content:center}
-      .canvas-body .mb-1 span {display:none}
-      .canvas-body .mb-1 button {padding:5px 7px;font-size:11px}
-      .api-grid,.catalog-results article {grid-template-columns:1fr;gap:6px}
-      .evidence th,.evidence td {padding:7px 4px;font-size:11px}
-      .study th:nth-child(2) {width:28%}
-      .bar-cell {gap:2px}
+      .catalog-results article {grid-template-columns:1fr;gap:6px}
       .sources {gap:4px 10px}
-
-
-
 
       .catalog-wrap {padding:14px;gap:9px;font-size:12px}
       .catalog-filters {grid-template-columns:1fr 1fr;gap:6px}
@@ -211,15 +159,8 @@
       .canvas-body.zoomed .panel-view {display:block;overflow:visible}
       .canvas-body.zoomed .panel-view svg {margin:0}
 
-      .canvas-body.zoomed .mb-1 {align-self:stretch}
-      .canvas-body.zoomed .panel-nav,.canvas-body.zoomed .mb-1 {position:sticky;left:0}
+      .canvas-body.zoomed .panel-nav {position:sticky;left:0}
     }
-    @media(max-width:380px) {
-
-
-      .api-grid {grid-template-columns:minmax(0,1fr)}
-    }
-
     ::-webkit-scrollbar-thumb:hover { background: #4B5563; }
 
     /* Title pages share the slide frame and have no body slide number. */
@@ -340,8 +281,6 @@
       .presenting .canvas-body svg {min-height:0}
       .presenting #slideCard .zoom-figure {display:none}
       .presenting .panel-view {overflow:auto}
-      .presenting .api-grid {grid-template-columns:1fr 1fr}
-
 
     }
     @media(prefers-reduced-motion:reduce) {
@@ -350,7 +289,6 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between p-2 sm:p-4 md:p-5">
-  <!-- Top Seminar Header Bar -->
   <header class="w-full max-w-7xl mx-auto flex items-center justify-between px-4 py-2.5 bg-[#111827]/90 backdrop-blur-md border border-[#1F2937] rounded-xl shadow-lg z-20">
     <div class="flex items-center gap-3 min-w-0">
       <span id="sectionBadge" class="font-mono-tech text-[11px] font-bold tracking-wider px-2.5 py-1 rounded bg-sky-500/15 text-sky-400 border border-sky-500/30 shrink-0">
@@ -381,24 +319,17 @@
       </div>
     </div>
   </header>
-  <!-- Main 16:9 Presentation Stage -->
   <main id="stageArea" class="w-full max-w-7xl mx-auto my-2 flex-1 flex items-center justify-center relative">
-    <!-- Left Nav Arrow -->
     <button onclick="prevSlide()" aria-label="Previous Slide" class="hidden xl:flex items-center justify-center w-10 h-10 rounded-lg bg-[#111827] hover:bg-[#1F2937] border border-[#1F2937] hover:border-gray-600 text-gray-300 transition mr-3 shrink-0">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
     </button>
-    <!-- Slide Card -->
     <div id="slideCard" class="slide-frame slide-visible w-full bg-[#111827]/95 border border-[#1F2937] rounded-2xl shadow-[0_24px_64px_rgba(0,0,0,0.75)] p-5 sm:p-7 md:p-9 flex flex-col justify-between min-h-[500px] sm:min-h-[580px] lg:aspect-[16/9] max-h-[83vh] overflow-hidden relative">
-      <!-- Dynamic Slide Injected Here -->
     </div>
-    <!-- Right Nav Arrow -->
     <button onclick="nextSlide()" aria-label="Next Slide" class="hidden xl:flex items-center justify-center w-10 h-10 rounded-lg bg-[#111827] hover:bg-[#1F2937] border border-[#1F2937] hover:border-gray-600 text-gray-300 transition ml-3 shrink-0">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
     </button>
   </main>
-  <!-- Bottom Progress & Controls -->
   <footer class="w-full max-w-7xl mx-auto flex flex-col gap-2 px-1 z-20">
-    <!-- Linear Progress Track -->
     <div class="w-full h-1 bg-[#1F2937] rounded-full overflow-hidden">
       <div id="progressBar" class="h-full bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400 transition-all duration-300" style="width: 5.55%;"></div>
     </div>
@@ -421,7 +352,6 @@
     <button onclick="openCatalog()">공개 모델</button>
     <button id="leaveFullScreen" onclick="toggleFullScreen()" title="전체화면 종료 (F)">종료</button>
   </nav>
-  <!-- Slide overview -->
   <div id="overviewModal" class="fixed inset-0 bg-[#0B0F17]/[.96] backdrop-blur-md z-50 hidden flex-col p-4 sm:p-8">
     <div class="max-w-7xl w-full mx-auto flex items-center justify-between mb-5 pb-3 border-b border-gray-800">
       <div>
@@ -433,7 +363,6 @@
       </button>
     </div>
     <div id="overviewGrid" class="max-w-7xl w-full mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 overflow-y-auto pb-8 pr-1">
-      <!-- Populated dynamically -->
     </div>
   </div>
   <dialog id="catalog" aria-labelledby="catalog-title">
@@ -461,154 +390,149 @@
 
   <script type="application/json" id="model-data">
 [
-["결정·추출", "antdigital-ai/LingDT-Decision-Fast-1.0", "inclusionAI/Ling-3.0-tiny", "Ling 기반 MoE. Choice·Noul·Score·Extract 지원 표기", "미표기", "681e6eed82c9869e0964c8a78a5cac5b0f74050d", "", ""],
-["공동 판독", "Cloudflare/clef", "Qwen/Qwen3.8-27B", "Joint schema head로 여러 질문의 후보를 함께 채점. 모델별 입력 형식 확인", "apache-2.0", "171287b2571042abec9e7b99752aee58216b0ed0", "", "LICENSE"],
-["공동 판독", "Cloudflare/clef-2", "Qwen/Qwen4-35B-A3B", "Joint schema head로 여러 질문의 후보를 함께 채점. 모델별 입력 형식 확인", "apache-2.0", "0fe0dd34811ce7402715d7f37ea48ae3147394df", "", "LICENSE"],
-["공동 판독", "Cloudflare/clef-flash", "Qwen/Qwen3.5-9B", "Joint schema head로 여러 질문의 후보를 함께 채점. 모델별 입력 형식 확인", "apache-2.0", "22b75507981345858dd152fbd9a6f8c0c4068b0a", "", "LICENSE"],
-["공동 판독", "Cloudflare/clef-omni", "Qwen/Qwen3-Omni-30B-A3B-Instruct", "Joint schema head로 여러 질문의 후보를 함께 채점. 모델별 입력 형식 확인", "apache-2.0", "189097bdeaaaea246bd876310d4ae30f9a50415a", "", "LICENSE"],
-["공동 판독", "assix-research/jev-system1-gemma4-26b-decide", "google/gemma-4-26B-A4B-it", "Gemma 기반 joint head. Cloudflare 배포와 별개", "apache-2.0", "68b4411911fe870e750bd70cf7384160851cf7f0", "", "LICENSE"],
-["교차 인코더", "jevhome/jevhome-ettin-1b", "jhu-clsp/ettin-encoder-1b", "Ettin 기반. 비상업 조건", "cc-by-nc-4.0", "ea9175f8f7a6048146dde51dd1cce074642ef9e0", "https://github.com/Jibril-Frej/jev-at-home", ""],
-["라벨 투영", "autotrust/AutoTrust-Decider-Mini-9B", "Qwen/Qwen3.5-9B", "AutoTrust 계열. 기반 모델과 전용 헤드 확인. TypeSafe 공식 모델로 볼 근거 없음 조회 별칭 autotrust/JEV-9B", "apache-2.0", "7ac669b8fb476ba926491e3d1c39f9330d68dbed", "", ""],
-["라벨 투영", "autotrust/AutoTrust-Decider-Pro-27B", "Qwen/Qwen3.8-27B", "AutoTrust 계열. 기반 모델과 전용 헤드 확인. TypeSafe 공식 모델로 볼 근거 없음 조회 별칭 autotrust/JEV-27B", "apache-2.0", "14b425269ed24452e0a5ad5a8f3e51d139647a88", "", ""],
-["라벨 투영", "autotrust/GEV-26B-Decide", "google/gemma-4-26B-A4B-it", "AutoTrust 계열. 기반 모델과 전용 헤드 확인. TypeSafe 공식 모델로 볼 근거 없음", "apache-2.0", "eea849038e792cd09aa731d59d586f0eaf2c18f6", "", ""],
-["라벨 투영", "iapp/OpenThai-SystemOne", "Qwen/Qwen3.5-0.8B-Base", "태국어·영어. 256슬롯 헤드", "apache-2.0", "39f1067716ccd61f9981d7cb32e4bef365c7b5c5", "https://github.com/iapp-technology/openthai-systemone", ""],
-["로컬 추론", "EldanRing/Winnow-12B", "google/gemma-4-12B-it", "Gemma 4 계열 GGUF. 대화와 결정 모드 구분", "apache-2.0", "0b5b7f98e718cf0faffd0acea3093b86ebf00b56", "", "LICENSE"],
-["로컬 추론", "EldanRing/Winnow-E4B", "google/gemma-4-E4B-it", "Gemma 4 계열 GGUF. 대화와 결정 모드 구분", "apache-2.0", "17871fd27a880b3f8dad94841774db70e59fca47", "", "LICENSE"],
-["로컬 추론", "feder-cr/jev", "미기재", "jevos v4 CPU 배포. 과거 이진 판정 버전과 구분", "mit", "95575aec49b6e90a30c94fef3d59b315dd060780", "https://github.com/feder-cr/jev", ""],
-["마스크 언어 모델", "Athekunal/ultrabert-jev-150m-sigmoid-norm", "dmis-lab/UltraBERT-150M", "후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분", "apache-2.0", "289b7abcd60c6a57e205407e9e19c09bf2231a46", "https://github.com/Athe-kunal/decision-models", ""],
-["마스크 언어 모델", "Athekunal/ultrabert-jev-150m-softmax-yes", "dmis-lab/UltraBERT-150M", "후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분", "apache-2.0", "e317faf527c71118a6a5f648002b29284044db96", "https://github.com/Athe-kunal/decision-models", ""],
-["마스크 언어 모델", "Athekunal/ultrabert-jev-150m-softmax-yesno", "dmis-lab/UltraBERT-150M", "후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분", "apache-2.0", "b0e0028eb031976f33557337fb771c331ea3305b", "https://github.com/Athe-kunal/decision-models", ""],
-["마스크 언어 모델", "Athekunal/ultrabert-jev-150m-sqrt-softplus", "dmis-lab/UltraBERT-150M", "후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분", "apache-2.0", "3b7a93a879258cf8242cdc73a98009e00724973e", "https://github.com/Athe-kunal/decision-models", ""],
-["마스크 언어 모델", "Athekunal/ultrabert-jev-380m-sigmoid-norm", "dmis-lab/UltraBERT-380M", "후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분", "apache-2.0", "2f333c6d8357032372d25a77b498632efdf771e7", "https://github.com/Athe-kunal/decision-models", ""],
-["마스크 언어 모델", "Athekunal/ultrabert-jev-380m-softmax-yes", "dmis-lab/UltraBERT-380M", "후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분", "apache-2.0", "24121d6d7e911dee3a678dbeb9c2ebdcd585d87a", "https://github.com/Athe-kunal/decision-models", ""],
-["마스크 언어 모델", "Athekunal/ultrabert-jev-380m-softmax-yesno", "dmis-lab/UltraBERT-380M", "후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분", "apache-2.0", "26b8c0d3040d1bbc95c0bf57f33af25357fdb6ae", "https://github.com/Athe-kunal/decision-models", ""],
-["마스크 언어 모델", "Athekunal/ultrabert-jev-380m-sqrt-softplus", "dmis-lab/UltraBERT-380M", "후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분", "apache-2.0", "bfe07f6c9aeafaf3e828b1e65ba026c18b104886", "https://github.com/Athe-kunal/decision-models", ""],
-["마커·학습 헤드", "convaiinnovations/laya", "ModernBERT-large", "선택지 앞 마커와 별도 scorer. 영어·다국어·업무별 체크포인트 구분", "apache-2.0", "ed6524f5ce8961e6b8dbd25004fa9b8ac8e80ec5", "https://github.com/NandhaKishorM/laya", ""],
-["마커·학습 헤드", "convaiinnovations/laya-multilingual", "mmBERT-base", "선택지 앞 마커와 별도 scorer. 영어·다국어·업무별 체크포인트 구분", "apache-2.0", "d271d5625fc09acfb6e28398584275fdbec9134f", "https://github.com/NandhaKishorM/laya", ""],
-["마커·학습 헤드", "convaiinnovations/laya-typed-decisions", "ModernBERT-large", "선택지 앞 마커와 별도 scorer. 영어·다국어·업무별 체크포인트 구분", "apache-2.0", "4d97aac55f30519d9a992818523e81cd33eedc94", "https://github.com/NandhaKishorM/laya", ""],
-["마커·학습 헤드", "wfzyx/von", "answerdotai/ModernBERT-large", "Von 1.3. 모델 카드에 유지보수 중단 명시", "apache-2.0", "3a34cbdfaa1e90f2a9eb6b3bfc5ac5c92a18cb01", "https://github.com/wfzyx/von", ""],
-["멀티모달", "LiquidAI/d1-2B", "LiquidAI/LFM3-VL-2B", "Liquid d1. 이미지·동영상·오디오 지원 범위가 버전별로 다름. LFM 약관 확인", "lfm1.0", "8d1a2371d74692795ed438fef5c425f2978c80f0", "", "LICENSE"],
-["멀티모달", "LiquidAI/d1-3B", "LiquidAI/LFM2.5-VL-3B", "Liquid d1. 이미지·동영상·오디오 지원 범위가 버전별로 다름. LFM 약관 확인", "lfm1.0", "05b80faf55536582ad5ffb2da7456f6a653acf71", "", "LICENSE"],
-["멀티모달", "LiquidAI/d1-Omni-2B", "LiquidAI/LFM3-Omni-2B", "Liquid d1. 이미지·동영상·오디오 지원 범위가 버전별로 다름. LFM 약관 확인", "lfm1.0", "a0b7ef8eb06a45718a171cf08ac774a5d34432b8", "", "LICENSE"],
-["멀티모달", "LiquidAI/d1-omni-600M", "LiquidAI/LFM2.5-Encoder-350M", "Liquid d1. 이미지·동영상·오디오 지원 범위가 버전별로 다름. LFM 약관 확인", "lfm1.0", "02b55d7076f15129e59ab3f94783f32c4b088674", "", "LICENSE"],
-["멀티모달", "Maincode/Matilda-Decision-v1", "Qwen/Qwen3.8-27B", "Maincode Matilda. 두 배포 ID를 독립 성능 근거로 합산하지 말 것", "apache-2.0", "be4954283ee026a279b01ffe21b7579b10d4465d", "", "LICENSE"],
-["멀티모달", "Maincode/Matilda-Jev-v1", "Qwen/Qwen3.8-27B", "Maincode Matilda. 두 배포 ID를 독립 성능 근거로 합산하지 말 것", "apache-2.0", "9496061cec94aba1e26099b74e374d35598a3dd9", "", "LICENSE"],
-["멀티모달", "Rover00/WeMM-JEV", "Qwen3.8-27B", "여러 이미지와 텍스트. 질문별 판독", "apache-2.0", "a463f840c9259ff9139ab02181e01f20aca91b4b", "", ""],
-["멀티모달", "Valen-Team/Valen-Decision-1.5-0.8B", "Qwen/Qwen3.5-0.8B", "텍스트·이미지·영상 결정", "apache-2.0", "dc9d3924ae3f129264b89ee6ce18ec30c8defb73", "https://github.com/Liuziyu77/Valen", "LICENSE"],
-["멀티모달", "Valen-Team/Valen-Decision-1.5-2B", "Qwen/Qwen3.5-2B", "텍스트·이미지·영상 결정", "apache-2.0", "75fdaa502a76941ac9cd9194a4cee036fc303897", "https://github.com/Liuziyu77/Valen", "LICENSE"],
-["멀티모달", "Valen-Team/Valen-Decision-1.5-4B", "Qwen/Qwen3.5-4B", "텍스트·이미지·영상 결정", "apache-2.0", "f3cf3ade53ec01c2ee46c878853947fdabd3b220", "https://github.com/Liuziyu77/Valen", "LICENSE"],
-["멀티모달", "Valen-Team/Valen-Decision-1.5-9B", "Qwen/Qwen3.5-9B", "텍스트·이미지·영상 결정", "apache-2.0", "fbcca2709c82d0ff668b2247557b8cfac91e75c7", "https://github.com/Liuziyu77/Valen", "LICENSE"],
-["멀티모달", "akhilaaa3/Jev-Omni", "google/gemma-4-12B-it", "텍스트·이미지·오디오·영상 입력 선택형", "apache-2.0", "fee89b076e2263bfa8bce8d34142caa4ca733a48", "", ""],
-["멀티모달", "chaoliangUNSW/Jev-Style-2B-Decision-v4", "Qwen/Qwen3.5-2B", "이미지는 해당 PyTorch 빌드에서 지원. GGUF·MLX와 구별", "apache-2.0", "d87ecdef4d0df0c98a459eed8a99e238e6d403e0", "", "LICENSE"],
-["멀티모달", "inclusionAI/LemonDecider", "Qwen/Qwen3.5-4B", "Qwen3.5 기반 LemonDecider", "apache-2.0", "4193a122beb01e1ecaf796daf288d5f4b949bae9", "", "LICENSE"],
-["멀티모달", "omlab/VLX-Decide-1.0-2B", "미기재", "VLX-Decide 시각·언어 결정", "omai-1.0", "087c95c6144e99f07c0e7dfa62b179bef91a24b4", "", "LICENSE"],
-["멀티모달", "openjev/OpenJev-2", "Qwen/Qwen4-35B-A3B", "웹 문서와 화면 등. 질문당 한 패스 설명. 비상업 조건. ZefanCai와 별개", "cc-by-nc-4.0", "1018fd8763e246e58ebe42a387eb40196ff94eae", "", "LICENSE"],
-["멀티모달", "openjev/openjev", "미기재", "웹 문서와 화면 등. 질문당 한 패스 설명. 비상업 조건. ZefanCai와 별개", "cc-by-nc-4.0", "b4a89f5884f3482a5e894b2e7ff01db8ea033726", "", "LICENSE"],
-["멀티모달", "perplexity-ai/pplx-decider-v1.3", "Qwen/Qwen3.8-27B", "분류와 구간 추출 지원. 일반 선택과 추출 경로 구분", "apache-2.0", "1e8da83870a39a7213293b152d895c69ca8182e1", "", "LICENSE"],
-["멀티모달", "vllm-sr/d3", "Qwen/Qwen3.8-27B", "vLLM Semantic Router의 d3 계열. 모델 크기와 세대별 지원 방식 확인", "apache-2.0", "62f07e54c6c3a5ff5f695107377edc43e1a86ea8", "", "LICENSE"],
-["멀티모달", "vllm-sr/d3-lite", "Qwen/Qwen3.5-0.8B", "vLLM Semantic Router의 d3 계열. 모델 크기와 세대별 지원 방식 확인", "apache-2.0", "6c01fba14e74f63b70e1ef442b0b6d1b934339d5", "", "LICENSE"],
-["멀티모달", "vllm-sr/d3-mini", "Qwen/Qwen3.5-4B", "vLLM Semantic Router의 d3 계열. 모델 크기와 세대별 지원 방식 확인", "apache-2.0", "df99bf4ca4418bc6908ee68e9b7479af1f3b8800", "", "LICENSE"],
-["멀티모달", "vllm-sr/d3-nano", "Qwen/Qwen3.5-2B", "vLLM Semantic Router의 d3 계열. 모델 크기와 세대별 지원 방식 확인", "apache-2.0", "8198c9f763b046605b2f4827b4999971fa2c92c4", "", "LICENSE"],
-["멀티모달", "vllm-sr/d3-ultra", "미기재", "vLLM Semantic Router의 d3 계열. 모델 크기와 세대별 지원 방식 확인", "apache-2.0", "3ac9ff15579ca9193a0d44f4fa9056f2ea62731d", "", "LICENSE"],
-["멀티모달", "vllm-sr/d3.1-nano", "Qwen/Qwen3.5-2B", "vLLM Semantic Router의 d3 계열. 모델 크기와 세대별 지원 방식 확인", "apache-2.0", "b7b1be1c6856c965d8ace1efee278669ac815599", "", "LICENSE"],
-["범용 결정", "Mapika/decider-0.8b", "Qwen/Qwen3.5-0.8B-Base", "Mapika. 체크포인트별 후보 로짓과 온도 설정 확인. 35B-A3B는 MoE", "apache-2.0", "a0a01d6f8135298f400a8c856b355793012ae971", "https://github.com/Mapika/decider", ""],
-["범용 결정", "Mapika/decider-12b-vision", "google/gemma-4-12B-it", "Mapika. 체크포인트별 후보 로짓과 온도 설정 확인. 35B-A3B는 MoE", "apache-2.0", "f695b8d92e7bacc1998397d433adf8f57ed8c4cc", "https://github.com/Mapika/decider", ""],
-["범용 결정", "Mapika/decider-2b", "Qwen/Qwen3.5-2B-Base", "Mapika. 체크포인트별 후보 로짓과 온도 설정 확인. 35B-A3B는 MoE", "apache-2.0", "7614a6c7ea5a047aa7d7bcfb1a0015469381c3e3", "https://github.com/Mapika/decider", ""],
-["범용 결정", "Mapika/decider-35b-a3b", "Qwen/Qwen3.5-35B-A3B-Base", "Mapika. 체크포인트별 후보 로짓과 온도 설정 확인. 35B-A3B는 MoE", "apache-2.0", "91470e65478656eb68fde8c0ccdfe575d69d0309", "https://github.com/Mapika/decider", ""],
-["범용 결정", "Mapika/decider-4b", "Qwen/Qwen3.5-4B-Base", "Mapika. 체크포인트별 후보 로짓과 온도 설정 확인. 35B-A3B는 MoE", "apache-2.0", "585473dec4fa93f0325c2bf02dda7273b61f44c1", "https://github.com/Mapika/decider", ""],
-["범용 결정", "OmniJev/OneJev-4B", "Qwen/Qwen3.5-4B", "OneJev. Qwen과 Gemma 판본의 모달리티가 다름", "apache-2.0", "f1d42765df906c6a5628dae6f8b7d6d05fd4f6e7", "https://github.com/OmniJev/OneJev", ""],
-["범용 결정", "OmniJev/OneJev1.6-0.8B", "Qwen/Qwen3.5-0.8B", "OneJev. Qwen과 Gemma 판본의 모달리티가 다름", "apache-2.0", "8125a8bede3b1ef65e179a14cf0d44c2bc5d2df4", "https://github.com/OmniJev/OneJev", ""],
-["범용 결정", "OmniJev/OneJev1.7g-31B", "google/gemma-4-31B-it", "OneJev. Qwen과 Gemma 판본의 모달리티가 다름", "apache-2.0", "aa3531c92dd536b34eebadffd9c562f668148dea", "https://github.com/OmniJev/OneJev", ""],
-["범용 결정", "StrandsAgents/strands-decider-26B-A4B-gemma4-v2-2611", "google/gemma-4-26B-A4B-it", "Strands 에이전트용 판정. 가중치와 어댑터 배포 구분", "apache-2.0", "099eb33e6c4ac0dafc967f73c0042a0cf3e78758", "", "LICENSE"],
-["범용 결정", "StrandsAgents/strands-decider-2B-hobson-v21", "Qwen/Qwen3.5-2B-Base", "Strands 에이전트용 판정. 가중치와 어댑터 배포 구분", "apache-2.0", "5c9d44fdeb3bc2de8f0d0340f79b7b801671315b", "", "LICENSE.md"],
-["범용 결정", "SupersonicLabs/Julia-2", "미기재", "Julia 2 계열. Julia 1의 한도와 구조를 일괄 적용하지 말 것", "apache-2.0", "b3e610b47d140cc4fcbd00d7b58b86184a13bcff", "", "LICENSE"],
-["범용 결정", "SupersonicLabs/Julia-2-Flash", "SupersonicLabs/Julia-2", "Julia 2 계열. Julia 1의 한도와 구조를 일괄 적용하지 말 것", "apache-2.0", "2656be556d8a36be317ce7cc27cb6d0fcdbef67b", "", "LICENSE"],
-["범용 결정", "SupersonicLabs/Julia-2-Nano", "SupersonicLabs/Julia-2", "Julia 2 계열. Julia 1의 한도와 구조를 일괄 적용하지 말 것", "apache-2.0", "96bfb8a5cbc51643bb28fb7b96f45feed8bb0449", "", "LICENSE"],
-["범용 결정", "baselabs/bison-1", "google/gemma-4-31B-it", "Base Labs. 원본과 변경분의 라이선스를 구분", "mit-and-apache-2.0", "bf8350b2c59eb6c36e95d02a2af870aec18724a7", "", "LICENSE"],
-["범용 결정", "baselabs/elephant-1", "Qwen/Qwen3.5-9B", "Base Labs. 원본과 변경분의 라이선스를 구분", "mit-and-apache-2.0", "2e80345f1e41b2c1eaff8ae2538c0ac657210c44", "", "LICENSE"],
-["범용 결정", "baselabs/groundhog-1", "google/gemma-4-26B-A4B-it", "Base Labs. 원본과 변경분의 라이선스를 구분", "mit-and-apache-2.0", "f4e4a46e0f7f14499dc1e5b080e3b50f2333ded8", "", "LICENSE"],
-["범용 결정", "baselabs/joey-1", "Qwen/Qwen3.5-2B", "Base Labs. 원본과 변경분의 라이선스를 구분", "mit-and-apache-2.0", "87eb48acc94c1ed7ebc7bff6c66ca326ce578bf9", "", "LICENSE"],
-["범용 결정", "baselabs/mammoth-1", "Qwen/Qwen3.5-27B", "Base Labs. 원본과 변경분의 라이선스를 구분", "mit-and-apache-2.0", "858aab610d4d124315ebf72d2f36c5e7341f758f", "", "LICENSE"],
-["범용 결정", "fastino/GLiDE-0.4B", "미기재", "GLiDE. 0.4B 인코더는 질문별 판독과 마이크로배칭 사용", "fastino-community", "16fb9d63cc34d1b4b5a1fb7cbf2d9d4a3dd5ad71", "", "LICENSE"],
-["범용 결정", "fastino/GLiDE-27B", "미기재", "GLiDE. 0.4B 인코더는 질문별 판독과 마이크로배칭 사용", "fastino-community", "061c7d4312670f98261c007f5fd24851a64124dc", "", "LICENSE"],
-["범용 결정", "h2oai/h2o-lightning-4b", "Qwen/Qwen3.5-4B", "H2O Lightning 4B", "apache-2.0", "16910602afefc1ac381cc2a2e6f4fd51856b8ac4", "", "LICENSE"],
-["범용 결정", "morriszjm/AnyJev-Tacitus-31B", "google/gemma-4-31B-it", "AnyJev 관련 학습 모델. 도구 자체와 구분", "apache-2.0", "616d51437306694b0c13e56b8ed5d1f79874cabb", "https://github.com/nokia-applied-research/AnyJev", ""],
-["범용 결정", "morriszjm/Tacit-4B", "Qwen/Qwen3-4B", "AnyJev 관련 학습 모델. 도구 자체와 구분", "apache-2.0", "af3fa1dc3cd98f937ab2ccedd4df8613fce5f1e5", "https://github.com/nokia-applied-research/AnyJev", "LICENSE"],
-["범용 결정", "sKT-Ai-Labs/Speed-2-Decider-Pro", "미기재", "직접 학습한 MoE 결정 모델", "apache-2.0", "72ce4694dfa8ab738893eb28fd28a96d3aff3f54", "", ""],
-["범용 결정", "shgao/rsi-jev-v3.0-qwen3.5-2b", "Qwen/Qwen3.5-2B-Base", "RSI-Jev. 텍스트 및 VL 세대 구분", "apache-2.0", "c778b68dd5c20e67ac7ca8d8ef1f9a1258a687a5", "https://github.com/Shanghua-Gao/RSI-Jev", ""],
-["범용 결정", "shgao/rsi-jev-v7.1-vl-4b", "Qwen/Qwen3.5-4B", "RSI-Jev. 텍스트 및 VL 세대 구분", "apache-2.0", "e9f0c021f7a367fda398c2a1a48d9e29bda9be97", "https://github.com/Shanghua-Gao/RSI-Jev", "LICENSE"],
-["범용 결정", "vllm-sr/Decision-2.0-Nox-4B", "Qwen/Qwen3.5-4B-Base", "vLLM Semantic Router Decision 2.0 계열", "apache-2.0", "ae269ecf34a0b3a89026bc1afd9c995279212fad", "", "LICENSE"],
-["선택형", "togethercomputer/Tev1-4B-experimental", "Qwen/Qwen3.5-4B", "실험판. 모델 카드에 미세조정 가중치 라이선스 확정 전으로 기재", "미표기", "0b7becf017daa0e5eb222f8ce7483c8c8259c52f", "https://github.com/togethercomputer/tev1", ""],
-["소형 결정", "VTXAI/VTX-JEV-1", "미기재", "VTX 전용 소형 결정 모델", "apache-2.0", "79abe5512ec65479953f119d593708fee492f5c7", "", "LICENSE"],
-["소형 결정", "lostargon/Tiny-Jev", "Qwen/Qwen3-0.6B", "Qwen3-0.6B. AnkitAI의 TinyJev와 별개", "apache-2.0", "62449fb3272d68fb8c8fe8a33082566643a76d0b", "", ""],
-["양방향 판독", "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16", "nvidia/Nemotron-Labs-Diffusion-8B", "Ministral 3 기반 양방향 어텐션. BF16 가중치와 NVFP4 측정 구분", "openmdw-1.1", "cb83b363e8cbef0b2345a5f656eee0c5fc820146", "", "LICENSE"],
-["언어 특화", "carrtesy/EXAONE-4.0-1.2B-JEV", "LGAI-EXAONE/EXAONE-4.0-1.2B", "개인 EXAONE 파생 모델. 공식 LG 배포가 아니며 카드에 비상업 명시", "exaone", "bc5012eabb1c5231cafec849843e51bbb5fb9630", "", "LICENSE"],
-["언어 특화", "onyul-ai/K-Decision-9B-v2", "Qwen/Qwen3.5-9B", "한국어 특화. 카드에서 fitted 평가와 별도 평가를 구분", "apache-2.0", "a29975a2c48028eecd02135eb60b4e07fdff3bb4", "", ""],
-["오디오", "FunAudioLLM/Qwen-Audio-3.1-Jev", "미기재", "음성·소리 입력 판단. 비상업·동일조건변경허락 표기 확인", "cc-by-nc-sa-4.0", "79d3b958595e3b545702f8d1b92fa0e959d6f613", "", "LICENSE"],
-["오디오", "FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny", "미기재", "음성·소리 입력 판단. 비상업·동일조건변경허락 표기 확인", "cc-by-nc-sa-4.0", "867e0a0a635624797696f3896a7301eabc3a5af5", "", "LICENSE"],
-["오디오", "PolyAI/Dialog-DCN-1-1.7B", "Qwen/Qwen3-ASR-1.7B-hf", "스트리밍 오디오 객관식 결정", "apache-2.0", "014d2986c9a2f305f92824ab85ba97a83eeb9d03", "", "LICENSE"],
-["이중 인코더", "jevhome/jevhome-E", "ibm-granite/granite-embedding-small-english-r2", "jevhome-E. 후보와 상태 별도 인코딩. 비상업 조건", "cc-by-nc-4.0", "30618e0dc9890671b99d095e86c43e92ae625bff", "https://github.com/Jibril-Frej/jev-at-home", ""],
-["인접 과제", "Cloudflare/clairic", "Qwen/Qwen3.8-27B", "Clairic 구조화 추출. Clef 분류와 구분", "apache-2.0", "2c161be5cc71bacd6605b99a8c07547e58cfa434", "", "LICENSE"],
-["인접 과제", "Cloudflare/clairic-flash", "Qwen/Qwen3.5-9B", "Clairic 구조화 추출. Clef 분류와 구분", "apache-2.0", "36ad68b999560f56b57ef16a22180f8cb83c6d77", "", "LICENSE"],
-["인접 과제", "fastino/GLiNER2.5-Decide", "fastino/gliner2-large-v1", "동적 라벨 분류 모델. TypeSafe 전체 API 호환은 별도 확인", "apache-2.0", "9d1bfb848cd16d93ee56ccbc59cd92bf0f284d90", "", ""],
-["인접 과제", "fastino/GLiNER2.5-multi-Decide", "fastino/gliner2.5-multi-v1", "동적 라벨 분류 모델. TypeSafe 전체 API 호환은 별도 확인", "apache-2.0", "36e46e4c94b7307e8bd59b23b6dfa36519a23269", "", ""],
-["인코더", "SupersonicLabs/Julia-1", "jhu-clsp/mmBERT-small", "mmBERT-small과 학습 헤드. 직접 2~20개 선택지. 학습 파이프라인 비공개", "apache-2.0", "9c4e0c5870f7841fb74a23033eab723b3fea7bd7", "", ""],
-["인코더", "com-kotobalabs/open-jev-deberta-v3-large", "microsoft/deberta-v3-large", "DeBERTa-v3-large와 별도 헤드. 단일 입력에 여러 질문을 함께 인코딩", "apache-2.0", "188ee67a5c93122b916e5acd5bdb0cb3623e380a", "", ""],
-["인코더", "heman10x/rlcd-modernbert-151m", "knowledgator/gliclass-modern-base-v2.0", "Verdict 151M. ONNX와 safetensors. 별도 2.0 프로젝트와 버전 구분", "apache-2.0", "8af2496eb63c7fa66d7d234e1f62629380030eb4", "https://github.com/Heman10x-NGU/Verdict-open-jev", ""],
-["임베딩 유사도", "Contrastive-LM/CLM-v0.1-8B", "Qwen/Qwen3-8B", "고정 Qwen3-8B에 쓰는 투영 헤드. 전체 백본은 별도 필요", "apache-2.0", "e939398d4556fcd9400c76fa8c5a513202f42b0a", "https://github.com/Contrastive-LM/CLM", "LICENSE"],
-["임베딩 유사도", "kakaocorp/kanana-2-v-decide-3b-2611", "미기재", "한국어·영어와 이미지. 상태·질문과 후보 임베딩의 코사인 유사도 사용", "kanana-open-license", "12820d654ed9789a0f7f48daeee1703c3483c464", "", "LICENSE"],
-["특화", "C-Tianyu/NanoJev", "Qwen/Qwen3-0.6B", "게임 행동 분포. 소스 MIT와 가중치 조건 구분", "미표기", "047b927b30882a1138fc504821b82ac145a4b81a", "https://github.com/TianyuCodings/NanoJev", ""],
-["특화", "OmniJev/PlayJev-0.8B", "Qwen/Qwen3.5-0.8B-Base", "소형 게임의 행동 결정", "apache-2.0", "a7348002b1e159add7037d6d50812cd4db2d96e9", "", ""],
-["특화", "TokenRhythm/NeoHorse-Jev-4B", "TokenRhythm/NeoHorse-1-4B", "에이전트 워크플로 결정", "apache-2.0", "434cb21d3a994a953d3ae5788405fcb2c4970554", "", ""],
-["특화", "ZhuYuhan/VideoJev-35B-A3B", "Qwen/Qwen3.6-35B-A3B", "영상 시간 구간 관련 후보 채점", "apache-2.0", "f317c65c8cba447f66b64c1356db17803d14fc3f", "", "LICENSE"],
-["특화", "aiXcoder/aiXdecision-261115", "Qwen/Qwen3.5-4B", "소프트웨어 엔지니어링용 텍스트 판정", "apache-2.0", "c06cea00ea8db74275e62a0f75cb5f814a7f71fa", "", "LICENSE"],
-["특화", "aimeigaoshou/agent-jev", "Qwen/Qwen3-0.6B", "코딩 자동완성 관련 의사결정 체크포인트", "apache-2.0", "0e2593e6e6c0eade0700712ac13c4389aa7654cc", "", ""],
-["특화", "ant-intl/Shield-Jev-1.0-27B", "미기재", "기업 위험·준법 판단. 근거 부족 및 해당 후보 없음 평가", "미표기", "23a0eab19008c15b2cf6de31477834115da70e75", "", ""],
-["특화", "ant-intl/Shield-Jev-1.0-9B", "baselabs/elephant-1", "기업 위험·준법 판단. 근거 부족 및 해당 후보 없음 평가", "미표기", "232a42a6887b8dd87d6e796d53e44ad62149e3c0", "", ""],
-["특화", "davanstrien/ocr-decision-0.8b", "OmniJev/OneJev1.6-0.8B", "OCR 전 페이지 분류", "apache-2.0", "2d11e11b7a7d3c2f3de1f1cd8a025b7b8df6eed7", "", ""],
-["특화", "grafanalabs/gavel-1-flash", "perplexity-ai/pplx-decider-flash-v1.3", "에이전트 세션 평가. 비인과 어텐션과 255행 판독 헤드", "apache-2.0", "7efaaf8a1971b05f84f2bce9ecc227eba735bfb6", "", "LICENSE"],
-["특화", "openbmb/MiniCPM-OCR-Jev", "Qwen/Qwen3.5-2B", "OCR 후보 결과의 정확성 판정", "apache-2.0", "a0ed278eb6aa1f333a711665ab610055a4a816ab", "", ""],
-["특화", "vllm-sr/vela3.1-pico-150m", "dmis-lab/UltraBERT-150M", "Vela. 결정과 구간 탐지를 결합", "apache-2.0", "8d64b784777d2cf7d5527a0edab769bc323c84c1", "", "LICENSE"],
-["포인터", "AnkitAI/TinyJev-4B", "Qwen/Qwen3.5-4B", "v2는 Qwen3.5-4B 기반. lostargon/Tiny-Jev와 별개", "apache-2.0", "9c484f25754c5dedd2ca4d6b110dca956c52b7bb", "https://github.com/ankit-aglawe/tinyjev", ""],
-["포인터", "SimpleJev/JevAny-Gemma-4B-LoRA", "google/gemma-4-E4B-it", "JevAny 포인터 판본. 기반 모델 별도 필요", "apache-2.0", "cd887e4a087e76396470f42d54d9e681cec4e0c4", "https://github.com/SimpleJev/JevAny", "LICENSE"],
-["포인터", "SimpleJev/JevAny-Qwen3.5-4B-LoRA", "Qwen/Qwen3.5-4B", "JevAny 포인터 판본. 기반 모델 별도 필요", "apache-2.0", "1c7aa9bab14ac347aeb917c0bcd757838a8a78ce", "https://github.com/SimpleJev/JevAny", "LICENSE"],
-["포인터", "jaredpalmer/kev-0.8b", "Qwen/Qwen3.5-0.8B-Base", "LoRA와 포인터 헤드. 별도 기반 가중치 필요. 하이브리드 모델은 질문별 행 사용", "apache-2.0", "bf75a6a8848ea6960ff2ed108d9ed44c2941174f", "https://github.com/jaredpalmer/kev", ""],
-["포인터", "jaredpalmer/kev-27b", "Qwen/Qwen3.8-27B", "전체 백본 미세조정과 포인터 헤드. 소형 Kev와 학습 방식이 다름", "apache-2.0", "af0e6d551bdc2cc724f3e9d7a8bee1cd4fb8f7bf", "https://github.com/jaredpalmer/kev", ""],
-["포인터", "jaredpalmer/kev-4b", "Qwen/Qwen3.5-4B-Base", "LoRA와 포인터 헤드. 별도 기반 가중치 필요. 하이브리드 모델은 질문별 행 사용", "apache-2.0", "6cfce5c2fa4b4bd64026336ab649c5ca78857d52", "https://github.com/jaredpalmer/kev", ""],
-["포인터", "jaredpalmer/kev-9b", "Qwen/Qwen3.5-9B-Base", "LoRA와 포인터 헤드. 별도 기반 가중치 필요. 하이브리드 모델은 질문별 행 사용", "apache-2.0", "db029f08b290afd9fee4aa4bbcd9ae48602d1eb0", "https://github.com/jaredpalmer/kev", ""],
-["학습 헤드", "nandakishorm/vega-U", "Qwen/Qwen3.5-0.8B (기본) · Qwen3.5-4B · Qwen3.8-27B · Gemma 3 1B IT", "고정 백본과 별도 14.3M 결정 엔진. 백본별 변환층·보정값과 별도 기반 가중치 필요", "apache-2.0", "0086015d15fcb924d8d734deaecefa85dec5457e", "https://github.com/NandhaKishorM/vegaml", ""],
-["학습 헤드", "huaweifeng/any2jev-qwen3-0.6b", "Qwen/Qwen3-0.6B", "any2jev 도구로 학습한 어댑터와 헤드", "apache-2.0", "469bf47269441f4226325d9a78b8df84bc9d8e28", "https://github.com/hwfengcs/any2jev", ""],
-["후보 번호 트라이", "Athekunal/llm-jev-qwen3-0.6b", "Qwen/Qwen3-0.6B", "후보 번호의 토큰 경로별 채점. 논문의 포인터 비교군으로 해석하면 안 됨", "apache-2.0", "0d55402ba6fed096bce753b4cbdd4d70076ae8d7", "https://github.com/Athe-kunal/decision-models", ""],
-["후보 번호 트라이", "Athekunal/llm-jev-qwen3-4b", "Qwen/Qwen3-4B", "후보 번호의 토큰 경로별 채점. 논문의 포인터 비교군으로 해석하면 안 됨", "apache-2.0", "6b4499fd2005489a885f85011fd1c2e7ee5de69b", "https://github.com/Athe-kunal/decision-models", ""],
-["후보 토큰", "SimpleJev/JevAny-Qwen3.5-4B-Direct-Token-LoRA", "Qwen/Qwen3.5-4B", "JevAny direct-token 판본. 같은 기반 모델의 포인터 판본과 구분", "apache-2.0", "4c7fd2539994f37f5db3130704f528f011e448d1", "https://github.com/SimpleJev/JevAny", "LICENSE"],
-["후보 토큰", "alibiserikbay/JevK5", "Qwen/Qwen3.5-4B", "16개 초과 선택지는 여러 번 판독. 별도 온도 적용", "apache-2.0", "c4f7fdb3aeab5582336406e78d3bef11bf98833d", "https://github.com/allebee/jevk5", ""],
-["후보 토큰", "bespokelabs/Bespoke-Nimble-9B", "Qwen/Qwen3.5-9B", "Nimble. 초기 9B와 v3·v4의 공개 조건과 질문 유형 차이 확인", "apache-2.0", "bd792f44ec8e265be861bfcdf4e05967ffe0e858", "https://github.com/bespokelabsai/nimble", "LICENSE"],
-["후보 토큰", "bespokelabs/Bespoke-Nimble-9B-v3", "Qwen/Qwen3.5-9B", "Nimble. 초기 9B와 v3·v4의 공개 조건과 질문 유형 차이 확인", "cc-by-nc-4.0", "8e927b9b4afdbb14479fac10a7364d1a695be208", "https://github.com/bespokelabsai/nimble", ""],
-["후보 토큰", "bespokelabs/Nimble-v4-max", "Qwen/Qwen3.8-27B", "Nimble. 초기 9B와 v3·v4의 공개 조건과 질문 유형 차이 확인", "cc-by-nc-4.0", "a29d86e2522ae2f0fbdff2051fdf0554a3134ad0", "https://github.com/bespokelabsai/nimble", ""],
-["후보 토큰", "frontier-infra/jebadiah-9b-v2", "Qwen/Qwen3.5-9B", "Jebadiah 9B v2. 질문 유형별 온도 보정", "apache-2.0", "10eb6f2e624357f4dfc613415e4b7ab72db9b6c3", "https://github.com/getainode/jebadiah", "LICENSE"],
-["후보별 스칼라", "ZefanCai/Open-Jev-27B-v1.1", "Qwen/Qwen3.8-27B", "독립 후보별 점수. 어댑터와 헤드 배포. openjev 조직과 별개", "apache-2.0", "28cf73067d5b337860bbef3c85b8b82ba8730956", "https://github.com/Zefan-Cai/Open-Jev", "LICENSE"],
-["후보별 스칼라", "ZefanCai/Open-Jev-2B", "Qwen/Qwen3.5-2B", "독립 후보별 점수. 어댑터와 헤드 배포. openjev 조직과 별개", "apache-2.0", "0c7aa498b1627be8da4acf34c863ff0ee0a92785", "https://github.com/Zefan-Cai/Open-Jev", "LICENSE"],
-["후보별 스칼라", "ZefanCai/Open-Jev-9B", "Qwen/Qwen3.5-9B", "독립 후보별 점수. 어댑터와 헤드 배포. openjev 조직과 별개", "apache-2.0", "47e966881e489511c0c7f5633a9e1960a676a551", "https://github.com/Zefan-Cai/Open-Jev", "LICENSE"]
+["결정·추출","antdigital-ai/LingDT-Decision-Fast-1.0","inclusionAI/Ling-3.0-tiny","Ling 기반 MoE. Choice·Noul·Score·Extract 지원 표기","미표기","681e6eed82c9869e0964c8a78a5cac5b0f74050d","",""],
+["공동 판독","Cloudflare/clef","Qwen/Qwen3.8-27B","Joint schema head로 여러 질문의 후보를 함께 채점. 모델별 입력 형식 확인","apache-2.0","171287b2571042abec9e7b99752aee58216b0ed0","","LICENSE"],
+["공동 판독","Cloudflare/clef-2","Qwen/Qwen4-35B-A3B","Joint schema head로 여러 질문의 후보를 함께 채점. 모델별 입력 형식 확인","apache-2.0","0fe0dd34811ce7402715d7f37ea48ae3147394df","","LICENSE"],
+["공동 판독","Cloudflare/clef-flash","Qwen/Qwen3.5-9B","Joint schema head로 여러 질문의 후보를 함께 채점. 모델별 입력 형식 확인","apache-2.0","22b75507981345858dd152fbd9a6f8c0c4068b0a","","LICENSE"],
+["공동 판독","Cloudflare/clef-omni","Qwen/Qwen3-Omni-30B-A3B-Instruct","Joint schema head로 여러 질문의 후보를 함께 채점. 모델별 입력 형식 확인","apache-2.0","189097bdeaaaea246bd876310d4ae30f9a50415a","","LICENSE"],
+["공동 판독","assix-research/jev-system1-gemma4-26b-decide","google/gemma-4-26B-A4B-it","Gemma 기반 joint head. Cloudflare 배포와 별개","apache-2.0","68b4411911fe870e750bd70cf7384160851cf7f0","","LICENSE"],
+["교차 인코더","jevhome/jevhome-ettin-1b","jhu-clsp/ettin-encoder-1b","Ettin 기반. 비상업 조건","cc-by-nc-4.0","ea9175f8f7a6048146dde51dd1cce074642ef9e0","https://github.com/Jibril-Frej/jev-at-home",""],
+["라벨 투영","autotrust/AutoTrust-Decider-Mini-9B","Qwen/Qwen3.5-9B","AutoTrust 계열. 기반 모델과 전용 헤드 확인. TypeSafe 공식 모델로 볼 근거 없음 조회 별칭 autotrust/JEV-9B","apache-2.0","7ac669b8fb476ba926491e3d1c39f9330d68dbed","",""],
+["라벨 투영","autotrust/AutoTrust-Decider-Pro-27B","Qwen/Qwen3.8-27B","AutoTrust 계열. 기반 모델과 전용 헤드 확인. TypeSafe 공식 모델로 볼 근거 없음 조회 별칭 autotrust/JEV-27B","apache-2.0","14b425269ed24452e0a5ad5a8f3e51d139647a88","",""],
+["라벨 투영","autotrust/GEV-26B-Decide","google/gemma-4-26B-A4B-it","AutoTrust 계열. 기반 모델과 전용 헤드 확인. TypeSafe 공식 모델로 볼 근거 없음","apache-2.0","eea849038e792cd09aa731d59d586f0eaf2c18f6","",""],
+["라벨 투영","iapp/OpenThai-SystemOne","Qwen/Qwen3.5-0.8B-Base","태국어·영어. 256슬롯 헤드","apache-2.0","39f1067716ccd61f9981d7cb32e4bef365c7b5c5","https://github.com/iapp-technology/openthai-systemone",""],
+["로컬 추론","EldanRing/Winnow-12B","google/gemma-4-12B-it","Gemma 4 계열 GGUF. 대화와 결정 모드 구분","apache-2.0","0b5b7f98e718cf0faffd0acea3093b86ebf00b56","","LICENSE"],
+["로컬 추론","EldanRing/Winnow-E4B","google/gemma-4-E4B-it","Gemma 4 계열 GGUF. 대화와 결정 모드 구분","apache-2.0","17871fd27a880b3f8dad94841774db70e59fca47","","LICENSE"],
+["로컬 추론","feder-cr/jev","미기재","jevos v4 CPU 배포. 과거 이진 판정 버전과 구분","mit","95575aec49b6e90a30c94fef3d59b315dd060780","https://github.com/feder-cr/jev",""],
+["마스크 언어 모델","Athekunal/ultrabert-jev-150m-sigmoid-norm","dmis-lab/UltraBERT-150M","후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분","apache-2.0","289b7abcd60c6a57e205407e9e19c09bf2231a46","https://github.com/Athe-kunal/decision-models",""],
+["마스크 언어 모델","Athekunal/ultrabert-jev-150m-softmax-yes","dmis-lab/UltraBERT-150M","후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분","apache-2.0","e317faf527c71118a6a5f648002b29284044db96","https://github.com/Athe-kunal/decision-models",""],
+["마스크 언어 모델","Athekunal/ultrabert-jev-150m-softmax-yesno","dmis-lab/UltraBERT-150M","후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분","apache-2.0","b0e0028eb031976f33557337fb771c331ea3305b","https://github.com/Athe-kunal/decision-models",""],
+["마스크 언어 모델","Athekunal/ultrabert-jev-150m-sqrt-softplus","dmis-lab/UltraBERT-150M","후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분","apache-2.0","3b7a93a879258cf8242cdc73a98009e00724973e","https://github.com/Athe-kunal/decision-models",""],
+["마스크 언어 모델","Athekunal/ultrabert-jev-380m-sigmoid-norm","dmis-lab/UltraBERT-380M","후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분","apache-2.0","2f333c6d8357032372d25a77b498632efdf771e7","https://github.com/Athe-kunal/decision-models",""],
+["마스크 언어 모델","Athekunal/ultrabert-jev-380m-softmax-yes","dmis-lab/UltraBERT-380M","후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분","apache-2.0","24121d6d7e911dee3a678dbeb9c2ebdcd585d87a","https://github.com/Athe-kunal/decision-models",""],
+["마스크 언어 모델","Athekunal/ultrabert-jev-380m-softmax-yesno","dmis-lab/UltraBERT-380M","후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분","apache-2.0","26b8c0d3040d1bbc95c0bf57f33af25357fdb6ae","https://github.com/Athe-kunal/decision-models",""],
+["마스크 언어 모델","Athekunal/ultrabert-jev-380m-sqrt-softplus","dmis-lab/UltraBERT-380M","후보 앞 마스크의 어휘 로짓 사용. 이름 끝이 정규화 방식. 380M과 150M 구분","apache-2.0","bfe07f6c9aeafaf3e828b1e65ba026c18b104886","https://github.com/Athe-kunal/decision-models",""],
+["마커·학습 헤드","convaiinnovations/laya","ModernBERT-large","선택지 앞 마커와 별도 scorer. 영어·다국어·업무별 체크포인트 구분","apache-2.0","ed6524f5ce8961e6b8dbd25004fa9b8ac8e80ec5","https://github.com/NandhaKishorM/laya",""],
+["마커·학습 헤드","convaiinnovations/laya-multilingual","mmBERT-base","선택지 앞 마커와 별도 scorer. 영어·다국어·업무별 체크포인트 구분","apache-2.0","d271d5625fc09acfb6e28398584275fdbec9134f","https://github.com/NandhaKishorM/laya",""],
+["마커·학습 헤드","convaiinnovations/laya-typed-decisions","ModernBERT-large","선택지 앞 마커와 별도 scorer. 영어·다국어·업무별 체크포인트 구분","apache-2.0","4d97aac55f30519d9a992818523e81cd33eedc94","https://github.com/NandhaKishorM/laya",""],
+["마커·학습 헤드","wfzyx/von","answerdotai/ModernBERT-large","Von 1.3. 모델 카드에 유지보수 중단 명시","apache-2.0","3a34cbdfaa1e90f2a9eb6b3bfc5ac5c92a18cb01","https://github.com/wfzyx/von",""],
+["멀티모달","LiquidAI/d1-2B","LiquidAI/LFM3-VL-2B","Liquid d1. 이미지·동영상·오디오 지원 범위가 버전별로 다름. LFM 약관 확인","lfm1.0","8d1a2371d74692795ed438fef5c425f2978c80f0","","LICENSE"],
+["멀티모달","LiquidAI/d1-3B","LiquidAI/LFM2.5-VL-3B","Liquid d1. 이미지·동영상·오디오 지원 범위가 버전별로 다름. LFM 약관 확인","lfm1.0","05b80faf55536582ad5ffb2da7456f6a653acf71","","LICENSE"],
+["멀티모달","LiquidAI/d1-Omni-2B","LiquidAI/LFM3-Omni-2B","Liquid d1. 이미지·동영상·오디오 지원 범위가 버전별로 다름. LFM 약관 확인","lfm1.0","a0b7ef8eb06a45718a171cf08ac774a5d34432b8","","LICENSE"],
+["멀티모달","LiquidAI/d1-omni-600M","LiquidAI/LFM2.5-Encoder-350M","Liquid d1. 이미지·동영상·오디오 지원 범위가 버전별로 다름. LFM 약관 확인","lfm1.0","02b55d7076f15129e59ab3f94783f32c4b088674","","LICENSE"],
+["멀티모달","Maincode/Matilda-Decision-v1","Qwen/Qwen3.8-27B","Maincode Matilda. 두 배포 ID를 독립 성능 근거로 합산하지 말 것","apache-2.0","be4954283ee026a279b01ffe21b7579b10d4465d","","LICENSE"],
+["멀티모달","Maincode/Matilda-Jev-v1","Qwen/Qwen3.8-27B","Maincode Matilda. 두 배포 ID를 독립 성능 근거로 합산하지 말 것","apache-2.0","9496061cec94aba1e26099b74e374d35598a3dd9","","LICENSE"],
+["멀티모달","Rover00/WeMM-JEV","Qwen3.8-27B","여러 이미지와 텍스트. 질문별 판독","apache-2.0","a463f840c9259ff9139ab02181e01f20aca91b4b","",""],
+["멀티모달","Valen-Team/Valen-Decision-1.5-0.8B","Qwen/Qwen3.5-0.8B","텍스트·이미지·영상 결정","apache-2.0","dc9d3924ae3f129264b89ee6ce18ec30c8defb73","https://github.com/Liuziyu77/Valen","LICENSE"],
+["멀티모달","Valen-Team/Valen-Decision-1.5-2B","Qwen/Qwen3.5-2B","텍스트·이미지·영상 결정","apache-2.0","75fdaa502a76941ac9cd9194a4cee036fc303897","https://github.com/Liuziyu77/Valen","LICENSE"],
+["멀티모달","Valen-Team/Valen-Decision-1.5-4B","Qwen/Qwen3.5-4B","텍스트·이미지·영상 결정","apache-2.0","f3cf3ade53ec01c2ee46c878853947fdabd3b220","https://github.com/Liuziyu77/Valen","LICENSE"],
+["멀티모달","Valen-Team/Valen-Decision-1.5-9B","Qwen/Qwen3.5-9B","텍스트·이미지·영상 결정","apache-2.0","fbcca2709c82d0ff668b2247557b8cfac91e75c7","https://github.com/Liuziyu77/Valen","LICENSE"],
+["멀티모달","akhilaaa3/Jev-Omni","google/gemma-4-12B-it","텍스트·이미지·오디오·영상 입력 선택형","apache-2.0","fee89b076e2263bfa8bce8d34142caa4ca733a48","",""],
+["멀티모달","chaoliangUNSW/Jev-Style-2B-Decision-v4","Qwen/Qwen3.5-2B","이미지는 해당 PyTorch 빌드에서 지원. GGUF·MLX와 구별","apache-2.0","d87ecdef4d0df0c98a459eed8a99e238e6d403e0","","LICENSE"],
+["멀티모달","inclusionAI/LemonDecider","Qwen/Qwen3.5-4B","Qwen3.5 기반 LemonDecider","apache-2.0","4193a122beb01e1ecaf796daf288d5f4b949bae9","","LICENSE"],
+["멀티모달","omlab/VLX-Decide-1.0-2B","미기재","VLX-Decide 시각·언어 결정","omai-1.0","087c95c6144e99f07c0e7dfa62b179bef91a24b4","","LICENSE"],
+["멀티모달","openjev/OpenJev-2","Qwen/Qwen4-35B-A3B","웹 문서와 화면 등. 질문당 한 패스 설명. 비상업 조건. ZefanCai와 별개","cc-by-nc-4.0","1018fd8763e246e58ebe42a387eb40196ff94eae","","LICENSE"],
+["멀티모달","openjev/openjev","미기재","웹 문서와 화면 등. 질문당 한 패스 설명. 비상업 조건. ZefanCai와 별개","cc-by-nc-4.0","b4a89f5884f3482a5e894b2e7ff01db8ea033726","","LICENSE"],
+["멀티모달","perplexity-ai/pplx-decider-v1.3","Qwen/Qwen3.8-27B","분류와 구간 추출 지원. 일반 선택과 추출 경로 구분","apache-2.0","1e8da83870a39a7213293b152d895c69ca8182e1","","LICENSE"],
+["멀티모달","vllm-sr/d3","Qwen/Qwen3.8-27B","vLLM Semantic Router의 d3 계열. 모델 크기와 세대별 지원 방식 확인","apache-2.0","62f07e54c6c3a5ff5f695107377edc43e1a86ea8","","LICENSE"],
+["멀티모달","vllm-sr/d3-lite","Qwen/Qwen3.5-0.8B","vLLM Semantic Router의 d3 계열. 모델 크기와 세대별 지원 방식 확인","apache-2.0","6c01fba14e74f63b70e1ef442b0b6d1b934339d5","","LICENSE"],
+["멀티모달","vllm-sr/d3-mini","Qwen/Qwen3.5-4B","vLLM Semantic Router의 d3 계열. 모델 크기와 세대별 지원 방식 확인","apache-2.0","df99bf4ca4418bc6908ee68e9b7479af1f3b8800","","LICENSE"],
+["멀티모달","vllm-sr/d3-nano","Qwen/Qwen3.5-2B","vLLM Semantic Router의 d3 계열. 모델 크기와 세대별 지원 방식 확인","apache-2.0","8198c9f763b046605b2f4827b4999971fa2c92c4","","LICENSE"],
+["멀티모달","vllm-sr/d3-ultra","미기재","vLLM Semantic Router의 d3 계열. 모델 크기와 세대별 지원 방식 확인","apache-2.0","3ac9ff15579ca9193a0d44f4fa9056f2ea62731d","","LICENSE"],
+["멀티모달","vllm-sr/d3.1-nano","Qwen/Qwen3.5-2B","vLLM Semantic Router의 d3 계열. 모델 크기와 세대별 지원 방식 확인","apache-2.0","b7b1be1c6856c965d8ace1efee278669ac815599","","LICENSE"],
+["범용 결정","Mapika/decider-0.8b","Qwen/Qwen3.5-0.8B-Base","Mapika. 체크포인트별 후보 로짓과 온도 설정 확인. 35B-A3B는 MoE","apache-2.0","a0a01d6f8135298f400a8c856b355793012ae971","https://github.com/Mapika/decider",""],
+["범용 결정","Mapika/decider-12b-vision","google/gemma-4-12B-it","Mapika. 체크포인트별 후보 로짓과 온도 설정 확인. 35B-A3B는 MoE","apache-2.0","f695b8d92e7bacc1998397d433adf8f57ed8c4cc","https://github.com/Mapika/decider",""],
+["범용 결정","Mapika/decider-2b","Qwen/Qwen3.5-2B-Base","Mapika. 체크포인트별 후보 로짓과 온도 설정 확인. 35B-A3B는 MoE","apache-2.0","7614a6c7ea5a047aa7d7bcfb1a0015469381c3e3","https://github.com/Mapika/decider",""],
+["범용 결정","Mapika/decider-35b-a3b","Qwen/Qwen3.5-35B-A3B-Base","Mapika. 체크포인트별 후보 로짓과 온도 설정 확인. 35B-A3B는 MoE","apache-2.0","91470e65478656eb68fde8c0ccdfe575d69d0309","https://github.com/Mapika/decider",""],
+["범용 결정","Mapika/decider-4b","Qwen/Qwen3.5-4B-Base","Mapika. 체크포인트별 후보 로짓과 온도 설정 확인. 35B-A3B는 MoE","apache-2.0","585473dec4fa93f0325c2bf02dda7273b61f44c1","https://github.com/Mapika/decider",""],
+["범용 결정","OmniJev/OneJev-4B","Qwen/Qwen3.5-4B","OneJev. Qwen과 Gemma 판본의 모달리티가 다름","apache-2.0","f1d42765df906c6a5628dae6f8b7d6d05fd4f6e7","https://github.com/OmniJev/OneJev",""],
+["범용 결정","OmniJev/OneJev1.6-0.8B","Qwen/Qwen3.5-0.8B","OneJev. Qwen과 Gemma 판본의 모달리티가 다름","apache-2.0","8125a8bede3b1ef65e179a14cf0d44c2bc5d2df4","https://github.com/OmniJev/OneJev",""],
+["범용 결정","OmniJev/OneJev1.7g-31B","google/gemma-4-31B-it","OneJev. Qwen과 Gemma 판본의 모달리티가 다름","apache-2.0","aa3531c92dd536b34eebadffd9c562f668148dea","https://github.com/OmniJev/OneJev",""],
+["범용 결정","StrandsAgents/strands-decider-26B-A4B-gemma4-v2-2611","google/gemma-4-26B-A4B-it","Strands 에이전트용 판정. 가중치와 어댑터 배포 구분","apache-2.0","099eb33e6c4ac0dafc967f73c0042a0cf3e78758","","LICENSE"],
+["범용 결정","StrandsAgents/strands-decider-2B-hobson-v21","Qwen/Qwen3.5-2B-Base","Strands 에이전트용 판정. 가중치와 어댑터 배포 구분","apache-2.0","5c9d44fdeb3bc2de8f0d0340f79b7b801671315b","","LICENSE.md"],
+["범용 결정","SupersonicLabs/Julia-2","미기재","Julia 2 계열. Julia 1의 한도와 구조를 일괄 적용하지 말 것","apache-2.0","b3e610b47d140cc4fcbd00d7b58b86184a13bcff","","LICENSE"],
+["범용 결정","SupersonicLabs/Julia-2-Flash","SupersonicLabs/Julia-2","Julia 2 계열. Julia 1의 한도와 구조를 일괄 적용하지 말 것","apache-2.0","2656be556d8a36be317ce7cc27cb6d0fcdbef67b","","LICENSE"],
+["범용 결정","SupersonicLabs/Julia-2-Nano","SupersonicLabs/Julia-2","Julia 2 계열. Julia 1의 한도와 구조를 일괄 적용하지 말 것","apache-2.0","96bfb8a5cbc51643bb28fb7b96f45feed8bb0449","","LICENSE"],
+["범용 결정","baselabs/bison-1","google/gemma-4-31B-it","Base Labs. 원본과 변경분의 라이선스를 구분","mit-and-apache-2.0","bf8350b2c59eb6c36e95d02a2af870aec18724a7","","LICENSE"],
+["범용 결정","baselabs/elephant-1","Qwen/Qwen3.5-9B","Base Labs. 원본과 변경분의 라이선스를 구분","mit-and-apache-2.0","2e80345f1e41b2c1eaff8ae2538c0ac657210c44","","LICENSE"],
+["범용 결정","baselabs/groundhog-1","google/gemma-4-26B-A4B-it","Base Labs. 원본과 변경분의 라이선스를 구분","mit-and-apache-2.0","f4e4a46e0f7f14499dc1e5b080e3b50f2333ded8","","LICENSE"],
+["범용 결정","baselabs/joey-1","Qwen/Qwen3.5-2B","Base Labs. 원본과 변경분의 라이선스를 구분","mit-and-apache-2.0","87eb48acc94c1ed7ebc7bff6c66ca326ce578bf9","","LICENSE"],
+["범용 결정","baselabs/mammoth-1","Qwen/Qwen3.5-27B","Base Labs. 원본과 변경분의 라이선스를 구분","mit-and-apache-2.0","858aab610d4d124315ebf72d2f36c5e7341f758f","","LICENSE"],
+["범용 결정","fastino/GLiDE-0.4B","미기재","GLiDE. 0.4B 인코더는 질문별 판독과 마이크로배칭 사용","fastino-community","16fb9d63cc34d1b4b5a1fb7cbf2d9d4a3dd5ad71","","LICENSE"],
+["범용 결정","fastino/GLiDE-27B","미기재","GLiDE. 0.4B 인코더는 질문별 판독과 마이크로배칭 사용","fastino-community","061c7d4312670f98261c007f5fd24851a64124dc","","LICENSE"],
+["범용 결정","h2oai/h2o-lightning-4b","Qwen/Qwen3.5-4B","H2O Lightning 4B","apache-2.0","16910602afefc1ac381cc2a2e6f4fd51856b8ac4","","LICENSE"],
+["범용 결정","morriszjm/AnyJev-Tacitus-31B","google/gemma-4-31B-it","AnyJev 관련 학습 모델. 도구 자체와 구분","apache-2.0","616d51437306694b0c13e56b8ed5d1f79874cabb","https://github.com/nokia-applied-research/AnyJev",""],
+["범용 결정","morriszjm/Tacit-4B","Qwen/Qwen3-4B","AnyJev 관련 학습 모델. 도구 자체와 구분","apache-2.0","af3fa1dc3cd98f937ab2ccedd4df8613fce5f1e5","https://github.com/nokia-applied-research/AnyJev","LICENSE"],
+["범용 결정","sKT-Ai-Labs/Speed-2-Decider-Pro","미기재","직접 학습한 MoE 결정 모델","apache-2.0","72ce4694dfa8ab738893eb28fd28a96d3aff3f54","",""],
+["범용 결정","shgao/rsi-jev-v3.0-qwen3.5-2b","Qwen/Qwen3.5-2B-Base","RSI-Jev. 텍스트 및 VL 세대 구분","apache-2.0","c778b68dd5c20e67ac7ca8d8ef1f9a1258a687a5","https://github.com/Shanghua-Gao/RSI-Jev",""],
+["범용 결정","shgao/rsi-jev-v7.1-vl-4b","Qwen/Qwen3.5-4B","RSI-Jev. 텍스트 및 VL 세대 구분","apache-2.0","e9f0c021f7a367fda398c2a1a48d9e29bda9be97","https://github.com/Shanghua-Gao/RSI-Jev","LICENSE"],
+["범용 결정","vllm-sr/Decision-2.0-Nox-4B","Qwen/Qwen3.5-4B-Base","vLLM Semantic Router Decision 2.0 계열","apache-2.0","ae269ecf34a0b3a89026bc1afd9c995279212fad","","LICENSE"],
+["선택형","togethercomputer/Tev1-4B-experimental","Qwen/Qwen3.5-4B","실험판. 모델 카드에 미세조정 가중치 라이선스 확정 전으로 기재","미표기","0b7becf017daa0e5eb222f8ce7483c8c8259c52f","https://github.com/togethercomputer/tev1",""],
+["소형 결정","VTXAI/VTX-JEV-1","미기재","VTX 전용 소형 결정 모델","apache-2.0","79abe5512ec65479953f119d593708fee492f5c7","","LICENSE"],
+["소형 결정","lostargon/Tiny-Jev","Qwen/Qwen3-0.6B","Qwen3-0.6B. AnkitAI의 TinyJev와 별개","apache-2.0","62449fb3272d68fb8c8fe8a33082566643a76d0b","",""],
+["양방향 판독","nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16","nvidia/Nemotron-Labs-Diffusion-8B","Ministral 3 기반 양방향 어텐션. BF16 가중치와 NVFP4 측정 구분","openmdw-1.1","cb83b363e8cbef0b2345a5f656eee0c5fc820146","","LICENSE"],
+["언어 특화","carrtesy/EXAONE-4.0-1.2B-JEV","LGAI-EXAONE/EXAONE-4.0-1.2B","개인 EXAONE 파생 모델. 공식 LG 배포가 아니며 카드에 비상업 명시","exaone","bc5012eabb1c5231cafec849843e51bbb5fb9630","","LICENSE"],
+["언어 특화","onyul-ai/K-Decision-9B-v2","Qwen/Qwen3.5-9B","한국어 특화. 카드에서 fitted 평가와 별도 평가를 구분","apache-2.0","a29975a2c48028eecd02135eb60b4e07fdff3bb4","",""],
+["오디오","FunAudioLLM/Qwen-Audio-3.1-Jev","미기재","음성·소리 입력 판단. 비상업·동일조건변경허락 표기 확인","cc-by-nc-sa-4.0","79d3b958595e3b545702f8d1b92fa0e959d6f613","","LICENSE"],
+["오디오","FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny","미기재","음성·소리 입력 판단. 비상업·동일조건변경허락 표기 확인","cc-by-nc-sa-4.0","867e0a0a635624797696f3896a7301eabc3a5af5","","LICENSE"],
+["오디오","PolyAI/Dialog-DCN-1-1.7B","Qwen/Qwen3-ASR-1.7B-hf","스트리밍 오디오 객관식 결정","apache-2.0","014d2986c9a2f305f92824ab85ba97a83eeb9d03","","LICENSE"],
+["이중 인코더","jevhome/jevhome-E","ibm-granite/granite-embedding-small-english-r2","jevhome-E. 후보와 상태 별도 인코딩. 비상업 조건","cc-by-nc-4.0","30618e0dc9890671b99d095e86c43e92ae625bff","https://github.com/Jibril-Frej/jev-at-home",""],
+["인접 과제","Cloudflare/clairic","Qwen/Qwen3.8-27B","Clairic 구조화 추출. Clef 분류와 구분","apache-2.0","2c161be5cc71bacd6605b99a8c07547e58cfa434","","LICENSE"],
+["인접 과제","Cloudflare/clairic-flash","Qwen/Qwen3.5-9B","Clairic 구조화 추출. Clef 분류와 구분","apache-2.0","36ad68b999560f56b57ef16a22180f8cb83c6d77","","LICENSE"],
+["인접 과제","fastino/GLiNER2.5-Decide","fastino/gliner2-large-v1","동적 라벨 분류 모델. TypeSafe 전체 API 호환은 별도 확인","apache-2.0","9d1bfb848cd16d93ee56ccbc59cd92bf0f284d90","",""],
+["인접 과제","fastino/GLiNER2.5-multi-Decide","fastino/gliner2.5-multi-v1","동적 라벨 분류 모델. TypeSafe 전체 API 호환은 별도 확인","apache-2.0","36e46e4c94b7307e8bd59b23b6dfa36519a23269","",""],
+["인코더","SupersonicLabs/Julia-1","jhu-clsp/mmBERT-small","mmBERT-small과 학습 헤드. 직접 2~20개 선택지. 학습 파이프라인 비공개","apache-2.0","9c4e0c5870f7841fb74a23033eab723b3fea7bd7","",""],
+["인코더","com-kotobalabs/open-jev-deberta-v3-large","microsoft/deberta-v3-large","DeBERTa-v3-large와 별도 헤드. 단일 입력에 여러 질문을 함께 인코딩","apache-2.0","188ee67a5c93122b916e5acd5bdb0cb3623e380a","",""],
+["인코더","heman10x/rlcd-modernbert-151m","knowledgator/gliclass-modern-base-v2.0","Verdict 151M. ONNX와 safetensors. 별도 2.0 프로젝트와 버전 구분","apache-2.0","8af2496eb63c7fa66d7d234e1f62629380030eb4","https://github.com/Heman10x-NGU/Verdict-open-jev",""],
+["임베딩 유사도","Contrastive-LM/CLM-v0.1-8B","Qwen/Qwen3-8B","고정 Qwen3-8B에 쓰는 투영 헤드. 전체 백본은 별도 필요","apache-2.0","e939398d4556fcd9400c76fa8c5a513202f42b0a","https://github.com/Contrastive-LM/CLM","LICENSE"],
+["임베딩 유사도","kakaocorp/kanana-2-v-decide-3b-2611","미기재","한국어·영어와 이미지. 상태·질문과 후보 임베딩의 코사인 유사도 사용","kanana-open-license","12820d654ed9789a0f7f48daeee1703c3483c464","","LICENSE"],
+["특화","C-Tianyu/NanoJev","Qwen/Qwen3-0.6B","게임 행동 분포. 소스 MIT와 가중치 조건 구분","미표기","047b927b30882a1138fc504821b82ac145a4b81a","https://github.com/TianyuCodings/NanoJev",""],
+["특화","OmniJev/PlayJev-0.8B","Qwen/Qwen3.5-0.8B-Base","소형 게임의 행동 결정","apache-2.0","a7348002b1e159add7037d6d50812cd4db2d96e9","",""],
+["특화","TokenRhythm/NeoHorse-Jev-4B","TokenRhythm/NeoHorse-1-4B","에이전트 워크플로 결정","apache-2.0","434cb21d3a994a953d3ae5788405fcb2c4970554","",""],
+["특화","ZhuYuhan/VideoJev-35B-A3B","Qwen/Qwen3.6-35B-A3B","영상 시간 구간 관련 후보 채점","apache-2.0","f317c65c8cba447f66b64c1356db17803d14fc3f","","LICENSE"],
+["특화","aiXcoder/aiXdecision-261115","Qwen/Qwen3.5-4B","소프트웨어 엔지니어링용 텍스트 판정","apache-2.0","c06cea00ea8db74275e62a0f75cb5f814a7f71fa","","LICENSE"],
+["특화","aimeigaoshou/agent-jev","Qwen/Qwen3-0.6B","코딩 자동완성 관련 의사결정 체크포인트","apache-2.0","0e2593e6e6c0eade0700712ac13c4389aa7654cc","",""],
+["특화","ant-intl/Shield-Jev-1.0-27B","미기재","기업 위험·준법 판단. 근거 부족 및 해당 후보 없음 평가","미표기","23a0eab19008c15b2cf6de31477834115da70e75","",""],
+["특화","ant-intl/Shield-Jev-1.0-9B","baselabs/elephant-1","기업 위험·준법 판단. 근거 부족 및 해당 후보 없음 평가","미표기","232a42a6887b8dd87d6e796d53e44ad62149e3c0","",""],
+["특화","davanstrien/ocr-decision-0.8b","OmniJev/OneJev1.6-0.8B","OCR 전 페이지 분류","apache-2.0","2d11e11b7a7d3c2f3de1f1cd8a025b7b8df6eed7","",""],
+["특화","grafanalabs/gavel-1-flash","perplexity-ai/pplx-decider-flash-v1.3","에이전트 세션 평가. 비인과 어텐션과 255행 판독 헤드","apache-2.0","7efaaf8a1971b05f84f2bce9ecc227eba735bfb6","","LICENSE"],
+["특화","openbmb/MiniCPM-OCR-Jev","Qwen/Qwen3.5-2B","OCR 후보 결과의 정확성 판정","apache-2.0","a0ed278eb6aa1f333a711665ab610055a4a816ab","",""],
+["특화","vllm-sr/vela3.1-pico-150m","dmis-lab/UltraBERT-150M","Vela. 결정과 구간 탐지를 결합","apache-2.0","8d64b784777d2cf7d5527a0edab769bc323c84c1","","LICENSE"],
+["포인터","AnkitAI/TinyJev-4B","Qwen/Qwen3.5-4B","v2는 Qwen3.5-4B 기반. lostargon/Tiny-Jev와 별개","apache-2.0","9c484f25754c5dedd2ca4d6b110dca956c52b7bb","https://github.com/ankit-aglawe/tinyjev",""],
+["포인터","SimpleJev/JevAny-Gemma-4B-LoRA","google/gemma-4-E4B-it","JevAny 포인터 판본. 기반 모델 별도 필요","apache-2.0","cd887e4a087e76396470f42d54d9e681cec4e0c4","https://github.com/SimpleJev/JevAny","LICENSE"],
+["포인터","SimpleJev/JevAny-Qwen3.5-4B-LoRA","Qwen/Qwen3.5-4B","JevAny 포인터 판본. 기반 모델 별도 필요","apache-2.0","1c7aa9bab14ac347aeb917c0bcd757838a8a78ce","https://github.com/SimpleJev/JevAny","LICENSE"],
+["포인터","jaredpalmer/kev-0.8b","Qwen/Qwen3.5-0.8B-Base","LoRA와 포인터 헤드. 별도 기반 가중치 필요. 하이브리드 모델은 질문별 행 사용","apache-2.0","bf75a6a8848ea6960ff2ed108d9ed44c2941174f","https://github.com/jaredpalmer/kev",""],
+["포인터","jaredpalmer/kev-27b","Qwen/Qwen3.8-27B","전체 백본 미세조정과 포인터 헤드. 소형 Kev와 학습 방식이 다름","apache-2.0","af0e6d551bdc2cc724f3e9d7a8bee1cd4fb8f7bf","https://github.com/jaredpalmer/kev",""],
+["포인터","jaredpalmer/kev-4b","Qwen/Qwen3.5-4B-Base","LoRA와 포인터 헤드. 별도 기반 가중치 필요. 하이브리드 모델은 질문별 행 사용","apache-2.0","6cfce5c2fa4b4bd64026336ab649c5ca78857d52","https://github.com/jaredpalmer/kev",""],
+["포인터","jaredpalmer/kev-9b","Qwen/Qwen3.5-9B-Base","LoRA와 포인터 헤드. 별도 기반 가중치 필요. 하이브리드 모델은 질문별 행 사용","apache-2.0","db029f08b290afd9fee4aa4bbcd9ae48602d1eb0","https://github.com/jaredpalmer/kev",""],
+["학습 헤드","nandakishorm/vega-U","Qwen/Qwen3.5-0.8B (기본) · Qwen3.5-4B · Qwen3.8-27B · Gemma 3 1B IT","고정 백본과 별도 14.3M 결정 엔진. 백본별 변환층·보정값과 별도 기반 가중치 필요","apache-2.0","0086015d15fcb924d8d734deaecefa85dec5457e","https://github.com/NandhaKishorM/vegaml",""],
+["학습 헤드","huaweifeng/any2jev-qwen3-0.6b","Qwen/Qwen3-0.6B","any2jev 도구로 학습한 어댑터와 헤드","apache-2.0","469bf47269441f4226325d9a78b8df84bc9d8e28","https://github.com/hwfengcs/any2jev",""],
+["후보 번호 트라이","Athekunal/llm-jev-qwen3-0.6b","Qwen/Qwen3-0.6B","후보 번호의 토큰 경로별 채점. 논문의 포인터 비교군으로 해석하면 안 됨","apache-2.0","0d55402ba6fed096bce753b4cbdd4d70076ae8d7","https://github.com/Athe-kunal/decision-models",""],
+["후보 번호 트라이","Athekunal/llm-jev-qwen3-4b","Qwen/Qwen3-4B","후보 번호의 토큰 경로별 채점. 논문의 포인터 비교군으로 해석하면 안 됨","apache-2.0","6b4499fd2005489a885f85011fd1c2e7ee5de69b","https://github.com/Athe-kunal/decision-models",""],
+["후보 토큰","SimpleJev/JevAny-Qwen3.5-4B-Direct-Token-LoRA","Qwen/Qwen3.5-4B","JevAny direct-token 판본. 같은 기반 모델의 포인터 판본과 구분","apache-2.0","4c7fd2539994f37f5db3130704f528f011e448d1","https://github.com/SimpleJev/JevAny","LICENSE"],
+["후보 토큰","alibiserikbay/JevK5","Qwen/Qwen3.5-4B","16개 초과 선택지는 여러 번 판독. 별도 온도 적용","apache-2.0","c4f7fdb3aeab5582336406e78d3bef11bf98833d","https://github.com/allebee/jevk5",""],
+["후보 토큰","bespokelabs/Bespoke-Nimble-9B","Qwen/Qwen3.5-9B","Nimble. 초기 9B와 v3·v4의 공개 조건과 질문 유형 차이 확인","apache-2.0","bd792f44ec8e265be861bfcdf4e05967ffe0e858","https://github.com/bespokelabsai/nimble","LICENSE"],
+["후보 토큰","bespokelabs/Bespoke-Nimble-9B-v3","Qwen/Qwen3.5-9B","Nimble. 초기 9B와 v3·v4의 공개 조건과 질문 유형 차이 확인","cc-by-nc-4.0","8e927b9b4afdbb14479fac10a7364d1a695be208","https://github.com/bespokelabsai/nimble",""],
+["후보 토큰","bespokelabs/Nimble-v4-max","Qwen/Qwen3.8-27B","Nimble. 초기 9B와 v3·v4의 공개 조건과 질문 유형 차이 확인","cc-by-nc-4.0","a29d86e2522ae2f0fbdff2051fdf0554a3134ad0","https://github.com/bespokelabsai/nimble",""],
+["후보 토큰","frontier-infra/jebadiah-9b-v2","Qwen/Qwen3.5-9B","Jebadiah 9B v2. 질문 유형별 온도 보정","apache-2.0","10eb6f2e624357f4dfc613415e4b7ab72db9b6c3","https://github.com/getainode/jebadiah","LICENSE"],
+["후보별 스칼라","ZefanCai/Open-Jev-27B-v1.1","Qwen/Qwen3.8-27B","독립 후보별 점수. 어댑터와 헤드 배포. openjev 조직과 별개","apache-2.0","28cf73067d5b337860bbef3c85b8b82ba8730956","https://github.com/Zefan-Cai/Open-Jev","LICENSE"],
+["후보별 스칼라","ZefanCai/Open-Jev-2B","Qwen/Qwen3.5-2B","독립 후보별 점수. 어댑터와 헤드 배포. openjev 조직과 별개","apache-2.0","0c7aa498b1627be8da4acf34c863ff0ee0a92785","https://github.com/Zefan-Cai/Open-Jev","LICENSE"],
+["후보별 스칼라","ZefanCai/Open-Jev-9B","Qwen/Qwen3.5-9B","독립 후보별 점수. 어댑터와 헤드 배포. openjev 조직과 별개","apache-2.0","47e966881e489511c0c7f5633a9e1960a676a551","https://github.com/Zefan-Cai/Open-Jev","LICENSE"]
 ]
   </script>
 
   <script>
-    // =========================================================================
-    // Interactive State Variables for Live Seminar Demos
-    // =========================================================================
-
     const ticketAnswer = {
-      type: "choice",
       choice: "billing",
       probabilities: {billing: 0.89, tech: 0.08, fraud: 0.03}
     };
 
     // Panels share slide navigation and keep their selection when revisited.
-    const selectedTab = {backbone:0, handoff:0, kev:0, laya:0, ultra:0, context0:0, context1:0, context2:0, layout0:0, layout1:0, layout2:0};
-    function tabbed(group, labels, views) {
-      const selected = selectedTab[group];
+    const selectedTab = {};
+    function tabbed(group, labels, renderPanel) {
+      const selected = selectedTab[group] ?? 0;
       const tabs = labels.map((label,i) => `<button data-panel="${group}" data-index="${i}" aria-pressed="${selected===i}">${label}</button>`).join('');
-      return `<div class="panel-set"><div class="panel-nav">${tabs}</div><div class="panel-view">${views[selected]}</div></div>`;
+      return `<div class="panel-set"><div class="panel-nav">${tabs}</div><div class="panel-view">${renderPanel(selected)}</div></div>`;
     }
 
     // Illustrative token boundaries from Qwen3-0.6B (c1899de), with each name encoded separately.
@@ -644,7 +568,6 @@
       const color = jev ? '#6ee7b7' : '#b9bfff';
       const line = jev ? '#34d399' : '#818cf8';
       const name = departments.find(d=>d.id===ticketAnswer.choice).tokens.join('');
-      const json = answerTokens.join('');
       const readout = jev ? departments.map(({id,tokens},i)=>{
         const selected = id === ticketAnswer.choice;
         const p = ticketAnswer.probabilities[id];
@@ -699,14 +622,14 @@
           <path d="M482 274H885" stroke="${line}" opacity=".5"/>
           <text x="482" y="305" font-size="15" font-weight="700" fill="${color}">${jev
             ? '선택 결과　'+name+' · '+Math.round(ticketAnswer.probabilities[ticketAnswer.choice]*100)+'%'
-            : '생성 결과　<tspan class="font-mono-tech" xml:space="preserve">'+json+'</tspan>　→　'+name}</text>
+            : '생성 결과　<tspan class="font-mono-tech" xml:space="preserve">'+answerTokens.join('')+'</tspan>　→　'+name}</text>
           <text x="460" y="353" text-anchor="middle" font-size="13" fill="#acbbcf">${jev
             ? '부서 이름은 Qwen3-0.6B 토크나이저로 나눈 예시입니다. Jev가 실제로 나누는 위치는 다를 수 있습니다.'
             : 'Qwen3-0.6B 기준으로 위 JSON은 공백을 포함해 8토큰입니다. 오른쪽은 마지막 세 토큰을 생성하는 과정입니다.'}</text>
         </svg>`;
     }
 
-    // Shared input, independent tokenizers and readouts. Only the worked examples use invented scores.
+    // Each model uses its own tokenizer and readout.
     const backboneNote = '백본(Backbone)은 문의·질문·후보를 읽고 각 토큰의 문맥을 숫자 배열로 담아내는 모델 본체입니다.';
     const deptNames = departments.map(d=>d.tokens.join(''));
     let comparisonView = 'chart';
@@ -727,13 +650,13 @@
         name:'Kev',edition:'Kev-4B',base:'Qwen3.5-4B-Base',
         identity:'Qwen 기반 결정 모델',
         process:['각 부서 설명이 끝나는 곳에서','해당 부서의 정보를 가져옵니다.'],
-        takeaway:'포인터는 문의와 세 부서의 설명을 함께 읽고, 주어진 세 부서 중 한 곳을 고릅니다.'
+        takeaway:'포인터는 Qwen이 읽은 전체 입력 정보와 각 부서의 정보를 비교해 한 곳을 고릅니다.'
       },
       {
         name:'Laya',edition:'Laya · 약 322M',base:'mmBERT-base',
         identity:'양방향으로 읽는 결정 모델',
         process:['부서 이름 앞의 마스크에서','문의와 부서 정보를 함께 읽습니다.'],
-        takeaway:'세 마스크에서 읽은 정보를 같은 채점층에 넣으면 부서마다 점수가 하나씩 나옵니다.'
+        takeaway:'미리 학습한 채점층 하나가 세 마스크의 정보를 각각 받아 부서별 점수를 냅니다.'
       },
       {
         name:'UltraBERT-JEV',edition:'380M',base:'UltraBERT-380M',
@@ -928,10 +851,6 @@
       [[2,0],[0.7,0.35],[0,0.4]],
       [[5.18,1],[1.58,3],[0.9,3]]
     ];
-    const illustrativeOutput = (m,d)=>{
-      const [a,b]=scoreInputs[m][d];
-      return m===2?`yes ${a.toFixed(2)}  ·  no ${b.toFixed(2)}`:`[ ${a} ,  ${b} ]`;
-    };
     function contextFlow(m,d) {
       const r=readouts[m], c=modelColors[m], decision=d===3;
       const token=decision?'<|fim_suffix|>':r.token;
@@ -955,14 +874,14 @@
       }).join('');
       const center=Math.max(133,Math.min(785,tx));
       const desc=[
-        decision?'49번에서는 세 부서를 비교할 공통 기준을 만듭니다.':
+        decision?'49번에서는 문의와 세 부서 설명을 모두 읽습니다.':
           [ '28번은 결제팀 설명까지 읽습니다.',
             '36번은 기술지원팀 설명까지 읽습니다.',
             '48번에서 부정거래팀의 정보를 가져옵니다.' ][d],
         '질문과 부서 설명, 문의를 함께 읽습니다.',
         '문의와 부서 설명을 함께 읽습니다.'
       ][m];
-      const outputLabel=[decision?'공통 비교 기준 q':`선택지 벡터를 k${'₁₂₃'[d]}로 변환`,'채점층의 중간 계산 결과','어휘 출력층에서 두 점수 추출'][m];
+      const purpose=decision?'공통 기준을 만들 정보':'채점할 부서 정보';
       const stage=['Qwen3.5 · 어텐션','mmBERT + 질문 유형 + 2개 층','UltraBERT'][m];
       return plot(`${focus} 문맥. ${desc} ${token}의 위치 ${r.at[d]}에서 벡터를 읽습니다.`,`
         ${cards}
@@ -979,18 +898,18 @@
         ${centerText(460,301,`${r.at[d]}번의 문맥 벡터  ${vectorName(d)}`,17,ink,700)}
         ${arrowLine(592,623,282,c)}
         ${panelRect(627,241,277,83,'#102338','#344b64')}
-        ${centerText(765,270,outputLabel,14.5,c,650)}
-        ${centerText(765,301,illustrativeOutput(m,d),18,ink,700)}
-        ${centerText(460,349,'화살표는 정보가 전달될 수 있는 방향입니다. 오른쪽 아래 값은 채점 과정을 보여 주기 위한 가상 값입니다.',13.5,muted)}
+        ${centerText(765,270,purpose,14.5,c,650)}
+        ${centerText(765,301,headNames[m]+(m===0?'로':'으로')+' 전달',17,ink,700)}
+        ${centerText(460,349,'화살표가 모이는 위치에서 문맥 정보를 읽습니다. 부서 탭을 바꾸면 어떤 내용이 연결되는지 확인할 수 있습니다.',13.5,muted)}
       `);
     }
     function exploreContext(m) {
       const labels=m===0?[...deptNames,'공통 비교 기준 · 49번']:deptNames;
       const key='context'+m;
-      return tabbed(key,labels,labels.map((_,d)=>contextFlow(m,d)));
+      return tabbed(key,labels,d=>contextFlow(m,d));
     }
 
-    // The same illustrative values feed the extraction and arithmetic views.
+    // All scoring views use the same illustrative values.
     // Kev uses two nonzero coordinates out of 256 and unit temperature for this example.
     function candidateScore(m,d) {
       const [a,b]=scoreInputs[m][d];
@@ -1007,15 +926,15 @@
       const total=weights.reduce((sum,x)=>sum+x,0);
       return {scores,weights,total,prob:weights.map(x=>x/total)};
     }
-    function scoreChart(m) {
+    function scoreFormula(m) {
       const c=modelColors[m], r=readouts[m];
       const {scores,weights,prob,total}=scoreResult(m);
       const heading=[
-        '49번에서 만든 공통 기준 q = [ 4, 2 ]를 세 부서의 k와 각각 비교합니다.',
-        '세 부서에 같은 채점층을 적용합니다. 예시에서는 마지막에 첫째 값에서 둘째 값을 뺍니다.',
-        '각 부서의 yes 점수에서 no 점수를 뺍니다. 차이가 클수록 그 부서에 높은 확률을 줍니다.'
+        '부서 점수 s = (q · k) ÷ √dₚ　　공통 기준 q = [ 4, 2 ]　　비교 차원 dₚ = 256',
+        '부서 점수 s = w · g + b　　가중치 w = [ 1, −1 ]　　편향 b = 0',
+        '부서 점수 s = yes 점수 − no 점수　　예측 확률 = σ(s) ÷ 세 부서의 σ(s) 합'
       ][m];
-      const cols=['후보와 위치',['선택지 벡터에서 만든 k','채점층 중간값','어휘 점수  yes / no'][m],
+      const cols=['후보와 위치',['선택지 벡터에서 만든 k','채점층 중간값 g','어휘 점수  yes / no'][m],
         ['같은 자리끼리 곱해 더한 뒤 ÷ 16','같은 가중치 [ 1, −1 ] 적용','yes − no'][m],
         ['점수','점수','시그모이드'][m],m===2?'합으로 나눈 확률':'소프트맥스 확률'];
       const detail=[
@@ -1023,7 +942,7 @@
         '결제팀은 2 × 1 + 0 × (−1) = 2입니다. 세 후보에 같은 가중치를 써도 입력값이 달라 점수가 달라집니다.',
         `결제팀은 시그모이드로 바꾼 값 0.985를 세 값의 합 ${total.toFixed(3)}로 나눕니다.`
       ][m];
-      return plot(`${profiles[m].name} 채점 예시. ${deptNames.map((n,d)=>n+' '+(100*prob[d]).toFixed(m===2?1:0)+'%').join(', ')}`,`
+      return plot(`${profiles[m].name} 계산식. ${deptNames.map((n,d)=>n+' '+percentText(m,prob[d])).join(', ')}`,`
         ${panelRect(12,3,896,45,'#0e2035','#304c68')}
         ${svgText(28,31,'가상 예시',14.5,c,700)}
         ${svgText(121,31,heading,15,ink,600)}
@@ -1032,7 +951,7 @@
           const y=92+d*59, chosen=prob[d]===Math.max(...prob),col=chosen?'#6ee7b7':muted;
           const format=x=>x<0?`(${String(x).replace('-','−')})`:String(x);
           const [a,b]=scoreInputs[m][d];
-          const input=m===2?`${a.toFixed(2)} / ${b.toFixed(2)}`:illustrativeOutput(m,d);
+          const input=m===2?`${a.toFixed(2)} / ${b.toFixed(2)}`:`[ ${scoreText(a)},  ${scoreText(b)} ]`;
           const calc=m===0?`(4×${format(a)} + 2×${format(b)}) ÷ 16`:
             m===1?`${a} × 1 + ${b} × (−1)`:`${a.toFixed(2)} − ${b.toFixed(2)} = ${scores[d].toFixed(2)}`;
           const raw=m===2?weights[d].toFixed(3):scores[d].toFixed(2);
@@ -1048,7 +967,7 @@
             ${arrowLine(685,706,y+26,c)}
             ${panelRect(720,y+19,94,14,'#182e43','#29445f',5)}
             <rect x="720" y="${y+19}" width="${94*prob[d]}" height="14" rx="4" fill="${col}"/>
-            ${svgText(893,y+32,(prob[d]*100).toFixed(m===2?1:0)+'%',16.5,col,750,'end')}`;
+            ${svgText(893,y+32,percentText(m,prob[d]),16.5,col,750,'end')}`;
         }).join('')}
         ${centerText(460,297,detail,14.5,ink,600)}
         ${centerText(460,335,m===2?'세 확률 중 가장 높은 결제팀을 선택합니다.':'소프트맥스는 세 점수를 합이 1인 확률로 바꿉니다. 이 예시에서는 결제팀을 선택합니다.',16,'#a7f3d0',700)}
@@ -1349,129 +1268,200 @@
         '<|box_start|>와 <|box_end|>는 각 선택지의 시작과 끝을 표시합니다. **결정 토큰** <|fim_suffix|>는 세 부서의 설명 뒤에 한 번만 붙입니다.',
         '<bos>는 입력 시작, <eos>는 구간 종료 표시입니다. **마스크** <mask>는 각 부서 이름 앞의 16번, 28번, 37번에 있습니다.',
         '**마스크** <|mask|>는 결제팀 앞 91번, 기술지원팀 앞 127번, 부정거래팀 앞 160번에 있습니다.'
-      ][m],()=>tabbed('layout'+m,['입력 순서','전체 입력'],[tokenLayout(m),fullInput(m)]));
+      ][m],()=>tabbed('layout'+m,['입력 순서','전체 입력'],i=>i ? fullInput(m) : tokenLayout(m)));
       const context=step(3,'CONTEXT',[
-        '부서별 정보와 공통 비교 기준을 따로 읽습니다',
+        '부서별 정보와 전체 입력 정보를 따로 읽습니다',
         '맨 뒤에 넣은 문의도 각 부서 앞의 마스크에 반영됩니다',
-        '각 마스크에서 yes와 no에 점수를 매깁니다'
+        '각 마스크에서 문의와 부서 설명을 함께 읽습니다'
       ][m],[
         'Kev는 각 위치에서 그 자리까지 입력된 내용만 참고합니다. 어텐션은 그중 어떤 단어의 정보를 얼마나 반영할지 계산합니다.',
         '각 마스크는 왼쪽의 질문과 오른쪽의 부서 설명, 고객 문의를 함께 읽습니다. 같은 마스크를 넣어도 위치와 주변 단어가 달라 부서마다 다른 선택지 벡터가 나옵니다.',
-        '마스크 양쪽에 있는 문의와 부서 설명을 함께 읽습니다. 같은 문의라도 부서의 담당 업무에 따라 yes와 no의 점수가 달라집니다.'
+        '마스크 왼쪽에는 문의와 질문이, 오른쪽에는 부서 이름과 담당 업무가 있습니다. 각 마스크에 양쪽 문맥을 반영해 부서별 정보를 만듭니다.'
       ][m],[m===0?'어텐션':'양방향 문맥','후보 선택'],()=>contextNote(m),()=>exploreContext(m));
       const score=step(4,'SCORING',[
-        '공통 기준 q를 세 부서의 정보 k와 각각 비교합니다',
-        '같은 채점층이 부서마다 점수를 하나씩 계산합니다',
-        'yes 점수에서 no 점수를 뺍니다'
+        '포인터는 이번 문의에 가장 잘 맞는 부서를 가리킵니다',
+        '미리 학습한 채점층이 각 부서의 적합도를 평가합니다',
+        '어휘 출력층에서 yes와 no의 점수를 읽어 부서를 고릅니다'
       ][m],[
-        '49번에서 공통 기준 q를, 28번·36번·48번에서 부서별 k를 만듭니다. q와 각 k에서 같은 자리끼리 곱해 더한 뒤 16으로 나누면 부서별 점수가 나옵니다.',
-        '세 부서에 같은 채점층을 적용합니다. 각 마스크에서 가져온 숫자가 달라 부서마다 다른 점수가 나옵니다.',
-        '시그모이드는 두 점수의 차이를 0과 1 사이의 값으로 바꿉니다. 각 값을 세 값의 합으로 나누면 합이 100%인 부서별 확률이 나옵니다.'
-      ][m],[['포인터','내적'],['공유 채점층','MLP'],['어휘 출력층','시그모이드']][m],()=>scoreNote(m),()=>scoringDetails(m));
+        '같은 주문이 두 번 결제됐다는 문의입니다. 포인터는 49번에 담긴 전체 입력에서 비교 기준을 만들고, 각 부서의 정보가 이 기준에 얼마나 잘 맞는지 평가합니다.',
+        '세 부서 앞의 마스크에서 가져온 정보를 같은 채점층에 넣습니다. 채점층은 문의와 담당 업무가 얼마나 잘 맞는지 부서마다 점수 하나로 나타냅니다.',
+        '중복 결제 문의를 맡을 부서라면 yes, 아니라면 no에 높은 점수를 주도록 학습했습니다. 각 마스크에서 yes 점수가 no 점수보다 얼마나 높은지 비교합니다.'
+      ][m],[['포인터','공통 기준'],['공유 채점층','문맥 정보'],['어휘 출력층','yes와 no']][m],()=>scoreNote(m),()=>scoringDetails(m));
       return [insert,context,score];
     }
 
-    // Each column follows one department. Values are shared with the score table.
-    function maskFormula(m) {
-      const laya=m===1, c=modelColors[m], r=readouts[m];
-      const {scores,weights,prob,total}=scoreResult(m);
-      const columns=[179,460,741];
-      const down=(x,y,end)=>`<path d="M${x} ${y}V${end}m-5-5 5 5 5-5" fill="none" stroke="${c}" stroke-width="1.7"/>`;
-      const fmt=x=>String(+x.toFixed(2)).replace('-','−');
-      const digits=laya?0:1;
-      const percentages=prob.map(x=>(x*100).toFixed(digits)+'%');
-      const flow=columns.map((x,i)=>{
-        const [a,b]=scoreInputs[m][i];
-        const color=i?ink:c;
-        return `<g>
-          ${centerText(x,23,deptNames[i],17,color,700)}
-          ${centerText(x,48,`${r.token}  ·  ${r.at[i]}번  →  ${vectorName(i)}`,14,gold,600)}
-          ${down(x,58,78)}
-          ${down(x,116,135)}
-          ${centerText(x,157,laya?`g${'₁₂₃'[i]} = [ ${fmt(a)},  ${fmt(b)} ]`:`yes  ${fmt(a)}     no  ${fmt(b)}`,17,ink,700)}
-          ${down(x,169,187)}
-          ${centerText(x,210,laya?`${fmt(a)} × 1 + ${fmt(b)} × (−1)`:`${fmt(a)} − ${fmt(b)}`,16,ink,600)}
-          ${centerText(x,237,`s${'₁₂₃'[i]} = ${fmt(scores[i])}`,18,color,750)}
-          ${down(x,247,267)}
-        </g>`;
-      }).join('');
-      const scoreLine=laya
-        ? '소프트맥스  ( '+scores.map(fmt).join(' ,  ')+' )'
-        : '시그모이드 σ(s)  →  '+weights.map(x=>x.toFixed(3)).join(' ,  ')+'     ·     합 '+total.toFixed(3);
-      const label=laya?'공유 채점층　　s = w · g + b　　│　　중간값 g에 가중치 w = [ 1, −1 ]과 편향 b = 0 적용':
-        '어휘 출력층　　s = yes 점수 − no 점수　　│　　각 위치에서 두 단어의 점수만 읽습니다';
-      return plot(profiles[m].name+'의 계산식. '+label+'. '+percentages.join(', '),`
-        <path d="M319 9V66M600 9V66M319 129V250M600 129V250" stroke="#30445c" stroke-dasharray="3 6"/>
-        ${flow}
-        ${panelRect(45,80,830,35,laya?'#0b3033':'#201d40',laya?'#217e72':'#6754a2',7)}
-        ${centerText(460,103,label,15,c,650)}
-        ${panelRect(45,269,830,74,'#0b2232','#355573',10)}
-        ${centerText(460,293,scoreLine+(laya?'':'  →  확률 = σ(s) ÷ 합'),15,'#c9def2',600)}
-        ${columns.map((x,d)=>centerText(x,326,deptNames[d]+'   '+percentages[d],18,d?ink:'#6ee7b7',750)).join('')}
+    const scoringGroups=['kev','laya','ultra'];
+    const headNames=['포인터','채점층','어휘 출력층'];
+    const formulaTabs=['포인터 계산식','채점층 계산식','yes − no 계산식'];
+    const scoreText=value=>String(+value.toFixed(2)).replace('-','−');
+    const percentText=(m,p)=>(p*100).toFixed(m===2?1:0)+'%';
+
+    // A single scorer is applied independently to each option. Node counts are schematic.
+    function networkLayer(x1,x2,ys,zs,c){
+      return ys.map((a,i)=>zs.map((b,j)=>
+        `<path d="M${x1} ${a}L${x2} ${b}" stroke="${c}" opacity="${i===j ? .85 : .36}" stroke-width="1.6"/>`
+      ).join('')).join('');
+    }
+    function nodes(x,ys,r,c,fill){
+      return ys.map(y=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${c}" stroke-width="1.7"/>`).join('');
+    }
+    function scoreProcess(m){
+      const c=modelColors[m], {scores,prob}=scoreResult(m);
+      const method=['포인터  ·  공통 기준과 비교','공유 채점층  ·  같은 기준 적용','어휘 출력층  ·  두 점수 비교'][m];
+      const caption=[
+        '49번에 담긴 전체 입력을 기준으로 세 부서를 비교하자 결제팀의 점수가 가장 높았습니다.',
+        '세 부서에 똑같은 채점층을 적용해도, 들어오는 문맥 정보에 따라 점수가 달라집니다.',
+        '결제팀에서만 yes가 no보다 높습니다. 두 점수의 차이가 가장 큰 결제팀을 선택합니다.'
+      ][m];
+      const detail=(y,d)=>{
+        if(m===0) return `
+          <path d="M410 ${y-17}v10m-4-4 4 4 4-4" stroke="${gold}" fill="none" stroke-width="1.7"/>
+          ${centerText(410,y-22,'49번에서 만든 공통 기준',13.5,gold,650)}
+          ${svgText(287,y+16,'부서 정보',14,c,650)}
+          ${arrowLine(352,370,y+11,c)}
+          ${panelRect(377,y-2,66,28,'#152e46','#5293be',7)}
+          ${centerText(410,y+17,'비교',14,ink,700)}
+          ${arrowLine(450,529,y+11,c)}`;
+        if(m===1){
+          const a=[-18,-6,6,18].map(v=>y+v), b=[y-17,y,y+17];
+          return arrowLine(278,307,y,c)+networkLayer(318,405,a,b,c)+networkLayer(405,490,b,[y],c)+
+            nodes(318,a,4.6,c,'#163b3e')+nodes(405,b,6,c,'#226b61')+nodes(490,[y],7,c,'#6ee7b7')+arrowLine(507,533,y,c);
+        }
+        return scoreInputs[m][d].map((v,i)=>{
+          const yy=y-13+26*i, col=i?'#fda4af':c;
+          return svgText(291,yy+5,i?'no':'yes',15,col,700)+
+            `<rect x="332" y="${yy-5}" width="139" height="10" rx="4" fill="#293549"/>
+             <rect x="332" y="${yy-5}" width="${v*25}" height="10" rx="4" fill="${col}"/>`+
+            svgText(521,yy+5,scoreText(v),15,ink,650,'end');
+        }).join('');
+      };
+      return plot(profiles[m].name+' 채점 과정. '+deptNames.map((n,i)=>n+' '+scoreText(scores[i])+'점, '+percentText(m,prob[i])).join('. '),`
+        ${centerText(119,24,'부서별 문맥 정보',16,ink,700)}
+        ${centerText(406,24,method,16,c,700)}
+        ${centerText(638,24,'부서 점수',16,ink,700)}
+        ${centerText(813,24,'예측 확률',16,ink,700)}
+        ${panelRect(263,41,286,249,['#0d2236','#082927','#191c36'][m],['#366689','#267363','#5e508b'][m],12)}
+        <path d="M277 124H535M277 207H535" stroke="${c}" opacity=".25" stroke-dasharray="4 5"/>
+        ${departments.map(({task},d)=>{
+          const y=83+d*83, col=d?muted:'#6ee7b7', dy=m===0?11:0;
+          return `${panelRect(13,y-32,208,64,d?'#0d1a2c':'#0d2930',d?'#30445c':'#2b796e')}
+            ${svgText(28,y-4,deptNames[d],17,ink,700)}
+            ${svgText(28,y+19,task,13.5,muted,550)}
+            ${centerText(196,y+6,vectorName(d),18,c,700)}
+            ${arrowLine(226,257,y+dy,c)}
+            ${detail(y,d)}
+            ${arrowLine(556,588,y+dy,c)}
+            ${centerText(638,y+7,scoreText(scores[d]),22,d?ink:col,750)}
+            ${arrowLine(681,706,y,d?muted:col)}
+            <rect x="718" y="${y-7}" width="112" height="14" rx="5" fill="#22334a"/>
+            <rect x="718" y="${y-7}" width="${112*prob[d]}" height="14" rx="5" fill="${col}"/>
+            ${svgText(905,y+6,percentText(m,prob[d]),18,col,750,'end')}`;
+        }).join('')}
+        <path d="M13 305H907" stroke="#32465e"/>
+        ${centerText(460,336,caption,16,'#a7f3d0',650)}
       `);
     }
 
+    function headIntro(m,training,action){
+      const c=modelColors[m];
+      return `${panelRect(12,3,896,49,'#102034','#334861')}
+        ${svgText(30,34,'학습할 때',15.5,c,750)}
+        ${svgText(136,34,training,16,ink,600)}
+        ${svgText(22,86,'문의가 들어오면',15,c,700)}
+        ${svgText(166,86,action,15.5,ink,600)}`;
+    }
+    function pointerInside(){
+      const c=modelColors[0], {scores}=scoreResult(0);
+      return plot('Kev 포인터. 전체 입력 한 곳에서 얻은 비교 기준을 세 부서의 정보와 각각 비교해 점수 세 개를 냅니다.',`
+        ${headIntro(0,'전체 입력과 각 선택지를 서로 비교할 수 있는 두 가지 변환 방법을 배웁니다.',
+          '전체 입력에서는 기준을 하나 만들고, 부서 정보는 각각 그 기준과 비교할 수 있게 바꿉니다.')}
+        ${panelRect(20,108,278,49,'#31291c','#9d7b40')}
+        ${centerText(159,138,'49번  ·  문의와 세 부서 전체',16,gold,700)}
+        ${arrowLine(305,343,133,gold)}
+        ${panelRect(350,108,222,49,'#31291c','#9d7b40')}
+        ${centerText(461,138,'공통 기준 만들기   q',16,gold,700)}
+        <path d="M572 133H632V300" fill="none" stroke="${gold}" stroke-width="1.8"/>
+        ${deptNames.map((name,i)=>{
+          const y=199+i*55;
+          return `${panelRect(20,y-21,278,42)}
+            ${svgText(43,y+6,readouts[0].at[i]+'번  ·  '+name,16,ink,650)}
+            ${svgText(276,y+6,vectorName(i),17,c,700,'end')}
+            ${arrowLine(305,343,y,c)}
+            ${panelRect(350,y-21,222,42,'#102943','#366689')}
+            ${centerText(461,y+6,'부서 정보 변환   k'+'₁₂₃'[i],16,c,650)}
+            <path d="M572 ${y+8}H668" stroke="${c}" stroke-width="1.6"/>
+            ${arrowLine(666,692,y+8,c)}
+            ${arrowLine(632,692,y-9,gold)}
+            <circle cx="632" cy="${y-9}" r="3.6" fill="${gold}"/>
+            ${panelRect(699,y-21,83,42,'#152e46','#5293be')}
+            ${centerText(740,y+6,'비교',16,ink,700)}
+            ${arrowLine(789,819,y,c)}
+            ${centerText(862,y+7,scoreText(scores[i])+'점',19,i?ink:'#6ee7b7',750)}`;
+        }).join('')}
+      `);
+    }
+    function layaInside(){
+      const c=modelColors[1], y=[143,174,205,236,267], z=[153,188,222,257];
+      return plot('결제팀 문맥 벡터를 채점층에 넣어 값의 크기를 정리하고, 정보를 조합한 뒤 점수 하나로 합칩니다.',`
+        ${headIntro(1,'정답이 있는 예시를 통해 어떤 정보를 얼마나 반영할지 미리 배웁니다.',
+          '결제팀의 문맥 정보가 점수 하나로 바뀌는 과정을 따라가 봅니다.')}
+        ${panelRect(15,132,174,147)}
+        ${centerText(102,166,'16번 마스크',15,gold,650)}
+        ${centerText(102,206,'결제팀 정보  h₁',18,ink,700)}
+        ${centerText(102,244,'여러 개의 숫자',15,muted,550)}
+        ${arrowLine(196,230,205,c)}
+        ${panelRect(237,108,495,190,'#082927','#267363',12)}
+        ${networkLayer(322,489,y,z,c)}
+        ${networkLayer(489,650,z,[205],c)}
+        ${nodes(322,y,7,c,'#153e3e')}
+        ${nodes(489,z,9,c,'#226b61')}
+        ${nodes(650,[205],11,c,'#6ee7b7')}
+        ${[322,489,650].map((x,i)=>centerText(x,133,['① 크기 조정','② 정보 조합','③ 하나로 합산'][i],15,c,700)).join('')}
+        ${arrowLine(739,773,205,c)}
+        ${panelRect(780,155,126,100,'#0b2d31','#267b71')}
+        ${centerText(843,189,'결제팀 점수',15,ink,650)}
+        ${centerText(843,230,scoreText(candidateScore(1,0))+'점',26,c,750)}
+        ${centerText(460,334,'기술지원팀과 부정거래팀에도 같은 가중치를 씁니다. 선택지가 바뀌어도 채점층을 새로 학습할 필요가 없습니다.',15.5,ink,600)}
+      `);
+    }
+    function vocabularyInside(){
+      const c=modelColors[2], [yes,no]=scoreInputs[2][0];
+      return plot('결제팀 마스크의 문맥을 어휘 출력층에 넣고 전체 어휘 점수 중 yes와 no를 읽어 두 점수의 차이를 구합니다.',`
+        ${headIntro(2,'빈칸에 들어갈 말을 예측하던 UltraBERT 전체를 선택지 판단에 맞게 추가 학습합니다.',
+          '결제팀 앞의 빈칸에서 ‘이 부서가 맞다’는 yes와 ‘아니다’는 no의 점수를 읽습니다.')}
+        ${panelRect(14,145,179,131)}
+        ${centerText(104,179,'91번 마스크',15,gold,650)}
+        ${centerText(104,215,'결제팀 정보  h₁',18,ink,700)}
+        ${centerText(104,248,'문의와 담당 업무',14.5,muted,550)}
+        ${arrowLine(200,234,211,c)}
+        ${panelRect(241,107,224,202,'#191c36','#5e508b')}
+        ${centerText(353,134,'어휘 출력층',16,c,750)}
+        ${['다른 토큰들','yes','다른 토큰들','no','다른 토큰들'].map((t,i)=>{
+          const y=159+i*32, keep=i%2;
+          return (keep?panelRect(260,y-14,186,28,'#312854','#8070ae',5):'')+
+            centerText(353,y+5,t,keep?16:13.5,keep?ink:muted,keep?700:500);
+        }).join('')}
+        ${[yes,no].map((v,i)=>{
+          const y=191+i*64;
+          return arrowLine(449,506,y,c)+panelRect(513,y-21,145,42)+
+            centerText(585,y+6,(i?'no   ':'yes   ')+scoreText(v),17,ink,700);
+        }).join('')}
+        <path d="M658 191H690V255H658" fill="none" stroke="${c}" stroke-width="1.7"/>
+        ${arrowLine(690,732,223,c)}
+        ${panelRect(739,165,167,116,'#0b2d31','#267b71')}
+        ${centerText(822,199,'두 점수의 차이',15,ink,600)}
+        ${centerText(822,237,scoreText(yes-no)+'점',24,'#6ee7b7',750)}
+        ${centerText(822,263,'결제팀 점수',14,muted,600)}
+        ${centerText(460,340,'yes나 no를 글로 출력하지 않고 두 단어에 매긴 점수를 바로 사용합니다.',16,ink,600)}
+      `);
+    }
     function scoringDetails(m) {
-      if(m===0) return tabbed('kev',['채점 예시','포인터 계산식'],[
-          scoreChart(0), `
-          <svg viewBox="0 0 920 365" class="w-full h-full">
-            <!-- Top Sequence Strip -->
-            <g transform="translate(45, 22)">
-              <text x="0" y="0" fill="#9CA3AF" class="font-mono-tech" font-size="11">28번·36번·48번에서 읽은 선택지 벡터로 k를 하나씩 만들고, 49번에서 읽은 정보로 공통 기준 q를 만듭니다.</text>
-              <rect x="0" y="14" width="175" height="44" rx="6" fill="#1F2937" stroke="#4B5563"/>
-              <text x="87" y="40" text-anchor="middle" fill="#D1D5DB" class="font-mono-tech" font-size="11">문의 + 질문</text>
-              <rect x="188" y="14" width="140" height="44" rx="6" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.5"/>
-              <text x="258" y="34" text-anchor="middle" fill="#E0F2FE" font-size="11" font-weight="600">"결제팀"</text>
-              <text x="258" y="50" text-anchor="middle" fill="#38BDF8" class="font-mono-tech" font-size="10">&lt;|box_end|&gt; → h₁</text>
-              <rect x="340" y="14" width="140" height="44" rx="6" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.5"/>
-              <text x="410" y="34" text-anchor="middle" fill="#E0F2FE" font-size="11" font-weight="600">"기술지원팀"</text>
-              <text x="410" y="50" text-anchor="middle" fill="#38BDF8" class="font-mono-tech" font-size="10">&lt;|box_end|&gt; → h₂</text>
-              <rect x="492" y="14" width="140" height="44" rx="6" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.5"/>
-              <text x="562" y="34" text-anchor="middle" fill="#E0F2FE" font-size="11" font-weight="600">"부정거래팀"</text>
-              <text x="562" y="50" text-anchor="middle" fill="#38BDF8" class="font-mono-tech" font-size="10">&lt;|box_end|&gt; → h₃</text>
-              <rect x="665" y="14" width="160" height="44" rx="6" fill="#065F46" stroke="#34D399" stroke-width="2"/>
-              <text x="745" y="34" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">&lt;|fim_suffix|&gt;</text>
-              <text x="745" y="50" text-anchor="middle" fill="#6EE7B7" class="font-mono-tech" font-size="10">49번 결정 토큰 → h_dec</text>
-            </g>
-            <!-- Projections & Inner Product Lines -->
-            <g transform="translate(45, 92)">
-              <!-- Candidate Key Projections -->
-              <line x1="258" y1="0" x2="258" y2="52" stroke="#38BDF8" stroke-width="1.8"/>
-              <rect x="208" y="52" width="100" height="36" rx="6" fill="#0B0F17" stroke="#38BDF8"/>
-              <text x="258" y="74" text-anchor="middle" fill="#7DD3FC" class="font-mono-tech" font-size="11">h₁ → k₁</text>
-              <line x1="410" y1="0" x2="410" y2="52" stroke="#38BDF8" stroke-width="1.8"/>
-              <rect x="360" y="52" width="100" height="36" rx="6" fill="#0B0F17" stroke="#38BDF8"/>
-              <text x="410" y="74" text-anchor="middle" fill="#7DD3FC" class="font-mono-tech" font-size="11">h₂ → k₂</text>
-              <line x1="562" y1="0" x2="562" y2="52" stroke="#38BDF8" stroke-width="1.8"/>
-              <rect x="512" y="52" width="100" height="36" rx="6" fill="#0B0F17" stroke="#38BDF8"/>
-              <text x="562" y="74" text-anchor="middle" fill="#7DD3FC" class="font-mono-tech" font-size="11">h₃ → k₃</text>
-              <!-- Decision Query Projection -->
-              <line x1="745" y1="0" x2="745" y2="52" stroke="#34D399" stroke-width="2"/>
-              <rect x="685" y="52" width="120" height="36" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1.8"/>
-              <text x="745" y="74" text-anchor="middle" fill="#6EE7B7" class="font-mono-tech" font-size="11" font-weight="700">h_dec → q</text>
-              <!-- Dot product bus -->
-              <path class="sig-flow" d="M 745 88 L 745 135 L 258 135 L 258 158" fill="none" stroke="#34D399" stroke-width="1.8"/>
-              <path class="sig-flow" d="M 410 135 L 410 158" fill="none" stroke="#34D399" stroke-width="1.8"/>
-              <path class="sig-flow" d="M 562 135 L 562 158" fill="none" stroke="#34D399" stroke-width="1.8"/>
-              <line x1="258" y1="88" x2="258" y2="158" stroke="#38BDF8" stroke-width="1.5"/>
-              <line x1="410" y1="88" x2="410" y2="158" stroke="#38BDF8" stroke-width="1.5"/>
-              <line x1="562" y1="88" x2="562" y2="158" stroke="#38BDF8" stroke-width="1.5"/>
-              <!-- Dot Product Nodes -->
-              <rect x="197" y="158" width="122" height="34" rx="17" fill="#111827" stroke="#34D399" stroke-width="1.5"/>
-              <text x="258" y="179" text-anchor="middle" fill="#ECFDF5" class="font-mono-tech" font-size="11">s₁ = q · k₁ / √dₚ</text>
-              <rect x="349" y="158" width="122" height="34" rx="17" fill="#111827" stroke="#34D399" stroke-width="1.5"/>
-              <text x="410" y="179" text-anchor="middle" fill="#ECFDF5" class="font-mono-tech" font-size="11">s₂ = q · k₂ / √dₚ</text>
-              <rect x="501" y="158" width="122" height="34" rx="17" fill="#111827" stroke="#34D399" stroke-width="1.5"/>
-              <text x="562" y="179" text-anchor="middle" fill="#ECFDF5" class="font-mono-tech" font-size="11">s₃ = q · k₃ / √dₚ</text>
-              <!-- Final Softmax Output Bar -->
-              <rect x="195" y="210" width="430" height="46" rx="8" fill="#064E3B" fill-opacity="0.5" stroke="#10B981" stroke-width="1.5"/>
-              <text x="410" y="238" text-anchor="middle" fill="#6EE7B7" class="font-mono-tech" font-size="12" font-weight="700">온도 1 가정 · softmax([2.4, 0, −1]) → [89%, 8%, 3%]</text>
-            </g>
-          </svg>
-        `]);
-      const group=m===1?'laya':'ultra';
-      const formula=m===1?'채점층 계산식':'yes − no 계산식';
-      return tabbed(group,['채점 예시',formula],[scoreChart(m),maskFormula(m)]);
+      const labels=['채점 과정',headNames[m]+' 내부 구조',formulaTabs[m]];
+      return tabbed(scoringGroups[m],labels,i=>{
+        if (i===0) return scoreProcess(m);
+        if (i===1) return [pointerInside,layaInside,vocabularyInside][m]();
+        return scoreFormula(m);
+      });
     }
 
     // Each detail tab carries the notation used by the visible diagram.
@@ -1492,42 +1482,48 @@
     function contextNote(m) {
       if (m===0) return [
         '**문맥 벡터 h**는 각 위치에 반영된 정보를 담은 숫자 배열입니다. 부서 설명 끝에서 읽은 **h₁**(결제팀), **h₂**(기술지원팀), **h₃**(부정거래팀)가 선택지 벡터입니다.',
-        '49번 **결정 토큰**에서 가져온 전체 입력 정보 **h_dec**로 공통 기준 **q**를 만듭니다. 세 선택지 벡터는 각각 **k₁, k₂, k₃**로 바꿉니다.'
+        '49번 **결정 토큰**에서 가져온 전체 입력 정보 **h_dec**는 포인터가 세 부서를 비교할 공통 기준을 만드는 데 씁니다.'
       ];
       return [hLegend,m===1?
         '**양방향 어텐션**은 각 마스크의 왼쪽과 오른쪽을 모두 참고합니다. mmBERT가 읽은 정보에 질문 유형을 더하고 두 층을 더 거쳐 **h**를 얻습니다.':
-        '**어휘 출력층**은 마스크 위치의 **h**를 받아 단어마다 점수를 매깁니다. 이 중 **yes**와 **no**에 해당하는 두 점수를 가져옵니다.'];
+        '**마스크**는 부서 이름 앞에 넣은 빈칸 표시입니다. 이 위치에 모인 정보를 어휘 출력층으로 보내 빈칸에 들어갈 단어를 평가합니다.'];
     }
     function scoreNote(m) {
-      if (m===0) {
-        if(selectedTab.kev===1)return [
-          '49번에서 얻은 **h_dec**로 공통 기준 **q**를 만듭니다. 각 부서의 선택지 벡터 **hᵢ**로 비교할 값 **kᵢ**를 만듭니다. **i**는 부서 순서입니다.',
-          '**sᵢ = (q · kᵢ) ÷ √dₚ**에서 **sᵢ**는 후보 점수, **·**는 같은 자리끼리 곱해 더하는 내적입니다. **dₚ**는 벡터 길이 256이고 **√dₚ**는 16입니다.'
-        ];
-
-        return [
-          '**q**는 전체 입력을 바탕으로 만든 비교 기준입니다. **k**는 각 부서의 선택지 벡터를 이 기준과 비교할 수 있게 바꾼 값입니다.',
-          '**점수 = (q · k) ÷ 16**입니다. **·**는 같은 자리끼리 곱해 더하는 내적입니다. 예시에서는 256개 중 두 값만 표시하고 나머지는 0으로, 온도는 1로 가정합니다.'
-        ];
-      }
-      if(m===1 && selectedTab.laya===1)return [
-        '**h**는 마스크에서 읽은 부서 정보입니다. 채점층은 숫자들의 크기를 조정하고 학습한 비율로 조합해 중간값 **g**를 만듭니다.',
-        '**s = w · g + b**에서 **w**는 각 값의 반영 비율, **·**는 같은 자리끼리 곱해 더하는 계산, **b**는 마지막에 더하는 값입니다. 그림은 두 값으로 단순화한 예입니다.'
+      const tab=selectedTab[scoringGroups[m]] ?? 0;
+      if(tab===0) return [
+        [
+          '**포인터**는 입력에 주어진 선택지를 비교해 한 곳을 가리킵니다. 비교 방법은 미리 학습하고, 비교 기준은 문의마다 새로 만듭니다.',
+          '**채점층**은 여러 숫자로 표현된 부서 정보를 받아 적합도 점수 하나를 내는 신경망입니다. 미리 학습한 채점층 하나를 세 부서에 공통으로 사용합니다.',
+          '**어휘 출력층**은 빈칸에 들어갈 수 있는 단어마다 점수를 매깁니다. 여기서는 yes와 no의 점수 차이로 각 부서의 적합도를 판단합니다.'
+        ][m],
+        '**h₁, h₂, h₃**는 각 부서의 문맥 정보입니다. '+(m===2?'세 점수를 0과 1 사이로 바꾼 뒤 그 합으로 나눕니다.':'세 점수를 소프트맥스로 변환하면 확률의 합이 100%가 됩니다.')+' 수치는 설명용 예시입니다.'
       ];
-      if(m===2 && selectedTab.ultra===1)return [
-        '**h**는 각 마스크에서 읽은 부서 정보입니다. 어휘 출력층에서 얻은 **yes 점수**에서 **no 점수**를 빼면 부서별 점수 **s**가 됩니다.',
-        '**σ(s)**는 점수 s를 0과 1 사이로 바꾸는 시그모이드입니다. 세 값을 더한 뒤 각각을 그 합으로 나눕니다. 계산에는 반올림 전 값을 사용합니다.'
+      if(tab===1) return [
+        [
+          '노란색 **q**는 전체 입력을 바탕으로 만든 공통 기준입니다. 파란색 **k₁, k₂, k₃**는 이 기준과 비교할 수 있게 각 부서의 문맥 정보를 바꾼 값입니다.',
+          '점은 숫자를, 선은 숫자 사이의 연결을 나타냅니다. 각 연결에 얼마나 비중을 줄지 정하는 값을 **가중치**라고 합니다. 점과 선의 개수는 간략히 표현했습니다.',
+          '**어휘**는 모델이 다루는 단어와 단어 조각의 모음입니다. 각 빈칸에서 모든 어휘에 점수를 매기고, 그중 yes와 no에 해당하는 값만 꺼냅니다.'
+        ][m],
+        [
+          '전체 입력과 부서 정보를 변환할 때는 서로 다른 가중치를 씁니다. 세 부서의 정보를 변환할 때는 같은 가중치를 씁니다.',
+          '**MLP**는 여러 층으로 이루어진 신경망입니다. 여기서는 입력값을 정리하고, 학습한 방식으로 섞어 각 값의 크기에 따라 반영 정도를 조절한 뒤 점수 하나를 냅니다.',
+          '기존 모델의 **어휘 출력층**을 그대로 활용합니다. 선택지마다 점수를 얻기 위해 부서별 출력층을 새로 만들 필요가 없습니다.'
+        ][m]
       ];
-      if(m===1) return [
-        '**h₁, h₂, h₃**는 각 마스크에서 꺼낸 문맥 벡터입니다. **MLP**는 이 벡터를 받아 후보별 점수 하나를 계산하는 신경망입니다.',
-        '**점수 = 첫째 값 × 1 + 둘째 값 × (−1)**은 마지막 계산만 단순화한 예입니다. 실제로는 가중치와 편향을 학습합니다.'
-      ];
-
       return [
-        '**yes − no**는 이 부서가 맞다는 쪽과 아니라는 쪽의 점수 차이입니다. **시그모이드**는 차이가 0이면 0.5, 양수면 0.5보다 큰 값을 줍니다.',
-        '**후보 확률 = 해당 후보의 시그모이드 값 ÷ 세 값의 합**입니다. 계산에는 반올림하기 전의 값을 사용합니다.'
+        [
+          '**q**는 공통 기준, **k**는 부서별 비교 정보입니다. **q · k**는 같은 자리끼리 곱해 더하는 내적입니다. **dₚ**는 비교에 쓰는 숫자의 개수입니다.',
+          '**g**는 채점층이 문맥 정보를 조합한 중간값입니다. 마지막 계산에서 **w**는 각 숫자에 곱하는 가중치이고 **b**는 끝에 더하는 값입니다.',
+          '**s**는 각 마스크에서 얻은 yes와 no의 점수 차이입니다. **σ(s)**는 이 값을 0과 1 사이로 바꾸는 시그모이드입니다.'
+        ][m],
+        [
+          '예시에서는 256개 중 두 값만 표시하고 나머지는 0으로 둡니다. 256의 제곱근은 16입니다. 확률 분포를 조정하는 온도는 1로 가정합니다.',
+          '마지막 계산만 두 값으로 단순화했습니다. **w · g**는 같은 자리끼리 곱한 값을 더하는 계산입니다. 실제 가중치와 편향은 학습으로 정합니다.',
+          '각 부서의 시그모이드 값을 세 값의 합으로 나누면 확률의 합이 100%가 됩니다. 계산에는 반올림 전 값을 사용합니다.'
+        ][m]
       ];
     }
+
     function comparisonNote() {
       if(comparisonView==='chart')return [
         '**응답 시간**은 요청을 보내고 답을 받기까지 걸린 시간입니다. 모델 크기와 실행 방식이 달라 속도 차이 전체를 채점 방식만으로 설명할 수는 없습니다.',
@@ -1551,9 +1547,19 @@
     const models = JSON.parse(document.getElementById('model-data').textContent);
     document.getElementById('repositoryTotal').textContent=models.length;
     // Schema: category, Hub ID, backbone, description, license, revision, source repo, license filename.
-    for (const [control,index] of [[groupFilter,0],[licenseFilter,4]]) {
-      const values = [...new Set(models.map(row=>row[index]))].sort((a,b)=>a.localeCompare(b,'ko'));
-      values.forEach(value=>control.add(new Option(value,value)));
+    const catalogCount=document.getElementById('catalog-count');
+    let catalogEntries;
+    function prepareCatalog() {
+      if (groupFilter.options.length===1) {
+        for (const [control,index] of [[groupFilter,0],[licenseFilter,4]]) {
+          const values = [...new Set(models.map(row=>row[index]))].sort((a,b)=>a.localeCompare(b,'ko'));
+          values.forEach(value=>control.add(new Option(value,value)));
+        }
+      }
+      results.innerHTML = models.map(catalogArticle).join('');
+      catalogEntries = models.map((row,i)=>({
+        group:row[0], license:row[4], words:row.slice(0,5).join(' ').toLowerCase(), node:results.children[i]
+      }));
     }
     function escapeText(value) {
       return value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -1561,363 +1567,195 @@
     function external(label, url) {
       return `<a href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a>`;
     }
+    function catalogArticle([group,id,base,description,license,sha,repo,file]) {
+      const hub = 'https://huggingface.co/'+id;
+      const blob = hub+'/blob/'+sha+'/';
+      return `<article><div><strong>${external(id,blob+'README.md')}</strong>
+        <div class="text-gray-400 mt-1">${escapeText(group)} · ${escapeText(base)}</div></div>
+        <p>${escapeText(description)}</p>
+        <div><strong class="text-amber-200">${escapeText(license)}</strong>
+        <div class="flex gap-3 flex-wrap mt-1">${external('파일',hub+'/tree/'+sha)}${repo?external('코드',repo):''}${file?external('약관',blob+file):''}</div></div>
+      </article>`;
+    }
     function filterCatalog() {
-      const terms = searchBox.value.toLowerCase().trim().split(/\s+/);
-      const visible = models.filter(row => {
-        const words = row.slice(0,5).join(' ').toLowerCase();
-        return terms.every(t=>words.includes(t)) && (!groupFilter.value || groupFilter.value===row[0])
-          && (!licenseFilter.value || licenseFilter.value===row[4]);
-      });
-      document.getElementById('catalog-count').textContent = `저장소 ${visible.length} / ${models.length}개`;
-      results.innerHTML = visible.map(([group,id,base,description,license,sha,repo,file]) => {
-        const hub = 'https://huggingface.co/'+id;
-        const blob = hub+'/blob/'+sha+'/';
-        return `<article><div><strong>${external(id,blob+'README.md')}</strong>
-          <div class="text-gray-400 mt-1">${escapeText(group)} · ${escapeText(base)}</div></div>
-          <p>${escapeText(description)}</p>
-          <div><strong class="text-amber-200">${escapeText(license)}</strong>
-          <div class="flex gap-3 flex-wrap mt-1">${external('파일',hub+'/tree/'+sha)}${repo?external('코드',repo):''}${file?external('약관',blob+file):''}</div></div>
-        </article>`;
-      }).join('') || '<p class="py-6 text-center">현재 검색어와 필터에 해당하는 저장소가 없습니다.</p>';
+      const terms=searchBox.value.toLowerCase().trim().split(/\s+/);
+      const visible=catalogEntries.filter(({words,group,license})=>
+        (!groupFilter.value || group===groupFilter.value) &&
+        (!licenseFilter.value || license===licenseFilter.value) &&
+        terms.every(t=>words.includes(t)));
+      const count=visible.length;
+      catalogCount.textContent = `저장소 ${count} / ${models.length}개`;
+      if (count) results.replaceChildren(...visible.map(entry=>entry.node));
+      else results.innerHTML='<p class="py-6 text-center">현재 검색어와 필터에 해당하는 저장소가 없습니다.</p>';
       results.scrollTop = 0;
     }
-    function resetCatalog(query='') {
-      searchBox.value = query;
-      groupFilter.value = licenseFilter.value = '';
+    function resetCatalog() {
+      searchBox.value = groupFilter.value = licenseFilter.value = '';
       filterCatalog();
     }
-    function openCatalog(id='') {
-      resetCatalog(id);
+    function openCatalog() {
+      prepareCatalog();
+      searchBox.value = groupFilter.value = licenseFilter.value = '';
+      catalogCount.textContent = `저장소 ${models.length} / ${models.length}개`;
       catalog.showModal();
       searchBox.focus();
-      searchBox.select();
     }
     function showComparison() {
       catalog.close();
       comparisonView='chart';
       goToSlide(slides.findIndex(slide => slide.renderVisual === compareDepartments));
     }
-    document.getElementById('catalog-reset').onclick=()=>resetCatalog();
+    document.getElementById('catalog-reset').onclick=resetCatalog;
     searchBox.oninput = groupFilter.onchange = licenseFilter.onchange = filterCatalog;
     catalog.addEventListener('click',event=>{if(event.target===catalog)catalog.close()});
+    catalog.addEventListener('close',()=>{
+      if(catalog.open)return;
+      results.replaceChildren();
+      catalogEntries=null;
+    });
+    const sourceURL = {
+      modelDocs: "https://docs.typesafe.ai/models",
+      choiceDocs: "https://docs.typesafe.ai/primitives/choice",
+      kevPointer: "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py#L205-L223",
+      decodingPaper: "https://arxiv.org/abs/2508.06133",
+      qwenTokenizer: "https://huggingface.co/Qwen/Qwen3-0.6B/blob/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer.json",
+      kevTokenizer: "https://huggingface.co/Qwen/Qwen3.5-4B-Base/blob/1001bb4d826a52d1f399e183466143f4da7b741b/tokenizer.json",
+      kevInput: "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py#L87-L130",
+      kevCard: "https://huggingface.co/jaredpalmer/kev-4b/blob/6cfce5c2fa4b4bd64026336ab649c5ca78857d52/README.md",
+      layaCard: "https://huggingface.co/convaiinnovations/laya-multilingual/blob/d271d5625fc09acfb6e28398584275fdbec9134f/README.md",
+      layaInput: "https://github.com/NandhaKishorM/laya/blob/9b405a99f7b0de710d5bb27ff2621a7f86ef7db6/laya/common.py#L198-L265",
+      layaConfig: "https://huggingface.co/convaiinnovations/laya-multilingual/blob/d271d5625fc09acfb6e28398584275fdbec9134f/rl_agent_config.json",
+      layaScoring: "https://github.com/NandhaKishorM/laya/blob/9b405a99f7b0de710d5bb27ff2621a7f86ef7db6/laya/common.py#L740-L816",
+      ultraScoring: "https://github.com/Athe-kunal/decision-models/blob/a61411b5582975b72b8a3deb63edcc44375311a1/src/decision_models/models/encoder.py#L202-L270",
+      ultraCard: "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/README.md",
+      ultraInput: "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/README.md#usage",
+      ultraTokenizer: "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/tokenizer.json",
+      ultraConfig: "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/config.json",
+      relay: "https://builder.aws.com/content/3JlQxHqfYLxrkI1YW5TwrtMpAXh/how-pairing-jev-with-aws-strands-sdk-cut-our-whatsapp-agent-latency-by-73percent-and-triage-costs-by-99percent"
+    };
     const slideSources = [
-      [
-        [
-          "모델 문서",
-          "https://docs.typesafe.ai/models"
-        ],
-        [
-          "판단 유형",
-          "https://docs.typesafe.ai/primitives"
-        ],
-        [
-          "Choice",
-          "https://docs.typesafe.ai/primitives/choice"
-        ]
+      [ // 1
+        ["모델 문서", sourceURL.modelDocs],
+        ["판단 유형", "https://docs.typesafe.ai/primitives"],
+        ["Choice", sourceURL.choiceDocs]
       ],
-      [
-        [
-          "Sulat · Banking77 동일 표본 300건 비교",
-          "https://news.sulat.com/2026/12/17/typesafe-jev-launch/"
-        ]
+      [ // 2
+        ["Sulat · Banking77 동일 표본 300건 비교", "https://news.sulat.com/2026/12/17/typesafe-jev-launch/"]
       ],
-      [
-        [
-          "Choice",
-          "https://docs.typesafe.ai/primitives/choice"
-        ],
-        [
-          "모델 문서",
-          "https://docs.typesafe.ai/models"
-        ],
-        [
-          "Kev 포인터 구현",
-          "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py#L205-L223"
-        ],
-        [
-          "프리필·디코드 길이별 서빙 연구",
-          "https://arxiv.org/abs/2508.06133"
-        ]
+      [ // 3
+        ["Choice", sourceURL.choiceDocs],
+        ["모델 문서", sourceURL.modelDocs],
+        ["Kev 포인터 구현", sourceURL.kevPointer],
+        ["프리필·디코드 길이별 서빙 연구", sourceURL.decodingPaper]
       ],
-      [
-        [
-          "Qwen3-0.6B 토크나이저",
-          "https://huggingface.co/Qwen/Qwen3-0.6B/blob/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer.json"
-        ],
-        [
-          "다음 토큰 선택",
-          "https://huggingface.co/docs/transformers/en/generation_strategies"
-        ],
-        [
-          "프리필과 디코딩",
-          "https://arxiv.org/abs/2508.06133"
-        ]
+      [ // 4
+        ["Qwen3-0.6B 토크나이저", sourceURL.qwenTokenizer],
+        ["다음 토큰 선택", "https://huggingface.co/docs/transformers/en/generation_strategies"],
+        ["프리필과 디코딩", sourceURL.decodingPaper]
       ],
-      [
-        [
-          "Choice",
-          "https://docs.typesafe.ai/primitives/choice"
-        ],
-        [
-          "TypeSafe · 후보 확률 병렬 출력",
-          "https://typesafe.ai/blog/introducing-system-one-models-and-jev"
-        ],
-        [
-          "Qwen3-0.6B 토크나이저",
-          "https://huggingface.co/Qwen/Qwen3-0.6B/blob/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer.json"
-        ]
+      [ // 5
+        ["Choice", sourceURL.choiceDocs],
+        ["TypeSafe · 후보 확률 병렬 출력", "https://typesafe.ai/blog/introducing-system-one-models-and-jev"],
+        ["Qwen3-0.6B 토크나이저", sourceURL.qwenTokenizer]
       ],
-      [
-        [
-          "Qwen3-0.6B 토크나이저",
-          "https://huggingface.co/Qwen/Qwen3-0.6B/blob/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer.json"
-        ],
-        [
-          "Jev의 선택 결과와 예측 확률",
-          "https://docs.typesafe.ai/primitives/choice"
-        ],
-        [
-          "프리필·디코드 길이별 서빙 연구",
-          "https://arxiv.org/abs/2508.06133"
-        ],
-        [
-          "Kev 포인터 구현",
-          "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py#L205-L223"
-        ]
+      [ // 6
+        ["Qwen3-0.6B 토크나이저", sourceURL.qwenTokenizer],
+        ["Jev의 선택 결과와 예측 확률", sourceURL.choiceDocs],
+        ["프리필·디코드 길이별 서빙 연구", sourceURL.decodingPaper],
+        ["Kev 포인터 구현", sourceURL.kevPointer]
       ],
-      [
-        [
-          "Kev 기반 토크나이저",
-          "https://huggingface.co/Qwen/Qwen3.5-4B-Base/blob/1001bb4d826a52d1f399e183466143f4da7b741b/tokenizer.json"
-        ],
-        [
-          "후보 위치",
-          "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py#L87-L130"
-        ],
-        [
-          "Kev PointerHead",
-          "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py#L205-L223"
-        ]
+      [ // 7
+        ["Kev 기반 토크나이저", sourceURL.kevTokenizer],
+        ["후보 위치", sourceURL.kevInput],
+        ["Kev PointerHead", sourceURL.kevPointer]
       ],
-      [
-        [
-          "Kev-4B 모델 카드",
-          "https://huggingface.co/jaredpalmer/kev-4b/blob/6cfce5c2fa4b4bd64026336ab649c5ca78857d52/README.md"
-        ],
-        [
-          "Qwen3 출력 차원",
-          "https://huggingface.co/Qwen/Qwen3-0.6B/blob/c1899de289a04d12100db370d81485cdf75e47ca/config.json"
-        ],
-        [
-          "Kev PointerHead",
-          "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py#L205-L223"
-        ]
+      [ // 8
+        ["Kev-4B 모델 카드", sourceURL.kevCard],
+        ["Qwen3 출력 차원", "https://huggingface.co/Qwen/Qwen3-0.6B/blob/c1899de289a04d12100db370d81485cdf75e47ca/config.json"],
+        ["Kev PointerHead", sourceURL.kevPointer]
       ],
-      [
-        [
-          "이름과 설명",
-          "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/api.py#L50-L62"
-        ],
-        [
-          "후보 위치",
-          "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py#L87-L130"
-        ],
-        [
-          "Kev 기반 토크나이저",
-          "https://huggingface.co/Qwen/Qwen3.5-4B-Base/blob/1001bb4d826a52d1f399e183466143f4da7b741b/tokenizer.json"
-        ]
+      [ // 9
+        ["이름과 설명", "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/api.py#L50-L62"],
+        ["후보 위치", sourceURL.kevInput],
+        ["Kev 기반 토크나이저", sourceURL.kevTokenizer]
       ],
-      [
-        [
-          "후보 위치",
-          "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py#L87-L130"
-        ],
-        [
-          "Kev PointerHead",
-          "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py#L205-L223"
-        ],
-        [
-          "Kev-4B",
-          "https://huggingface.co/jaredpalmer/kev-4b/blob/6cfce5c2fa4b4bd64026336ab649c5ca78857d52/README.md"
-        ],
-        [
-          "어텐션 원리",
-          "https://arxiv.org/pdf/1706.03762#page=4"
-        ]
+      [ // 10
+        ["후보 위치", sourceURL.kevInput],
+        ["Kev PointerHead", sourceURL.kevPointer],
+        ["Kev-4B", sourceURL.kevCard],
+        ["어텐션 원리", "https://arxiv.org/pdf/1706.03762#page=4"]
       ],
-      [
-        [
-          "Kev PointerHead",
-          "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py#L205-L223"
-        ],
-        [
-          "Kev-4B",
-          "https://huggingface.co/jaredpalmer/kev-4b/blob/6cfce5c2fa4b4bd64026336ab649c5ca78857d52/README.md"
-        ]
+      [ // 11
+        ["Kev PointerHead", sourceURL.kevPointer],
+        ["Kev-4B", sourceURL.kevCard]
       ],
-      [
-        [
-          "Laya",
-          "https://huggingface.co/convaiinnovations/laya-multilingual/blob/d271d5625fc09acfb6e28398584275fdbec9134f/README.md"
-        ],
-        [
-          "입력 순서",
-          "https://github.com/NandhaKishorM/laya/blob/9b405a99f7b0de710d5bb27ff2621a7f86ef7db6/laya/common.py#L198-L265"
-        ],
-        [
-          "다국어판 설정",
-          "https://huggingface.co/convaiinnovations/laya-multilingual/blob/d271d5625fc09acfb6e28398584275fdbec9134f/rl_agent_config.json"
-        ]
+      [ // 12
+        ["Laya", sourceURL.layaCard],
+        ["입력 순서", sourceURL.layaInput],
+        ["다국어판 설정", sourceURL.layaConfig]
       ],
-      [
-        [
-          "입력 순서",
-          "https://github.com/NandhaKishorM/laya/blob/9b405a99f7b0de710d5bb27ff2621a7f86ef7db6/laya/common.py#L198-L265"
-        ],
-        [
-          "특수 토큰 설정",
-          "https://huggingface.co/convaiinnovations/laya-multilingual/blob/d271d5625fc09acfb6e28398584275fdbec9134f/tokenizer/tokenizer_config.json"
-        ],
-        [
-          "Laya",
-          "https://huggingface.co/convaiinnovations/laya-multilingual/blob/d271d5625fc09acfb6e28398584275fdbec9134f/tokenizer/tokenizer.json"
-        ]
+      [ // 13
+        ["입력 순서", sourceURL.layaInput],
+        ["특수 토큰 설정", "https://huggingface.co/convaiinnovations/laya-multilingual/blob/d271d5625fc09acfb6e28398584275fdbec9134f/tokenizer/tokenizer_config.json"],
+        ["Laya", "https://huggingface.co/convaiinnovations/laya-multilingual/blob/d271d5625fc09acfb6e28398584275fdbec9134f/tokenizer/tokenizer.json"]
       ],
-      [
-        [
-          "입력 순서",
-          "https://github.com/NandhaKishorM/laya/blob/9b405a99f7b0de710d5bb27ff2621a7f86ef7db6/laya/common.py#L198-L265"
-        ],
-        [
-          "채점층",
-          "https://github.com/NandhaKishorM/laya/blob/9b405a99f7b0de710d5bb27ff2621a7f86ef7db6/laya/common.py#L740-L816"
-        ],
-        [
-          "다국어판 설정",
-          "https://huggingface.co/convaiinnovations/laya-multilingual/blob/d271d5625fc09acfb6e28398584275fdbec9134f/rl_agent_config.json"
-        ],
-        [
-          "mmBERT 설정",
-          "https://huggingface.co/jhu-clsp/mmBERT-base/blob/main/config.json"
-        ]
+      [ // 14
+        ["입력 순서", sourceURL.layaInput],
+        ["채점층", sourceURL.layaScoring],
+        ["다국어판 설정", sourceURL.layaConfig],
+        ["mmBERT 설정", "https://huggingface.co/jhu-clsp/mmBERT-base/blob/main/config.json"]
       ],
-      [
-        [
-          "입력 순서",
-          "https://github.com/NandhaKishorM/laya/blob/9b405a99f7b0de710d5bb27ff2621a7f86ef7db6/laya/common.py#L198-L265"
-        ],
-        [
-          "채점층",
-          "https://github.com/NandhaKishorM/laya/blob/9b405a99f7b0de710d5bb27ff2621a7f86ef7db6/laya/common.py#L740-L816"
-        ],
-        [
-          "확률",
-          "https://github.com/NandhaKishorM/laya/blob/9b405a99f7b0de710d5bb27ff2621a7f86ef7db6/laya/agent.py#L1451-L1495"
-        ],
-        [
-          "다국어판 설정",
-          "https://huggingface.co/convaiinnovations/laya-multilingual/blob/d271d5625fc09acfb6e28398584275fdbec9134f/rl_agent_config.json"
-        ]
+      [ // 15
+        ["Laya 학습 방식", sourceURL.layaCard],
+        ["채점층", sourceURL.layaScoring],
+        ["확률", "https://github.com/NandhaKishorM/laya/blob/9b405a99f7b0de710d5bb27ff2621a7f86ef7db6/laya/agent.py#L1451-L1495"],
+        ["다국어판 설정", sourceURL.layaConfig]
       ],
-      [
-        [
-          "UltraBERT-JEV 380M",
-          "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/README.md"
-        ],
-        [
-          "어휘 점수",
-          "https://github.com/Athe-kunal/decision-models/blob/a61411b5582975b72b8a3deb63edcc44375311a1/src/decision_models/models/encoder.py#L202-L270"
-        ],
-        [
-          "UltraBERT-JEV 논문 · 표 1, 3",
-          "https://arxiv.org/pdf/2611.17867"
-        ]
+      [ // 16
+        ["UltraBERT-JEV 380M", sourceURL.ultraCard],
+        ["어휘 점수", sourceURL.ultraScoring],
+        ["UltraBERT-JEV 논문 · 표 1, 3", "https://arxiv.org/pdf/2611.17867"]
       ],
-      [
-        [
-          "입력 구성",
-          "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/README.md#usage"
-        ],
-        [
-          "UltraBERT 380M",
-          "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/tokenizer.json"
-        ],
-        [
-          "인코더 설정",
-          "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/config.json"
-        ]
+      [ // 17
+        ["입력 구성", sourceURL.ultraInput],
+        ["UltraBERT 380M", sourceURL.ultraTokenizer],
+        ["인코더 설정", sourceURL.ultraConfig]
       ],
-      [
-        [
-          "어휘 점수",
-          "https://github.com/Athe-kunal/decision-models/blob/a61411b5582975b72b8a3deb63edcc44375311a1/src/decision_models/models/encoder.py#L202-L270"
-        ],
-        [
-          "양방향 처리",
-          "https://github.com/huggingface/transformers/blob/v5.20.2/src/transformers/models/ultrabert/modeling_ultrabert.py#L379-L403"
-        ],
-        [
-          "인코더 설정",
-          "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/config.json"
-        ],
-        [
-          "UltraBERT 380M",
-          "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/tokenizer.json"
-        ]
+      [ // 18
+        ["어휘 점수", sourceURL.ultraScoring],
+        ["양방향 처리", "https://github.com/huggingface/transformers/blob/v5.20.2/src/transformers/models/ultrabert/modeling_ultrabert.py#L379-L403"],
+        ["인코더 설정", sourceURL.ultraConfig],
+        ["UltraBERT 380M", sourceURL.ultraTokenizer]
       ],
-      [
-        [
-          "입력 구성",
-          "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/README.md#usage"
-        ],
-        [
-          "어휘 점수",
-          "https://github.com/Athe-kunal/decision-models/blob/a61411b5582975b72b8a3deb63edcc44375311a1/src/decision_models/models/encoder.py#L202-L270"
-        ],
-        [
-          "확률 변환",
-          "https://github.com/Athe-kunal/decision-models/blob/a61411b5582975b72b8a3deb63edcc44375311a1/src/decision_models/losses/option.py#L27-L46"
-        ],
-        [
-          "논문",
-          "https://arxiv.org/html/2611.17867v1#S2"
-        ]
+      [ // 19
+        ["UltraBERT-JEV 학습 방식", sourceURL.ultraCard],
+        ["어휘 점수", sourceURL.ultraScoring],
+        ["확률 변환", "https://github.com/Athe-kunal/decision-models/blob/a61411b5582975b72b8a3deb63edcc44375311a1/src/decision_models/losses/option.py#L27-L46"],
+        ["논문", "https://arxiv.org/html/2611.17867v1#S2"]
       ],
-      [
-        [
-          "UltraBERT-JEV 논문 · 표 1",
-          "https://arxiv.org/html/2611.17867v1#S4.T1"
-        ],
-        [
-          "채점 방식별 차이 · 4.3절",
-          "https://arxiv.org/html/2611.17867v1#S4.SS3"
-        ]
+      [ // 20
+        ["UltraBERT-JEV 논문 · 표 1", "https://arxiv.org/html/2611.17867v1#S4.T1"],
+        ["채점 방식별 차이 · 4.3절", "https://arxiv.org/html/2611.17867v1#S4.SS3"]
       ],
-      [
-        [
-          "Ollaya 실측표 · 3,880문항",
-          "https://github.com/ollaya-dev/ollaya/blob/main/docs/measurements/2026-10-ollama-0.40.md#public-suite-3880-questions"
-        ],
-        [
-          "평가 방법",
-          "https://bench.ollaya.dev/methodology"
-        ],
-        [
-          "Kev-4B",
-          "https://bench.ollaya.dev/models/kev:4b"
-        ],
-        [
-          "Laya",
-          "https://bench.ollaya.dev/models/laya:multilingual"
-        ]
+      [ // 21
+        ["Ollaya 실측표 · 3,880문항", "https://github.com/ollaya-dev/ollaya/blob/main/docs/measurements/2026-10-ollama-0.40.md#public-suite-3880-questions"],
+        ["평가 방법", "https://bench.ollaya.dev/methodology"],
+        ["Kev-4B", "https://bench.ollaya.dev/models/kev:4b"],
+        ["Laya", "https://bench.ollaya.dev/models/laya:multilingual"]
       ],
-      [
-        ["Relay · AWS Builder Center","https://builder.aws.com/content/3JlQxHqfYLxrkI1YW5TwrtMpAXh/how-pairing-jev-with-aws-strands-sdk-cut-our-whatsapp-agent-latency-by-73percent-and-triage-costs-by-99percent"],
-        ["Relay · 후속 전환 사례","https://builder.aws.com/content/3KEKGWLQm10oTrOIkkTQabRaXzJ/we-moved-from-jev-to-aws-strands-decider-and-shaved-52percent-latency-slashed-costs-by-88percent-and-reclaimed-data-sovereignty"]
+      [ // 22
+        ["Relay · AWS Builder Center", sourceURL.relay],
+        ["Relay · 후속 전환 사례", "https://builder.aws.com/content/3KEKGWLQm10oTrOIkkTQabRaXzJ/we-moved-from-jev-to-aws-strands-decider-and-shaved-52percent-latency-slashed-costs-by-88percent-and-reclaimed-data-sovereignty"]
       ],
-      [["TypeSafe · Jack & Jill 도입 결과","https://typesafe.ai/blog/jack-jill-jev-case-study"]],
-      [["MotherDuck · 10만 건 분류 실험","https://motherduck.com/blog/motherduck-supports-jev/"]],
-      [["Relay · 분류 후 자동 처리 기준","https://builder.aws.com/content/3JlQxHqfYLxrkI1YW5TwrtMpAXh/how-pairing-jev-with-aws-strands-sdk-cut-our-whatsapp-agent-latency-by-73percent-and-triage-costs-by-99percent"]]
+      [ // 23
+        ["TypeSafe · Jack & Jill 도입 결과", "https://typesafe.ai/blog/jack-jill-jev-case-study"]
+      ],
+      [ // 24
+        ["MotherDuck · 10만 건 분류 실험", "https://motherduck.com/blog/motherduck-supports-jev/"]
+      ],
+      [ // 25
+        ["Relay · 분류 후 자동 처리 기준", sourceURL.relay]
+      ],
     ];
     const extraSources = {
       models:[slideSources[20][0],slideSources[19][0],["Kev-4B","https://huggingface.co/jaredpalmer/kev-4b"],["Laya","https://huggingface.co/convaiinnovations/laya-multilingual"],["UltraBERT-JEV","https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm"]],
@@ -1928,9 +1766,7 @@
       return '<div class="sources"><b>근거</b>'+links.map(([name,url])=>external(name,url)).join('')+'</div>';
     }
 
-    // =========================================================================
     // Only body slides have numbers and corresponding entries in slideSources.
-    // =========================================================================
     const slides = [
       {
         section: "COVER",
@@ -2147,26 +1983,21 @@
                 <stop offset="100%" stop-color="#111827"/>
               </linearGradient>
             </defs>
-            <!-- Left Panel: Generative Transformer -->
             <g transform="translate(20, 20)">
               <rect width="420" height="335" rx="14" fill="url(#gradIndigo)" stroke="#374151" stroke-width="1.5"/>
               <text x="24" y="34" fill="#818CF8" class="font-mono-tech" font-size="12" font-weight="700">생성형 Transformer · 순차 생성</text>
               <text x="24" y="56" fill="#9CA3AF" font-size="13">지금까지 쓴 내용을 보고 다음 토큰을 고릅니다.</text>
-              <!-- Input State Tensor -->
               <rect x="24" y="88" width="92" height="120" rx="8" fill="#0B0F17" stroke="#4B5563" stroke-width="1.5"/>
               <text x="70" y="138" text-anchor="middle" fill="#E5E7EB" font-size="12" font-weight="700">고객 문의</text>
               <text x="70" y="156" text-anchor="middle" fill="#9CA3AF" class="font-mono-tech" font-size="10">+ 부서 후보</text>
               <line x1="116" y1="148" x2="148" y2="148" stroke="#818CF8" stroke-width="1.5"/>
-              <!-- Decoder Stack -->
               <rect x="148" y="82" width="124" height="132" rx="10" fill="#1E1B4B" stroke="#818CF8" stroke-width="1.5"/>
               <text x="210" y="128" text-anchor="middle" fill="#F9FAFB" font-size="13" font-weight="700">Transformer</text>
               <text x="210" y="147" text-anchor="middle" fill="#A5B4FC" class="font-mono-tech" font-size="11">문맥 처리</text>
               <rect x="164" y="164" width="92" height="28" rx="5" fill="#312E81"/>
               <text x="210" y="182" text-anchor="middle" fill="#C7D2FE" class="font-mono-tech" font-size="10">다음 토큰 채점</text>
-              <!-- Autoregressive Feedback Loop -->
               <path class="sig-flow" d="M 272 148 L 315 148 C 345 148, 345 255, 210 255 C 155 255, 155 225, 175 214" fill="none" stroke="#818CF8" stroke-width="1.8"/>
               <text x="225" y="275" text-anchor="middle" fill="#818CF8" class="font-mono-tech" font-size="11">다음 토큰을 고르는 과정을 반복</text>
-              <!-- Token Stream Output -->
               <g transform="translate(295, 92)">
                 <rect width="102" height="26" rx="4" fill="#0B0F17" stroke="#4B5563"/>
                 <text x="51" y="17" text-anchor="middle" fill="#D1D5DB" class="font-mono-tech" font-size="10">{ "label":</text>
@@ -2177,27 +2008,22 @@
               </g>
               <text x="24" y="315" fill="#9CA3AF" class="font-mono-tech" font-size="11">완성된 문자열에서 부서 코드 billing(결제팀)을 읽습니다.</text>
             </g>
-            <!-- Center Divider -->
             <line x1="460" y1="40" x2="460" y2="340" stroke="#1F2937" stroke-width="1.5" stroke-dasharray="4 4"/>
-            <!-- Right Panel: JEV Decision Model -->
             <g transform="translate(480, 20)">
               <rect width="420" height="335" rx="14" fill="url(#gradEmerald)" stroke="#059669" stroke-width="1.5"/>
               <text x="24" y="34" fill="#34D399" class="font-mono-tech" font-size="12" font-weight="700">Jev형 결정 모델 · 후보 직접 채점</text>
               <text x="24" y="56" fill="#9CA3AF" font-size="13">문의와 후보를 한 번 읽고 세 부서의 점수를 함께 구합니다.</text>
-              <!-- Input State + Schema -->
               <rect x="24" y="88" width="96" height="120" rx="8" fill="#0B0F17" stroke="#059669" stroke-width="1.5"/>
               <text x="72" y="132" text-anchor="middle" fill="#E5E7EB" font-size="12" font-weight="700">고객 문의</text>
               <text x="72" y="150" text-anchor="middle" fill="#6EE7B7" font-size="12" font-weight="700">+ 부서 후보</text>
               <text x="72" y="170" text-anchor="middle" fill="#9CA3AF" class="font-mono-tech" font-size="10">부서 선택</text>
               <line class="sig-flow" x1="120" y1="148" x2="154" y2="148" stroke="#34D399" stroke-width="2"/>
-              <!-- Direct candidate scoring example -->
               <rect x="154" y="82" width="122" height="132" rx="10" fill="#064E3B" fill-opacity="0.65" stroke="#34D399" stroke-width="1.5"/>
               <text x="215" y="126" text-anchor="middle" fill="#F9FAFB" font-size="13" font-weight="700">Transformer</text>
               <text x="215" y="145" text-anchor="middle" fill="#6EE7B7" class="font-mono-tech" font-size="11">문맥 처리</text>
               <rect x="168" y="164" width="94" height="28" rx="5" fill="#047857"/>
               <text x="215" y="182" text-anchor="middle" fill="#ECFDF5" class="font-mono-tech" font-size="10">부서별 채점</text>
               <line class="sig-flow" x1="276" y1="148" x2="304" y2="148" stroke="#34D399" stroke-width="2"/>
-              <!-- Example probability distribution -->
               <g transform="translate(304, 86)">
                 <rect width="96" height="124" rx="8" fill="#0B0F17" stroke="#34D399" stroke-width="1.5"/>
                 <text x="48" y="24" text-anchor="middle" fill="#6EE7B7" class="font-mono-tech" font-size="10" font-weight="700">부서별 예측 확률</text>
@@ -2206,7 +2032,6 @@
                 <text x="10" y="87" fill="#cbd5e1" class="font-mono-tech" font-size="10">부정거래팀 3%</text>
                 <text x="48" y="111" text-anchor="middle" fill="#34D399" class="font-mono-tech" font-size="10">→ 결제팀</text>
               </g>
-              <!-- Direct Readout Badge -->
               <rect x="132" y="242" width="176" height="30" rx="6" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
               <text x="220" y="261" text-anchor="middle" fill="#A7F3D0" class="font-mono-tech" font-size="11" font-weight="700">세 후보를 한 번에 채점</text>
               <text x="24" y="315" fill="#6EE7B7" class="font-mono-tech" font-size="11">예측 확률이 가장 높은 결제팀(89%)을 선택합니다.</text>
@@ -2338,27 +2163,22 @@
         tags: ["Kev-4B", "모델 소개"],
         note: kevProfileNote,
         renderVisual: () => {
-          return tabbed("backbone", ["Kev 소개", "출력층 비교 · Qwen과 Kev"], [
-            modelPortrait(0),
+          return tabbed("backbone", ["Kev 소개", "출력층 비교 · Qwen과 Kev"], i=>i===0 ? modelPortrait(0) :
             `<div class="w-full h-full flex flex-col items-center justify-between">
               <p class="text-sm text-gray-300">Qwen3-0.6B는 다음 토큰용 점수 151,936개를, Kev는 이 문의에 주어진 세 부서의 점수를 계산합니다.</p>
           <svg viewBox="0 0 920 365" class="w-full flex-1">
-            <!-- Left: Standard LM Head -->
             <g transform="translate(25, 20)">
               <rect width="415" height="325" rx="12" fill="#0B0F17" stroke="#374151" stroke-width="1.5"/>
               <text x="24" y="32" fill="#818CF8" class="font-mono-tech" font-size="12" font-weight="700">Qwen3-0.6B · VOCABULARY HEAD</text>
-              <!-- Hidden state vector -->
               <rect x="30" y="110" width="68" height="125" rx="6" fill="#1E1B4B" stroke="#818CF8" stroke-width="1.5"/>
               <text x="64" y="168" text-anchor="middle" fill="#E0E7FF" class="font-mono-tech" font-size="11" font-weight="700">h_last</text>
               <text x="64" y="186" text-anchor="middle" fill="#9CA3AF" class="font-mono-tech" font-size="9">[d]</text>
               <text x="115" y="177" text-anchor="middle" fill="#6B7280" class="font-mono-tech" font-size="16">×</text>
-              <!-- Massive Vocab Matrix -->
               <rect x="132" y="75" width="145" height="195" rx="8" fill="#312E81" fill-opacity="0.5" stroke="#6366F1" stroke-width="1.5"/>
               <text x="204" y="162" text-anchor="middle" fill="#C7D2FE" class="font-mono-tech" font-size="12" font-weight="700">W_lm_head</text>
               <text x="204" y="182" text-anchor="middle" fill="#A5B4FC" class="font-mono-tech" font-size="10">[d × 151,936]</text>
               <text x="204" y="204" text-anchor="middle" fill="#F87171" class="font-mono-tech" font-size="9">어휘별 점수 계산</text>
               <line x1="277" y1="172" x2="305" y2="172" stroke="#818CF8" stroke-width="1.5"/>
-              <!-- Huge Logit Bar -->
               <rect x="305" y="65" width="84" height="215" rx="6" fill="#111827" stroke="#4B5563"/>
               <text x="347" y="92" text-anchor="middle" fill="#9CA3AF" class="font-mono-tech" font-size="9">"apple"</text>
               <text x="347" y="114" text-anchor="middle" fill="#9CA3AF" class="font-mono-tech" font-size="9">"{"</text>
@@ -2368,11 +2188,9 @@
               <text x="347" y="210" text-anchor="middle" fill="#6B7280" class="font-mono-tech" font-size="11">⋮</text>
               <text x="347" y="262" text-anchor="middle" fill="#F87171" class="font-mono-tech" font-size="9">어휘 점수 예시</text>
             </g>
-            <!-- Right: JEV Decision / Pointer Head -->
             <g transform="translate(480, 20)">
               <rect width="415" height="325" rx="12" fill="#0B0F17" stroke="#059669" stroke-width="1.8"/>
               <text x="24" y="32" fill="#34D399" class="font-mono-tech" font-size="12" font-weight="700">Kev · POINTER HEAD</text>
-              <!-- Candidate & Decision Hidden States -->
               <rect x="28" y="92" width="90" height="160" rx="6" fill="#064E3B" fill-opacity="0.6" stroke="#34D399" stroke-width="1.5"/>
               <text x="73" y="135" text-anchor="middle" fill="#ECFDF5" class="font-mono-tech" font-size="11" font-weight="700">H_cand</text>
               <text x="73" y="155" text-anchor="middle" fill="#6EE7B7" class="font-mono-tech" font-size="9">[K × d]</text>
@@ -2380,13 +2198,11 @@
               <text x="73" y="200" text-anchor="middle" fill="#ECFDF5" class="font-mono-tech" font-size="11" font-weight="700">h_dec</text>
               <text x="73" y="218" text-anchor="middle" fill="#6EE7B7" class="font-mono-tech" font-size="9">[1 × d]</text>
               <line class="sig-flow" x1="118" y1="172" x2="150" y2="172" stroke="#34D399" stroke-width="2"/>
-              <!-- Lightweight Linear Projection + Inner Product -->
               <rect x="150" y="112" width="128" height="120" rx="8" fill="#065F46" stroke="#34D399" stroke-width="1.5"/>
               <text x="214" y="154" text-anchor="middle" fill="#FFFFFF" class="font-mono-tech" font-size="11" font-weight="700">q · kᵀ</text>
               <text x="214" y="174" text-anchor="middle" fill="#A7F3D0" class="font-mono-tech" font-size="10">Scaled Dot-Prod</text>
               <text x="214" y="196" text-anchor="middle" fill="#6EE7B7" class="font-mono-tech" font-size="9">Softmax(z / T)</text>
               <line class="sig-flow" x1="278" y1="172" x2="306" y2="172" stroke="#34D399" stroke-width="2"/>
-              <!-- Exact K-way Distribution -->
               <rect x="306" y="102" width="86" height="140" rx="8" fill="#111827" stroke="#34D399" stroke-width="1.5"/>
               <text x="349" y="126" text-anchor="middle" fill="#6EE7B7" class="font-mono-tech" font-size="10" font-weight="700">P · K=3</text>
               <rect x="318" y="140" width="62" height="20" rx="4" fill="#10B981"/>
@@ -2398,7 +2214,7 @@
               <text x="207" y="295" text-anchor="middle" fill="#6EE7B7" class="font-mono-tech" font-size="11">확률의 합은 1입니다. 후보가 부적절하면 오답을 고를 수 있습니다.</text>
             </g>
           </svg>
-            </div>`]);
+            </div>`);
         }
       },
       ...walkThrough(0),
@@ -2532,12 +2348,10 @@
           '**89%**는 이 문의에서 결제팀이 정답일 것으로 모델이 예측한 확률입니다. 두 배정 기준은 설명을 위한 예시입니다.',
           '**도입 전 검증**에는 정답을 확인한 한국어 문의가 필요합니다. 잘못 배정한 건수와 재검토 비용까지 포함해 기존 방식과 비교합니다.'
         ],
-        renderVisual:()=>tabbed('handoff',decisionRules,[handoff(85),handoff(95)])
+        renderVisual:()=>tabbed('handoff',decisionRules,i=>handoff(i ? 95 : 85))
       }
     ];
-    // =========================================================================
-    // Deck Controller & Interactive Handlers
-    // =========================================================================
+    // Slide navigation
     let currentSlide = 0;
     const slideCard = document.getElementById('slideCard');
     const slideCounter = document.getElementById('slideCounter');
@@ -2574,7 +2388,6 @@
           `<span class="font-mono-tech text-[11px] px-2.5 py-1 rounded-md bg-[#0B0F17] border border-gray-800 text-gray-300">${escapeText(t)}</span>`
         ).join('');
         slideCard.innerHTML = s.titlePage ? s.renderVisual() : `
-          <!-- Top Title Block (Compact, High-Density Seminar Header) -->
           <div class="flex flex-col gap-1.5 border-b border-gray-800/80 pb-3.5">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono-tech text-[11px] font-bold tracking-widest text-emerald-400 uppercase">${s.kicker}</span>
@@ -2587,7 +2400,6 @@
               ${s.subtitle}
             </p>
           </div>
-          <!-- Primary Architectural Diagram Canvas (75%+ Visual Weight) -->
           <div class="canvas-wrap">
             <div class="canvas-body">
               ${s.renderVisual()}
@@ -2610,7 +2422,6 @@
       slideCard.classList.add('slide-hidden');
       pendingRender = setTimeout(injectHTML, 85);
     }
-    // Interactive Handlers on Specific Slides
     function refreshView() {
       const holder = slideCard.querySelector('.canvas-body');
       const focused = [...holder.querySelectorAll('button')].indexOf(document.activeElement);
@@ -2623,7 +2434,7 @@
         slideCard.querySelector('.sources').outerHTML=references(slide);
       }
       const note = slideCard.querySelector('.term-note');
-      if (note) note.innerHTML = explainNote(slides[currentSlide]);
+      if (note) note.innerHTML = explainNote(slide);
       if (!holder.querySelector('svg')) {
         holder.classList.remove('zoomed');
         const zoom = slideCard.querySelector('.zoom-figure');
@@ -2643,16 +2454,12 @@
         button.setAttribute('aria-pressed',String(zoomed));
         button.textContent=zoomed ? '전체 보기' : '도표 확대';
       }
-      if (button.dataset.axis) {
-        axis=button.dataset.axis;
-        refreshView();
-      }
-      if (button.dataset.result) {
-        comparisonView=button.dataset.result;
-        refreshView();
-      }
-      if (button.dataset.panel) {
-        selectedTab[button.dataset.panel] = Number(button.dataset.index);
+      else if (button.getAttribute('aria-pressed')!=='true') {
+        const {axis:metric,result,panel,index}=button.dataset;
+        if (metric) axis=metric;
+        else if (result) comparisonView=result;
+        else if (panel) selectedTab[panel]=Number(index);
+        else return;
         refreshView();
       }
     });
@@ -2660,33 +2467,31 @@
     bindPoints(slideCard);
 
     function initDots() {
-      dotNav.innerHTML = '';
       slides.forEach((s, i) => {
         const btn = document.createElement('button');
         btn.title = `${slideLabel(i)}. ${s.shortTitle}`;
         btn.setAttribute('aria-label',btn.title);
         btn.onclick = () => goToSlide(i);
+        setDot(btn,false);
         dotNav.appendChild(btn);
       });
-      updateDots();
     }
+    function setDot(btn,active) {
+      btn.setAttribute('aria-current',String(active));
+      btn.className = active
+        ? 'w-6 h-1.5 rounded-full bg-emerald-400 transition-all duration-200'
+        : 'w-2 h-1.5 rounded-full bg-gray-700 hover:bg-gray-500 transition-all duration-200';
+    }
+    let activeDot;
     function updateDots() {
-      const btns = dotNav.querySelectorAll('button');
-      btns.forEach((btn, i) => {
-        btn.setAttribute('aria-current',String(i===currentSlide));
-        btn.className = i === currentSlide
-          ? 'w-6 h-1.5 rounded-full bg-emerald-400 transition-all duration-200'
-          : 'w-2 h-1.5 rounded-full bg-gray-700 hover:bg-gray-500 transition-all duration-200';
-      });
+      const next=dotNav.children[currentSlide];
+      if (activeDot===next) return;
+      if (activeDot) setDot(activeDot,false);
+      activeDot=next;
+      setDot(activeDot,true);
     }
-    function nextSlide() {
-      currentSlide = (currentSlide + 1) % slides.length;
-      renderSlideContent(currentSlide);
-    }
-    function prevSlide() {
-      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-      renderSlideContent(currentSlide);
-    }
+    function nextSlide() { goToSlide((currentSlide+1)%slides.length); }
+    function prevSlide() { goToSlide((currentSlide+slides.length-1)%slides.length); }
     function goToSlide(idx) {
       if (idx >= 0 && idx < slides.length) {
         currentSlide = idx;
@@ -2694,7 +2499,6 @@
       }
     }
     function populateOverview() {
-      overviewGrid.innerHTML = '';
       slides.forEach((s, idx) => {
         const active = idx === currentSlide;
         const item = document.createElement('button');
@@ -2720,7 +2524,7 @@
         const preview = document.createElement('div');
         preview.className = 'preview';
         preview.innerHTML = s.renderVisual();
-        preview.querySelectorAll('button,input,output').forEach(el=>{
+        preview.querySelectorAll('button').forEach(el=>{
           const span=document.createElement('span');
           span.textContent=el.textContent;
           el.replaceWith(span);
@@ -2807,7 +2611,8 @@
     window.addEventListener('pointermove',e=>{
       if (e.pointerType==='mouse' && e.clientY > innerHeight-80) revealTools();
     });
-    document.getElementById('stageArea').addEventListener('click',e=>{
+    const stageArea = document.getElementById('stageArea');
+    stageArea.addEventListener('click',e=>{
       if (e.target.closest('input,button,a,select,label,pre,.zoomed,[data-point]')) return;
       if (presentTools.classList.contains('revealed')) presentTools.classList.remove('revealed');
       else revealTools();
@@ -2849,7 +2654,6 @@
     window.addEventListener('keydown',handleDeckKey);
     // Touch Swipe Support
     let touchStartX = 0;
-    const stageArea = document.getElementById('stageArea');
     stageArea.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
     }, { passive: true });
