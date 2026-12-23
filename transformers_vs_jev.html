@@ -650,13 +650,13 @@
         name:'Kev',edition:'Kev-4B',base:'Qwen3.5-4B-Base',
         identity:'Qwen 기반 결정 모델',
         process:['각 부서 설명이 끝나는 곳에서','해당 부서의 정보를 가져옵니다.'],
-        takeaway:'포인터는 Qwen이 읽은 전체 입력 정보와 각 부서의 정보를 비교해 한 곳을 고릅니다.'
+        takeaway:'포인터는 문의와 세 부서의 설명을 함께 읽고, 주어진 세 부서 중 한 곳을 고릅니다.'
       },
       {
         name:'Laya',edition:'Laya · 약 322M',base:'mmBERT-base',
         identity:'양방향으로 읽는 결정 모델',
         process:['부서 이름 앞의 마스크에서','문의와 부서 정보를 함께 읽습니다.'],
-        takeaway:'미리 학습한 채점층 하나가 세 마스크의 정보를 각각 받아 부서별 점수를 냅니다.'
+        takeaway:'세 마스크에서 읽은 정보를 같은 채점층에 넣으면 부서마다 점수가 하나씩 나옵니다.'
       },
       {
         name:'UltraBERT-JEV',edition:'380M',base:'UltraBERT-380M',
@@ -851,6 +851,10 @@
       [[2,0],[0.7,0.35],[0,0.4]],
       [[5.18,1],[1.58,3],[0.9,3]]
     ];
+    const illustrativeOutput = (m,d)=>{
+      const [a,b]=scoreInputs[m][d];
+      return m===2?`yes ${a.toFixed(2)}  ·  no ${b.toFixed(2)}`:`[ ${a} ,  ${b} ]`;
+    };
     function contextFlow(m,d) {
       const r=readouts[m], c=modelColors[m], decision=d===3;
       const token=decision?'<|fim_suffix|>':r.token;
@@ -874,14 +878,14 @@
       }).join('');
       const center=Math.max(133,Math.min(785,tx));
       const desc=[
-        decision?'49번에서는 문의와 세 부서 설명을 모두 읽습니다.':
+        decision?'49번에서는 세 부서를 비교할 공통 기준을 만듭니다.':
           [ '28번은 결제팀 설명까지 읽습니다.',
             '36번은 기술지원팀 설명까지 읽습니다.',
             '48번에서 부정거래팀의 정보를 가져옵니다.' ][d],
         '질문과 부서 설명, 문의를 함께 읽습니다.',
         '문의와 부서 설명을 함께 읽습니다.'
       ][m];
-      const purpose=decision?'공통 기준을 만들 정보':'채점할 부서 정보';
+      const outputLabel=[decision?'공통 비교 기준 q':`선택지 벡터를 k${'₁₂₃'[d]}로 변환`,'채점층의 중간 계산 결과','어휘 출력층에서 두 점수 추출'][m];
       const stage=['Qwen3.5 · 어텐션','mmBERT + 질문 유형 + 2개 층','UltraBERT'][m];
       return plot(`${focus} 문맥. ${desc} ${token}의 위치 ${r.at[d]}에서 벡터를 읽습니다.`,`
         ${cards}
@@ -898,9 +902,9 @@
         ${centerText(460,301,`${r.at[d]}번의 문맥 벡터  ${vectorName(d)}`,17,ink,700)}
         ${arrowLine(592,623,282,c)}
         ${panelRect(627,241,277,83,'#102338','#344b64')}
-        ${centerText(765,270,purpose,14.5,c,650)}
-        ${centerText(765,301,headNames[m]+(m===0?'로':'으로')+' 전달',17,ink,700)}
-        ${centerText(460,349,'화살표가 모이는 위치에서 문맥 정보를 읽습니다. 부서 탭을 바꾸면 어떤 내용이 연결되는지 확인할 수 있습니다.',13.5,muted)}
+        ${centerText(765,270,outputLabel,14.5,c,650)}
+        ${centerText(765,301,illustrativeOutput(m,d),18,ink,700)}
+        ${centerText(460,349,'화살표는 정보가 전달될 수 있는 방향입니다. 오른쪽 아래 값은 채점 과정을 보여 주기 위한 가상 값입니다.',13.5,muted)}
       `);
     }
     function exploreContext(m) {
@@ -909,7 +913,7 @@
       return tabbed(key,labels,d=>contextFlow(m,d));
     }
 
-    // All scoring views use the same illustrative values.
+    // The same illustrative values feed the extraction and arithmetic views.
     // Kev uses two nonzero coordinates out of 256 and unit temperature for this example.
     function candidateScore(m,d) {
       const [a,b]=scoreInputs[m][d];
@@ -926,15 +930,15 @@
       const total=weights.reduce((sum,x)=>sum+x,0);
       return {scores,weights,total,prob:weights.map(x=>x/total)};
     }
-    function scoreFormula(m) {
+    function scoreChart(m) {
       const c=modelColors[m], r=readouts[m];
       const {scores,weights,prob,total}=scoreResult(m);
       const heading=[
-        '부서 점수 s = (q · k) ÷ √dₚ　　공통 기준 q = [ 4, 2 ]　　비교 차원 dₚ = 256',
-        '부서 점수 s = w · g + b　　가중치 w = [ 1, −1 ]　　편향 b = 0',
-        '부서 점수 s = yes 점수 − no 점수　　예측 확률 = σ(s) ÷ 세 부서의 σ(s) 합'
+        '49번에서 만든 공통 기준 q = [ 4, 2 ]를 세 부서의 k와 각각 비교합니다.',
+        '세 부서에 같은 채점층을 적용합니다. 예시에서는 마지막에 첫째 값에서 둘째 값을 뺍니다.',
+        '각 부서의 yes 점수에서 no 점수를 뺍니다. 차이가 클수록 그 부서에 높은 확률을 줍니다.'
       ][m];
-      const cols=['후보와 위치',['선택지 벡터에서 만든 k','채점층 중간값 g','어휘 점수  yes / no'][m],
+      const cols=['후보와 위치',['선택지 벡터에서 만든 k','채점층 중간값','어휘 점수  yes / no'][m],
         ['같은 자리끼리 곱해 더한 뒤 ÷ 16','같은 가중치 [ 1, −1 ] 적용','yes − no'][m],
         ['점수','점수','시그모이드'][m],m===2?'합으로 나눈 확률':'소프트맥스 확률'];
       const detail=[
@@ -942,7 +946,7 @@
         '결제팀은 2 × 1 + 0 × (−1) = 2입니다. 세 후보에 같은 가중치를 써도 입력값이 달라 점수가 달라집니다.',
         `결제팀은 시그모이드로 바꾼 값 0.985를 세 값의 합 ${total.toFixed(3)}로 나눕니다.`
       ][m];
-      return plot(`${profiles[m].name} 계산식. ${deptNames.map((n,d)=>n+' '+percentText(m,prob[d])).join(', ')}`,`
+      return plot(`${profiles[m].name} 채점 예시. ${deptNames.map((n,d)=>n+' '+(100*prob[d]).toFixed(m===2?1:0)+'%').join(', ')}`,`
         ${panelRect(12,3,896,45,'#0e2035','#304c68')}
         ${svgText(28,31,'가상 예시',14.5,c,700)}
         ${svgText(121,31,heading,15,ink,600)}
@@ -951,7 +955,7 @@
           const y=92+d*59, chosen=prob[d]===Math.max(...prob),col=chosen?'#6ee7b7':muted;
           const format=x=>x<0?`(${String(x).replace('-','−')})`:String(x);
           const [a,b]=scoreInputs[m][d];
-          const input=m===2?`${a.toFixed(2)} / ${b.toFixed(2)}`:`[ ${scoreText(a)},  ${scoreText(b)} ]`;
+          const input=m===2?`${a.toFixed(2)} / ${b.toFixed(2)}`:illustrativeOutput(m,d);
           const calc=m===0?`(4×${format(a)} + 2×${format(b)}) ÷ 16`:
             m===1?`${a} × 1 + ${b} × (−1)`:`${a.toFixed(2)} − ${b.toFixed(2)} = ${scores[d].toFixed(2)}`;
           const raw=m===2?weights[d].toFixed(3):scores[d].toFixed(2);
@@ -967,7 +971,7 @@
             ${arrowLine(685,706,y+26,c)}
             ${panelRect(720,y+19,94,14,'#182e43','#29445f',5)}
             <rect x="720" y="${y+19}" width="${94*prob[d]}" height="14" rx="4" fill="${col}"/>
-            ${svgText(893,y+32,percentText(m,prob[d]),16.5,col,750,'end')}`;
+            ${svgText(893,y+32,(prob[d]*100).toFixed(m===2?1:0)+'%',16.5,col,750,'end')}`;
         }).join('')}
         ${centerText(460,297,detail,14.5,ink,600)}
         ${centerText(460,335,m===2?'세 확률 중 가장 높은 결제팀을 선택합니다.':'소프트맥스는 세 점수를 합이 1인 확률로 바꿉니다. 이 예시에서는 결제팀을 선택합니다.',16,'#a7f3d0',700)}
@@ -1270,198 +1274,75 @@
         '**마스크** <|mask|>는 결제팀 앞 91번, 기술지원팀 앞 127번, 부정거래팀 앞 160번에 있습니다.'
       ][m],()=>tabbed('layout'+m,['입력 순서','전체 입력'],i=>i ? fullInput(m) : tokenLayout(m)));
       const context=step(3,'CONTEXT',[
-        '부서별 정보와 전체 입력 정보를 따로 읽습니다',
+        '부서별 정보와 공통 비교 기준을 따로 읽습니다',
         '맨 뒤에 넣은 문의도 각 부서 앞의 마스크에 반영됩니다',
-        '각 마스크에서 문의와 부서 설명을 함께 읽습니다'
+        '각 마스크에서 yes와 no에 점수를 매깁니다'
       ][m],[
         'Kev는 각 위치에서 그 자리까지 입력된 내용만 참고합니다. 어텐션은 그중 어떤 단어의 정보를 얼마나 반영할지 계산합니다.',
         '각 마스크는 왼쪽의 질문과 오른쪽의 부서 설명, 고객 문의를 함께 읽습니다. 같은 마스크를 넣어도 위치와 주변 단어가 달라 부서마다 다른 선택지 벡터가 나옵니다.',
-        '마스크 왼쪽에는 문의와 질문이, 오른쪽에는 부서 이름과 담당 업무가 있습니다. 각 마스크에 양쪽 문맥을 반영해 부서별 정보를 만듭니다.'
+        '마스크 양쪽에 있는 문의와 부서 설명을 함께 읽습니다. 같은 문의라도 부서의 담당 업무에 따라 yes와 no의 점수가 달라집니다.'
       ][m],[m===0?'어텐션':'양방향 문맥','후보 선택'],()=>contextNote(m),()=>exploreContext(m));
       const score=step(4,'SCORING',[
-        '포인터는 이번 문의에 가장 잘 맞는 부서를 가리킵니다',
-        '미리 학습한 채점층이 각 부서의 적합도를 평가합니다',
-        '어휘 출력층에서 yes와 no의 점수를 읽어 부서를 고릅니다'
+        '공통 기준 q를 세 부서의 정보 k와 각각 비교합니다',
+        '같은 채점층이 부서마다 점수를 하나씩 계산합니다',
+        'yes 점수에서 no 점수를 뺍니다'
       ][m],[
-        '같은 주문이 두 번 결제됐다는 문의입니다. 포인터는 49번에 담긴 전체 입력에서 비교 기준을 만들고, 각 부서의 정보가 이 기준에 얼마나 잘 맞는지 평가합니다.',
-        '세 부서 앞의 마스크에서 가져온 정보를 같은 채점층에 넣습니다. 채점층은 문의와 담당 업무가 얼마나 잘 맞는지 부서마다 점수 하나로 나타냅니다.',
-        '중복 결제 문의를 맡을 부서라면 yes, 아니라면 no에 높은 점수를 주도록 학습했습니다. 각 마스크에서 yes 점수가 no 점수보다 얼마나 높은지 비교합니다.'
-      ][m],[['포인터','공통 기준'],['공유 채점층','문맥 정보'],['어휘 출력층','yes와 no']][m],()=>scoreNote(m),()=>scoringDetails(m));
+        '49번에서 공통 기준 q를, 28번·36번·48번에서 부서별 k를 만듭니다. q와 각 k에서 같은 자리끼리 곱해 더한 뒤 16으로 나누면 부서별 점수가 나옵니다.',
+        '세 부서에 같은 채점층을 적용합니다. 각 마스크에서 가져온 숫자가 달라 부서마다 다른 점수가 나옵니다.',
+        '시그모이드는 두 점수의 차이를 0과 1 사이의 값으로 바꿉니다. 각 값을 세 값의 합으로 나누면 합이 100%인 부서별 확률이 나옵니다.'
+      ][m],[['포인터','내적'],['공유 채점층','MLP'],['어휘 출력층','시그모이드']][m],()=>scoreNote(m),()=>scoringDetails(m));
       return [insert,context,score];
     }
 
-    const scoringGroups=['kev','laya','ultra'];
-    const headNames=['포인터','채점층','어휘 출력층'];
-    const formulaTabs=['포인터 계산식','채점층 계산식','yes − no 계산식'];
-    const scoreText=value=>String(+value.toFixed(2)).replace('-','−');
-    const percentText=(m,p)=>(p*100).toFixed(m===2?1:0)+'%';
+    const scoreViews = [
+      {group:'kev', name:'포인터', operation:['전체 입력에서 만든 기준과','각 부서의 정보를 비교'],
+        summary:'포인터는 비교 방법을 미리 학습합니다. 실제 비교 기준은 이번 문의와 세 부서의 설명에서 만듭니다.'},
+      {group:'laya', name:'채점층', operation:['학습된 기준으로','정보를 종합'],
+        summary:'미리 학습한 채점층 하나를 세 부서에 똑같이 적용합니다. 각 부서의 정보는 따로 채점합니다.'},
+      {group:'ultra', name:'어휘 출력층', operation:['각 빈칸의 yes와 no','점수 차이를 확인'],
+        summary:'빈칸을 예측하도록 학습한 모델을 선택지 판단에 맞게 추가 학습했습니다. 기존 어휘 출력층을 활용합니다.'}
+    ];
 
-    // A single scorer is applied independently to each option. Node counts are schematic.
-    function networkLayer(x1,x2,ys,zs,c){
-      return ys.map((a,i)=>zs.map((b,j)=>
-        `<path d="M${x1} ${a}L${x2} ${b}" stroke="${c}" opacity="${i===j ? .85 : .36}" stroke-width="1.6"/>`
-      ).join('')).join('');
-    }
-    function nodes(x,ys,r,c,fill){
-      return ys.map(y=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${c}" stroke-width="1.7"/>`).join('');
-    }
-    function scoreProcess(m){
-      const c=modelColors[m], {scores,prob}=scoreResult(m);
-      const method=['포인터  ·  공통 기준과 비교','공유 채점층  ·  같은 기준 적용','어휘 출력층  ·  두 점수 비교'][m];
-      const caption=[
-        '49번에 담긴 전체 입력을 기준으로 세 부서를 비교하자 결제팀의 점수가 가장 높았습니다.',
-        '세 부서에 똑같은 채점층을 적용해도, 들어오는 문맥 정보에 따라 점수가 달라집니다.',
-        '결제팀에서만 yes가 no보다 높습니다. 두 점수의 차이가 가장 큰 결제팀을 선택합니다.'
-      ][m];
-      const detail=(y,d)=>{
-        if(m===0) return `
-          <path d="M410 ${y-17}v10m-4-4 4 4 4-4" stroke="${gold}" fill="none" stroke-width="1.7"/>
-          ${centerText(410,y-22,'49번에서 만든 공통 기준',13.5,gold,650)}
-          ${svgText(287,y+16,'부서 정보',14,c,650)}
-          ${arrowLine(352,370,y+11,c)}
-          ${panelRect(377,y-2,66,28,'#152e46','#5293be',7)}
-          ${centerText(410,y+17,'비교',14,ink,700)}
-          ${arrowLine(450,529,y+11,c)}`;
-        if(m===1){
-          const a=[-18,-6,6,18].map(v=>y+v), b=[y-17,y,y+17];
-          return arrowLine(278,307,y,c)+networkLayer(318,405,a,b,c)+networkLayer(405,490,b,[y],c)+
-            nodes(318,a,4.6,c,'#163b3e')+nodes(405,b,6,c,'#226b61')+nodes(490,[y],7,c,'#6ee7b7')+arrowLine(507,533,y,c);
-        }
-        return scoreInputs[m][d].map((v,i)=>{
-          const yy=y-13+26*i, col=i?'#fda4af':c;
-          return svgText(291,yy+5,i?'no':'yes',15,col,700)+
-            `<rect x="332" y="${yy-5}" width="139" height="10" rx="4" fill="#293549"/>
-             <rect x="332" y="${yy-5}" width="${v*25}" height="10" rx="4" fill="${col}"/>`+
-            svgText(521,yy+5,scoreText(v),15,ink,650,'end');
-        }).join('');
-      };
-      return plot(profiles[m].name+' 채점 과정. '+deptNames.map((n,i)=>n+' '+scoreText(scores[i])+'점, '+percentText(m,prob[i])).join('. '),`
-        ${centerText(119,24,'부서별 문맥 정보',16,ink,700)}
-        ${centerText(406,24,method,16,c,700)}
-        ${centerText(638,24,'부서 점수',16,ink,700)}
-        ${centerText(813,24,'예측 확률',16,ink,700)}
-        ${panelRect(263,41,286,249,['#0d2236','#082927','#191c36'][m],['#366689','#267363','#5e508b'][m],12)}
-        <path d="M277 124H535M277 207H535" stroke="${c}" opacity=".25" stroke-dasharray="4 5"/>
-        ${departments.map(({task},d)=>{
-          const y=83+d*83, col=d?muted:'#6ee7b7', dy=m===0?11:0;
-          return `${panelRect(13,y-32,208,64,d?'#0d1a2c':'#0d2930',d?'#30445c':'#2b796e')}
-            ${svgText(28,y-4,deptNames[d],17,ink,700)}
-            ${svgText(28,y+19,task,13.5,muted,550)}
-            ${centerText(196,y+6,vectorName(d),18,c,700)}
-            ${arrowLine(226,257,y+dy,c)}
-            ${detail(y,d)}
-            ${arrowLine(556,588,y+dy,c)}
-            ${centerText(638,y+7,scoreText(scores[d]),22,d?ink:col,750)}
-            ${arrowLine(681,706,y,d?muted:col)}
-            <rect x="718" y="${y-7}" width="112" height="14" rx="5" fill="#22334a"/>
-            <rect x="718" y="${y-7}" width="${112*prob[d]}" height="14" rx="5" fill="${col}"/>
-            ${svgText(905,y+6,percentText(m,prob[d]),18,col,750,'end')}`;
+    function scoringFlow(m) {
+      const {name,operation,summary}=scoreViews[m], c=modelColors[m];
+      const {scores,prob}=scoreResult(m);
+      const label=m===1?'공유 채점층':name;
+      const results=deptNames.map((dept,i)=>({
+        dept,score:scores[i].toFixed(2).replace('-','−'),pct:(prob[i]*100).toFixed(m===2?1:0)+'%'
+      }));
+      return plot(label+'의 역할. '+summary+' '+results.map(r=>r.dept+' '+r.score+'점, '+r.pct).join('. '),`
+        ${centerText(108,28,'부서별 문맥 정보',17,ink,700)}
+        ${centerText(393,28,label,18,c,750)}
+        ${centerText(656,28,'점수',17,ink,700)}
+        ${centerText(850,28,'예측 확률',17,ink,700)}
+        <path d="M13 44H907M13 303H907" stroke="#30455f"/>
+        <path d="M203 89H234V245H203M203 167H234M609 89H576V245H609M576 167H609"
+          fill="none" stroke="${c}" stroke-width="1.9" stroke-linejoin="round"/>
+        ${arrowLine(234,279,167,c)}
+        ${panelRect(286,111,214,112,['#0d2842','#08312e','#211d40'][m],c,13)}
+        ${centerText(393,157,operation[0],m===0?16:19,c,750)}
+        ${centerText(393,188,operation[1],m===0?16:19,ink,700)}
+        ${arrowLine(507,569,167,c)}
+        <circle cx="234" cy="167" r="3.5" fill="${c}"/>
+        <circle cx="576" cy="167" r="3.5" fill="${c}"/>
+        ${results.map(({dept,score,pct},i)=>{
+          const y=89+i*78, col=i?ink:'#6ee7b7';
+          return `${panelRect(13,y-26,190,52,'#0d1c30','#374d68')}
+            ${svgText(30,y+6,dept,17,ink,650)}
+            ${svgText(187,y+6,'[ '+vectorName(i)+' ]',17,c,700,'end')}
+            ${panelRect(609,y-23,94,46,'#102034','#364b63')}
+            ${centerText(656,y+7,score,19,ink,700)}
+            ${arrowLine(714,788,y,i?muted:'#6ee7b7')}
+            ${panelRect(797,y-26,106,52,i?'#0d1c30':'#08312e',i?'#374d68':'#34d399')}
+            ${centerText(850,y+8,pct,22,col,750)}`;
         }).join('')}
-        <path d="M13 305H907" stroke="#32465e"/>
-        ${centerText(460,336,caption,16,'#a7f3d0',650)}
-      `);
-    }
-
-    function headIntro(m,training,action){
-      const c=modelColors[m];
-      return `${panelRect(12,3,896,49,'#102034','#334861')}
-        ${svgText(30,34,'학습할 때',15.5,c,750)}
-        ${svgText(136,34,training,16,ink,600)}
-        ${svgText(22,86,'문의가 들어오면',15,c,700)}
-        ${svgText(166,86,action,15.5,ink,600)}`;
-    }
-    function pointerInside(){
-      const c=modelColors[0], {scores}=scoreResult(0);
-      return plot('Kev 포인터. 전체 입력 한 곳에서 얻은 비교 기준을 세 부서의 정보와 각각 비교해 점수 세 개를 냅니다.',`
-        ${headIntro(0,'전체 입력과 각 선택지를 서로 비교할 수 있는 두 가지 변환 방법을 배웁니다.',
-          '전체 입력에서는 기준을 하나 만들고, 부서 정보는 각각 그 기준과 비교할 수 있게 바꿉니다.')}
-        ${panelRect(20,108,278,49,'#31291c','#9d7b40')}
-        ${centerText(159,138,'49번  ·  문의와 세 부서 전체',16,gold,700)}
-        ${arrowLine(305,343,133,gold)}
-        ${panelRect(350,108,222,49,'#31291c','#9d7b40')}
-        ${centerText(461,138,'공통 기준 만들기   q',16,gold,700)}
-        <path d="M572 133H632V300" fill="none" stroke="${gold}" stroke-width="1.8"/>
-        ${deptNames.map((name,i)=>{
-          const y=199+i*55;
-          return `${panelRect(20,y-21,278,42)}
-            ${svgText(43,y+6,readouts[0].at[i]+'번  ·  '+name,16,ink,650)}
-            ${svgText(276,y+6,vectorName(i),17,c,700,'end')}
-            ${arrowLine(305,343,y,c)}
-            ${panelRect(350,y-21,222,42,'#102943','#366689')}
-            ${centerText(461,y+6,'부서 정보 변환   k'+'₁₂₃'[i],16,c,650)}
-            <path d="M572 ${y+8}H668" stroke="${c}" stroke-width="1.6"/>
-            ${arrowLine(666,692,y+8,c)}
-            ${arrowLine(632,692,y-9,gold)}
-            <circle cx="632" cy="${y-9}" r="3.6" fill="${gold}"/>
-            ${panelRect(699,y-21,83,42,'#152e46','#5293be')}
-            ${centerText(740,y+6,'비교',16,ink,700)}
-            ${arrowLine(789,819,y,c)}
-            ${centerText(862,y+7,scoreText(scores[i])+'점',19,i?ink:'#6ee7b7',750)}`;
-        }).join('')}
-      `);
-    }
-    function layaInside(){
-      const c=modelColors[1], y=[143,174,205,236,267], z=[153,188,222,257];
-      return plot('결제팀 문맥 벡터를 채점층에 넣어 값의 크기를 정리하고, 정보를 조합한 뒤 점수 하나로 합칩니다.',`
-        ${headIntro(1,'정답이 있는 예시를 통해 어떤 정보를 얼마나 반영할지 미리 배웁니다.',
-          '결제팀의 문맥 정보가 점수 하나로 바뀌는 과정을 따라가 봅니다.')}
-        ${panelRect(15,132,174,147)}
-        ${centerText(102,166,'16번 마스크',15,gold,650)}
-        ${centerText(102,206,'결제팀 정보  h₁',18,ink,700)}
-        ${centerText(102,244,'여러 개의 숫자',15,muted,550)}
-        ${arrowLine(196,230,205,c)}
-        ${panelRect(237,108,495,190,'#082927','#267363',12)}
-        ${networkLayer(322,489,y,z,c)}
-        ${networkLayer(489,650,z,[205],c)}
-        ${nodes(322,y,7,c,'#153e3e')}
-        ${nodes(489,z,9,c,'#226b61')}
-        ${nodes(650,[205],11,c,'#6ee7b7')}
-        ${[322,489,650].map((x,i)=>centerText(x,133,['① 크기 조정','② 정보 조합','③ 하나로 합산'][i],15,c,700)).join('')}
-        ${arrowLine(739,773,205,c)}
-        ${panelRect(780,155,126,100,'#0b2d31','#267b71')}
-        ${centerText(843,189,'결제팀 점수',15,ink,650)}
-        ${centerText(843,230,scoreText(candidateScore(1,0))+'점',26,c,750)}
-        ${centerText(460,334,'기술지원팀과 부정거래팀에도 같은 가중치를 씁니다. 선택지가 바뀌어도 채점층을 새로 학습할 필요가 없습니다.',15.5,ink,600)}
-      `);
-    }
-    function vocabularyInside(){
-      const c=modelColors[2], [yes,no]=scoreInputs[2][0];
-      return plot('결제팀 마스크의 문맥을 어휘 출력층에 넣고 전체 어휘 점수 중 yes와 no를 읽어 두 점수의 차이를 구합니다.',`
-        ${headIntro(2,'빈칸에 들어갈 말을 예측하던 UltraBERT 전체를 선택지 판단에 맞게 추가 학습합니다.',
-          '결제팀 앞의 빈칸에서 ‘이 부서가 맞다’는 yes와 ‘아니다’는 no의 점수를 읽습니다.')}
-        ${panelRect(14,145,179,131)}
-        ${centerText(104,179,'91번 마스크',15,gold,650)}
-        ${centerText(104,215,'결제팀 정보  h₁',18,ink,700)}
-        ${centerText(104,248,'문의와 담당 업무',14.5,muted,550)}
-        ${arrowLine(200,234,211,c)}
-        ${panelRect(241,107,224,202,'#191c36','#5e508b')}
-        ${centerText(353,134,'어휘 출력층',16,c,750)}
-        ${['다른 토큰들','yes','다른 토큰들','no','다른 토큰들'].map((t,i)=>{
-          const y=159+i*32, keep=i%2;
-          return (keep?panelRect(260,y-14,186,28,'#312854','#8070ae',5):'')+
-            centerText(353,y+5,t,keep?16:13.5,keep?ink:muted,keep?700:500);
-        }).join('')}
-        ${[yes,no].map((v,i)=>{
-          const y=191+i*64;
-          return arrowLine(449,506,y,c)+panelRect(513,y-21,145,42)+
-            centerText(585,y+6,(i?'no   ':'yes   ')+scoreText(v),17,ink,700);
-        }).join('')}
-        <path d="M658 191H690V255H658" fill="none" stroke="${c}" stroke-width="1.7"/>
-        ${arrowLine(690,732,223,c)}
-        ${panelRect(739,165,167,116,'#0b2d31','#267b71')}
-        ${centerText(822,199,'두 점수의 차이',15,ink,600)}
-        ${centerText(822,237,scoreText(yes-no)+'점',24,'#6ee7b7',750)}
-        ${centerText(822,263,'결제팀 점수',14,muted,600)}
-        ${centerText(460,340,'yes나 no를 글로 출력하지 않고 두 단어에 매긴 점수를 바로 사용합니다.',16,ink,600)}
+        ${centerText(751,290,m===2?'시그모이드 적용 후 합으로 나누기':'소프트맥스',14.5,c,650)}
+        ${centerText(460,336,summary,15.5,ink,600)}
       `);
     }
     function scoringDetails(m) {
-      const labels=['채점 과정',headNames[m]+' 내부 구조',formulaTabs[m]];
-      return tabbed(scoringGroups[m],labels,i=>{
-        if (i===0) return scoreProcess(m);
-        if (i===1) return [pointerInside,layaInside,vocabularyInside][m]();
-        return scoreFormula(m);
-      });
+      const {group,name}=scoreViews[m];
+      return tabbed(group,['채점 예시',name+'의 역할'],i=>i===0 ? scoreChart(m) : scoringFlow(m));
     }
 
     // Each detail tab carries the notation used by the visible diagram.
@@ -1482,48 +1363,37 @@
     function contextNote(m) {
       if (m===0) return [
         '**문맥 벡터 h**는 각 위치에 반영된 정보를 담은 숫자 배열입니다. 부서 설명 끝에서 읽은 **h₁**(결제팀), **h₂**(기술지원팀), **h₃**(부정거래팀)가 선택지 벡터입니다.',
-        '49번 **결정 토큰**에서 가져온 전체 입력 정보 **h_dec**는 포인터가 세 부서를 비교할 공통 기준을 만드는 데 씁니다.'
+        '49번 **결정 토큰**에서 가져온 전체 입력 정보 **h_dec**로 공통 기준 **q**를 만듭니다. 세 선택지 벡터는 각각 **k₁, k₂, k₃**로 바꿉니다.'
       ];
       return [hLegend,m===1?
         '**양방향 어텐션**은 각 마스크의 왼쪽과 오른쪽을 모두 참고합니다. mmBERT가 읽은 정보에 질문 유형을 더하고 두 층을 더 거쳐 **h**를 얻습니다.':
-        '**마스크**는 부서 이름 앞에 넣은 빈칸 표시입니다. 이 위치에 모인 정보를 어휘 출력층으로 보내 빈칸에 들어갈 단어를 평가합니다.'];
+        '**어휘 출력층**은 마스크 위치의 **h**를 받아 단어마다 점수를 매깁니다. 이 중 **yes**와 **no**에 해당하는 두 점수를 가져옵니다.'];
     }
     function scoreNote(m) {
-      const tab=selectedTab[scoringGroups[m]] ?? 0;
-      if(tab===0) return [
+      if(selectedTab[scoreViews[m].group]===1) return [
+        '**h₁, h₂, h₃**는 각각 결제팀, 기술지원팀, 부정거래팀의 문맥을 담은 숫자 배열입니다. 점수와 확률은 앞 탭과 같은 예시입니다.',
         [
-          '**포인터**는 입력에 주어진 선택지를 비교해 한 곳을 가리킵니다. 비교 방법은 미리 학습하고, 비교 기준은 문의마다 새로 만듭니다.',
-          '**채점층**은 여러 숫자로 표현된 부서 정보를 받아 적합도 점수 하나를 내는 신경망입니다. 미리 학습한 채점층 하나를 세 부서에 공통으로 사용합니다.',
-          '**어휘 출력층**은 빈칸에 들어갈 수 있는 단어마다 점수를 매깁니다. 여기서는 yes와 no의 점수 차이로 각 부서의 적합도를 판단합니다.'
-        ][m],
-        '**h₁, h₂, h₃**는 각 부서의 문맥 정보입니다. '+(m===2?'세 점수를 0과 1 사이로 바꾼 뒤 그 합으로 나눕니다.':'세 점수를 소프트맥스로 변환하면 확률의 합이 100%가 됩니다.')+' 수치는 설명용 예시입니다.'
-      ];
-      if(tab===1) return [
-        [
-          '노란색 **q**는 전체 입력을 바탕으로 만든 공통 기준입니다. 파란색 **k₁, k₂, k₃**는 이 기준과 비교할 수 있게 각 부서의 문맥 정보를 바꾼 값입니다.',
-          '점은 숫자를, 선은 숫자 사이의 연결을 나타냅니다. 각 연결에 얼마나 비중을 줄지 정하는 값을 **가중치**라고 합니다. 점과 선의 개수는 간략히 표현했습니다.',
-          '**어휘**는 모델이 다루는 단어와 단어 조각의 모음입니다. 각 빈칸에서 모든 어휘에 점수를 매기고, 그중 yes와 no에 해당하는 값만 꺼냅니다.'
-        ][m],
-        [
-          '전체 입력과 부서 정보를 변환할 때는 서로 다른 가중치를 씁니다. 세 부서의 정보를 변환할 때는 같은 가중치를 씁니다.',
-          '**MLP**는 여러 층으로 이루어진 신경망입니다. 여기서는 입력값을 정리하고, 학습한 방식으로 섞어 각 값의 크기에 따라 반영 정도를 조절한 뒤 점수 하나를 냅니다.',
-          '기존 모델의 **어휘 출력층**을 그대로 활용합니다. 선택지마다 점수를 얻기 위해 부서별 출력층을 새로 만들 필요가 없습니다.'
+          '포인터는 49번에서 만든 **공통 기준**을 세 부서에 적용합니다. **소프트맥스**는 세 점수를 합이 100%인 확률로 바꿉니다.',
+          '**공유**는 부서마다 같은 채점 기준을 쓴다는 뜻입니다. **소프트맥스**는 세 점수를 합이 100%인 확률로 바꿉니다.',
+          '**yes**는 이 부서가 맞다는 뜻이고 **no**는 아니라는 뜻입니다. 두 점수의 차이를 0과 1 사이로 바꾸고 세 값의 합으로 나눕니다.'
         ][m]
       ];
+      if (m===0) {
+        return [
+          '**q**는 전체 입력을 바탕으로 만든 비교 기준입니다. **k**는 각 부서의 선택지 벡터를 이 기준과 비교할 수 있게 바꾼 값입니다.',
+          '**점수 = (q · k) ÷ 16**입니다. **·**는 같은 자리끼리 곱해 더하는 내적입니다. 예시에서는 256개 중 두 값만 표시하고 나머지는 0으로, 온도는 1로 가정합니다.'
+        ];
+      }
+      if(m===1) return [
+        '**h₁, h₂, h₃**는 각 마스크에서 꺼낸 문맥 벡터입니다. **MLP**는 이 벡터를 받아 후보별 점수 하나를 계산하는 신경망입니다.',
+        '**점수 = 첫째 값 × 1 + 둘째 값 × (−1)**은 마지막 계산만 단순화한 예입니다. 실제로는 가중치와 편향을 학습합니다.'
+      ];
+
       return [
-        [
-          '**q**는 공통 기준, **k**는 부서별 비교 정보입니다. **q · k**는 같은 자리끼리 곱해 더하는 내적입니다. **dₚ**는 비교에 쓰는 숫자의 개수입니다.',
-          '**g**는 채점층이 문맥 정보를 조합한 중간값입니다. 마지막 계산에서 **w**는 각 숫자에 곱하는 가중치이고 **b**는 끝에 더하는 값입니다.',
-          '**s**는 각 마스크에서 얻은 yes와 no의 점수 차이입니다. **σ(s)**는 이 값을 0과 1 사이로 바꾸는 시그모이드입니다.'
-        ][m],
-        [
-          '예시에서는 256개 중 두 값만 표시하고 나머지는 0으로 둡니다. 256의 제곱근은 16입니다. 확률 분포를 조정하는 온도는 1로 가정합니다.',
-          '마지막 계산만 두 값으로 단순화했습니다. **w · g**는 같은 자리끼리 곱한 값을 더하는 계산입니다. 실제 가중치와 편향은 학습으로 정합니다.',
-          '각 부서의 시그모이드 값을 세 값의 합으로 나누면 확률의 합이 100%가 됩니다. 계산에는 반올림 전 값을 사용합니다.'
-        ][m]
+        '**yes − no**는 이 부서가 맞다는 쪽과 아니라는 쪽의 점수 차이입니다. **시그모이드**는 차이가 0이면 0.5, 양수면 0.5보다 큰 값을 줍니다.',
+        '**후보 확률 = 해당 후보의 시그모이드 값 ÷ 세 값의 합**입니다. 계산에는 반올림하기 전의 값을 사용합니다.'
       ];
     }
-
     function comparisonNote() {
       if(comparisonView==='chart')return [
         '**응답 시간**은 요청을 보내고 답을 받기까지 걸린 시간입니다. 모델 크기와 실행 방식이 달라 속도 차이 전체를 채점 방식만으로 설명할 수는 없습니다.',
@@ -1622,12 +1492,10 @@
       kevTokenizer: "https://huggingface.co/Qwen/Qwen3.5-4B-Base/blob/1001bb4d826a52d1f399e183466143f4da7b741b/tokenizer.json",
       kevInput: "https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py#L87-L130",
       kevCard: "https://huggingface.co/jaredpalmer/kev-4b/blob/6cfce5c2fa4b4bd64026336ab649c5ca78857d52/README.md",
-      layaCard: "https://huggingface.co/convaiinnovations/laya-multilingual/blob/d271d5625fc09acfb6e28398584275fdbec9134f/README.md",
       layaInput: "https://github.com/NandhaKishorM/laya/blob/9b405a99f7b0de710d5bb27ff2621a7f86ef7db6/laya/common.py#L198-L265",
       layaConfig: "https://huggingface.co/convaiinnovations/laya-multilingual/blob/d271d5625fc09acfb6e28398584275fdbec9134f/rl_agent_config.json",
       layaScoring: "https://github.com/NandhaKishorM/laya/blob/9b405a99f7b0de710d5bb27ff2621a7f86ef7db6/laya/common.py#L740-L816",
       ultraScoring: "https://github.com/Athe-kunal/decision-models/blob/a61411b5582975b72b8a3deb63edcc44375311a1/src/decision_models/models/encoder.py#L202-L270",
-      ultraCard: "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/README.md",
       ultraInput: "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/README.md#usage",
       ultraTokenizer: "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/tokenizer.json",
       ultraConfig: "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/config.json",
@@ -1690,7 +1558,7 @@
         ["Kev-4B", sourceURL.kevCard]
       ],
       [ // 12
-        ["Laya", sourceURL.layaCard],
+        ["Laya", "https://huggingface.co/convaiinnovations/laya-multilingual/blob/d271d5625fc09acfb6e28398584275fdbec9134f/README.md"],
         ["입력 순서", sourceURL.layaInput],
         ["다국어판 설정", sourceURL.layaConfig]
       ],
@@ -1706,13 +1574,13 @@
         ["mmBERT 설정", "https://huggingface.co/jhu-clsp/mmBERT-base/blob/main/config.json"]
       ],
       [ // 15
-        ["Laya 학습 방식", sourceURL.layaCard],
+        ["입력 순서", sourceURL.layaInput],
         ["채점층", sourceURL.layaScoring],
         ["확률", "https://github.com/NandhaKishorM/laya/blob/9b405a99f7b0de710d5bb27ff2621a7f86ef7db6/laya/agent.py#L1451-L1495"],
         ["다국어판 설정", sourceURL.layaConfig]
       ],
       [ // 16
-        ["UltraBERT-JEV 380M", sourceURL.ultraCard],
+        ["UltraBERT-JEV 380M", "https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm/blob/2f333c6d8357032372d25a77b498632efdf771e7/README.md"],
         ["어휘 점수", sourceURL.ultraScoring],
         ["UltraBERT-JEV 논문 · 표 1, 3", "https://arxiv.org/pdf/2611.17867"]
       ],
@@ -1728,7 +1596,7 @@
         ["UltraBERT 380M", sourceURL.ultraTokenizer]
       ],
       [ // 19
-        ["UltraBERT-JEV 학습 방식", sourceURL.ultraCard],
+        ["입력 구성", sourceURL.ultraInput],
         ["어휘 점수", sourceURL.ultraScoring],
         ["확률 변환", "https://github.com/Athe-kunal/decision-models/blob/a61411b5582975b72b8a3deb63edcc44375311a1/src/decision_models/losses/option.py#L27-L46"],
         ["논문", "https://arxiv.org/html/2611.17867v1#S2"]
