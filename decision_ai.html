@@ -88,14 +88,13 @@
     .presenting .io-block{font-size:16px}
     .io-block code {font:inherit}
     .playbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px}
-    .playbar button[data-move=toggle]{min-width:6.2em;color:var(--accent);background:#edf3fc}
     .playbar button:disabled{color:#8391a4;cursor:default;background:none}
     .playbar .count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:6em;text-align:center}
     @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
       .presenting:has(> #presentTools:not(.revealed)) .playbar:not(:hover,:focus-within){opacity:0}
       .playbar{transition:opacity .18s}
     }
-    @media(max-width:640px){.io-block{font-size:12px;padding:10px}.playbar{gap:4px}.playbar .mini-control{padding:5px 7px}}
+    @media(max-width:640px){.io-block{font-size:12px;padding:10px}.playbar{gap:4px}}
     .slide-heading{border-bottom:1px solid var(--rule);padding-bottom:13px}
     .chapter-row{display:flex;align-items:center;gap:10px;color:var(--accent);font:700 12px/1.4 'Pretendard',Arial,sans-serif;letter-spacing:.12em}
     .chapter-row::before{content:"";width:23px;height:2px;background:currentColor}
@@ -104,7 +103,7 @@
     .slide-heading p{font-size:17px;line-height:1.5;color:var(--muted);letter-spacing:-.015em;margin-top:5px}
     @media(min-width:1024px),(orientation:landscape){
       .presenting #slideCard .slide-heading p{font-size:18px}
-      .presenting .panel-nav button,.presenting .playbar button{font-size:14px}
+      .presenting .panel-nav button{font-size:14px}
     }
     @media(min-width:1024px) and (max-height:760px){
       body:not(.presenting) .slide-heading{padding-bottom:9px}
@@ -147,19 +146,19 @@
     .panel-view {overflow:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;scrollbar-gutter:stable both-edges}
     .panel-view>svg {flex:1}
     .panel-view>:first-child {margin-block:auto}
-    .bank-report,.model-bridge{container-type:inline-size;width:98%;word-break:keep-all;letter-spacing:-.025em}
-    .bank-report{height:90%}
-    .bank-report table,.reasons{border-collapse:collapse;table-layout:fixed;border-block:2px solid var(--ink)}
-    .bank-report table{width:100%;height:100%;line-height:1.3;font-size:clamp(14px,2cqw,24px);font-variant-numeric:tabular-nums}
+    [data-scene=bank]>.panel-view{align-items:center;scrollbar-gutter:auto}
+    .bank-report{container-type:inline-size;width:98%;height:96%;word-break:keep-all;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+    .bank-report table{border-collapse:collapse;table-layout:fixed;border-block:2px solid var(--ink);
+      width:100%;height:100%;line-height:1.3;font-size:clamp(14px,1.94cqw,24px)}
     .bank-report col:first-child{width:23%}
     .bank-report col:last-child{width:25%}
     .bank-report :is(th,td){text-align:center;vertical-align:middle;padding:.45em .6em}
     .bank-report th{font-weight:710}
-    .bank-report thead,.reasons thead{border-bottom:1.5px solid var(--ink)}
+    .bank-report thead{border-bottom:1.5px solid var(--ink)}
     .bank-report thead th:nth-child(3){color:var(--accent)}
     .bank-report tr>:last-child{color:var(--accent);background:#eff5ff;font-weight:750}
-    .bank-report thead th:last-child,.reasons thead th:last-child{color:white;background:var(--accent)}
-    .bank-report tbody tr+tr,.reasons tbody tr+tr{border-top:1px solid var(--rule)}
+    .bank-report thead th:last-child{color:white;background:var(--accent)}
+    .bank-report tbody tr+tr{border-top:1px solid var(--rule)}
     .bank-report tbody td{font-weight:620}
     .bank-report tbody .lower{color:#914221}
     .bank-track{display:block;width:84%;height:.31em;margin:.35em auto 0;background:#e5ebf2;border-radius:2px;overflow:hidden}
@@ -178,7 +177,7 @@
       .split-word{animation:splitWord .69s cubic-bezier(.3,0,.15,1) .45s both}
       .encoding .meter-row{animation-delay:1.42s}
       .encoded .meter-row{animation:none}
-      .principle-diagram .settle{animation-name:revealTokens}
+      .principle-diagram .settle,.jev-flow .settle{animation-name:revealTokens}
       .principle-diagram .measure{animation-duration:1s}
     }
     .panel-view:has(>.motion){overflow:visible;scrollbar-gutter:auto}
@@ -186,52 +185,25 @@
     .motion :is([data-point],[data-marker]){cursor:pointer}
     .motion :is([data-point],[data-marker]):is(:hover,:focus-visible)>rect:first-child{stroke:var(--accent);stroke-width:2.4}
     .motion :is([data-point],[data-marker]):focus-visible{outline:none}
-    @keyframes combinePair{
-      0%,100%{transform:translateY(0)}
-      42%,65%{transform:translateY(var(--shift))}
-    }
-    @keyframes pairFocus{0%,100%{stroke-width:1.2}45%,60%{stroke:#185dc5;stroke-width:2.4;fill:#dcecff}}
-    .vector-transfer{opacity:0;pointer-events:none}
-    @keyframes sendVectors{
-      0%{opacity:0;transform:translate(69px,0) scale(.32,.55)}
-      20%{opacity:.94}
-      72%{opacity:1;transform:translate(121px,var(--rise)) scale(.26,.45)}
-      100%{opacity:0;transform:translate(172px,var(--rise)) scale(.22,.38)}
-    }
+    @keyframes activateCell{from{fill:white;stroke:#b8cada}}
+    @keyframes activateLabel{from{fill:#798ba1}}
     @media(prefers-reduced-motion:no-preference){
       .vector-step .settle{animation-name:revealTokens}
-      .vector-transfer{transform-box:fill-box;transform-origin:center;animation:sendVectors .85s cubic-bezier(.33,0,.49,1) .1s both}
-      .factor-pair{animation:combinePair .52s ease-in-out var(--lag) both}
-      .factor-pair rect{animation:pairFocus .52s ease-in-out var(--lag) both}
+      .head-cell rect{animation:activateCell .28s ease-out var(--wait) both}
+      .head-cell text{animation:activateLabel .28s ease-out var(--wait) both}
     }
     @media(max-width:760px){
       .canvas-body.zoomed .motion .playbar{position:sticky;left:0}
     }
-    .bridge-grid{display:grid;grid-template-columns:54% 46%;align-items:center;padding:0 3cqw}
-    .bridge-grid .bridge-lead{font-size:2.02cqw;color:var(--muted);line-height:1.5}
-    .bridge-grid h2{font-size:3.85cqw;font-weight:750;line-height:1.32;letter-spacing:-.04em;margin-top:1.8cqw}
-    .bridge-grid h2 strong{color:var(--accent);font-weight:inherit}
-    .bridge-grid svg{width:100%;height:auto;min-height:0}
-    @container (max-width:700px){
-      .bridge-grid{grid-template-columns:1fr;gap:5cqw}
-      .bridge-grid .bridge-lead{font-size:clamp(13px,4cqw,18px)}
-      .bridge-grid h2{font-size:clamp(21px,6.7cqw,33px)}
-      .bridge-grid svg{max-width:360px;justify-self:center}
+    .slide-heading:has(.heading-brand) p{
+      color:var(--accent);font-weight:650;letter-spacing:-.025em;word-break:keep-all
     }
-    .decision-intro{container-type:inline-size;text-align:center;justify-content:center;gap:0}
-    .decision-intro h2{font-size:3.9cqw;font-weight:750;line-height:1.32;letter-spacing:-.045em;color:var(--ink);word-break:keep-all;margin:1.7cqw 0 0}
-    .decision-intro strong{color:var(--accent);font-weight:inherit}
-    #slideCard .decision-intro p,.decision-intro p{font-size:2.35cqw;font-weight:600;line-height:1.4;color:var(--muted);margin:3.7cqw 0 1.8cqw}
-    .decision-intro .panel-view{flex:0 1 auto}
-    .decision-intro .panel-view svg{height:auto}
-    @container (max-width:680px){
-      .decision-intro h2{font-size:5.8cqw}
-      .decision-intro strong{display:block}
-      #slideCard .decision-intro p,.decision-intro p{font-size:4.35cqw;margin:7cqw 0 3cqw}
-      .decision-intro .panel-view{flex:0 0 auto}
-      .decision-intro .panel-view svg{min-height:0}
-      .decision-intro svg text{font-size:32px}
-      .decision-intro svg text+text{font-size:26px}
+    .panel-intro{display:flex;align-items:baseline;gap:10px;margin-right:auto;color:var(--muted);font-size:16px;font-weight:550;letter-spacing:-.025em}
+    .panel-intro strong{font-size:23px;color:var(--ink);font-weight:760}
+    .panel-nav:has(.panel-intro){align-items:center}
+    @media(max-width:720px){
+      .panel-intro{width:100%;justify-content:center;font-size:14px;gap:7px}
+      .panel-intro strong{font-size:19px}
     }
     .thumb {display:grid;place-items:center;width:100%;height:98px;overflow:hidden;background:white;color:var(--ink);border:1px solid #cbd5e0;border-radius:1px;position:relative;pointer-events:none}
     /* Overview and model catalogue */
@@ -320,15 +292,15 @@
       .catalog-wrap {padding:14px;gap:9px;font-size:12px}
       .catalog-filters {grid-template-columns:1fr 1fr;gap:6px}
       .catalog-wrap h2 {font-size:16px}
-      .canvas-body svg {min-height:180px}
+      .canvas-body svg:not(.control-icon) {min-height:180px}
     }
     .zoom-figure {display:none}
     @media(max-width:1023px) {
       .canvas-body {position:relative}
-      .canvas-body:has(svg) + .zoom-figure {display:block;align-self:center;margin-top:6px}
+      .canvas-body:has(svg:not(.control-icon)) + .zoom-figure {display:block;align-self:center;margin-top:6px}
       .canvas-wrap {flex-direction:column;justify-content:center}
       .canvas-body.zoomed {display:block;min-height:0;overflow-x:auto;overscroll-behavior-inline:contain;touch-action:pan-x pan-y}
-      .canvas-body.zoomed svg {width:1000px;height:auto;flex:none;max-width:none;align-self:flex-start}
+      .canvas-body.zoomed svg:not(.control-icon) {width:1000px;height:auto;flex:none;max-width:none;align-self:flex-start}
       .canvas-body.zoomed .panel-view {display:block;overflow:visible}
       .canvas-body.zoomed .panel-view svg {margin:0}
 
@@ -379,7 +351,12 @@
     .measure{transform-box:fill-box;transform-origin:left center}
     .mono-token{font-family:Consolas,'JetBrains Mono',monospace}
     #slideCard svg text{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-    .playbar .mini-control{border:1px solid #d2dce8;background:white}
+    .playbar .mini-control{
+      display:inline-grid;place-items:center;width:36px;height:36px;padding:0!important;
+      border:1px solid #d2dce8;border-radius:8px;background:white
+    }
+    .playbar .control-icon{pointer-events:none;width:19px;height:19px}
+    @media(pointer:coarse){.playbar .mini-control{width:40px;height:40px}}
     .playbar button[data-move=toggle]:enabled,
     .motion[data-stepped] .playbar button[data-move=next]:enabled{border-color:#b4ccef;background:#eef5ff;color:#164c9c}
     .playbar .mini-control:enabled:hover{border-color:#8eadd2;background:#f1f6fc}
@@ -395,32 +372,27 @@
       .motion[data-mode=still] svg *{animation:none}
     }
     @media(max-width:415px){
-      .playbar .mini-control{font-size:11px;padding:5px 6px!important}
       .playbar .count{font-size:11px}
     }
+    /* Pages share a coordinate system so only the readout appears to move. */
+    .diagram-replay{float:right;display:grid;place-items:center;margin-top:6px;width:34px;height:34px;padding:0}
+    .diagram-replay .control-icon{width:19px;height:19px}
+    .head-out{opacity:0;pointer-events:none}
+    @media(prefers-reduced-motion:no-preference){
+      @keyframes headOut{
+        from{opacity:1;transform:translate(0,0)}
+        to{opacity:0;transform:translate(15%,-68%) rotate(9deg)}
+      }
+      @keyframes headIn{
+        from{opacity:0;transform:translateY(52%)}
+        to{opacity:1;transform:translateY(0)}
+      }
+      .head-out,.head-in{transform-box:fill-box;transform-origin:center}
+      .head-out{animation:headOut .55s cubic-bezier(.77,0,.175,1) .46s both}
+      .head-in{animation:headIn .7s cubic-bezier(.23,1,.32,1) .96s both}
+    }
+    @media(prefers-reduced-motion:reduce){.diagram-replay{display:none}}
     .heading-brand{float:right;height:.94em;width:auto;margin:.17em 0 0 .85em}
-    .canvas-body:has(.reasons),.preview:has(.reasons){container-type:inline-size}
-    .canvas-body:has(.reasons,.model-bridge)+.zoom-figure{display:none}
-    .reasons{
-      width:98%;height:91%;
-      font-size:clamp(15px,2.04cqw,25px);line-height:1.4;letter-spacing:-.028em;
-      color:var(--ink);word-break:keep-all
-    }
-    .reasons col:first-child{width:30%}
-    .reasons :is(th,td){padding:.5em .6em;text-align:center;vertical-align:middle}
-    .reasons th{font-weight:740}
-    .reasons tr>:first-child{text-align:left;padding-left:2.6cqw}
-    .reasons tr>:last-child{color:var(--accent);background:#eff5ff;font-weight:730}
-    .reasons tbody td{font-weight:530;color:var(--muted)}
-    .reasons th span{display:flex;align-items:center;gap:.7em}
-    .reasons .reason-icon{flex:none;width:1.24em;height:1.24em;min-height:0;color:var(--accent)}
-    @container (max-width:700px){
-      .reasons{width:100%;height:auto;font-size:clamp(12px,3.65cqw,17px)}
-      .reasons :is(th,td){padding:1em .24em;text-wrap:balance}
-      .reasons tr>:first-child{text-align:center;padding-left:.24em}
-      .reasons th span{flex-direction:column;gap:.32em}
-      .reasons .reason-icon{width:1.4em;height:1.4em}
-    }
     @media(max-width:620px){.heading-brand{display:none}}
     .meter-base{filter:drop-shadow(0 5px 4px #0518426b)}
     .meter-row{filter:drop-shadow(0 2px 1px #0518429e)}
@@ -493,6 +465,41 @@
     @media(prefers-reduced-motion:reduce) {
       .presenting #presentTools {transition:none}
     }
+    /* A new part opens on its first content slide. */
+    .part-number{white-space:nowrap;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+    .part-topic{letter-spacing:-.015em;color:var(--muted);font-weight:600}
+    .part-opener{position:relative;border-bottom:2px solid var(--accent)}
+    .part-opener .part-topic{color:var(--accent);font-weight:700;font-size:17px}
+    #slideCard .part-opener h1{font-size:35px;letter-spacing:-.04em;margin:4px 0 0}
+    .part-opener .chapter-row::before{display:none}
+    @media(min-width:761px),(orientation:landscape){
+      .part-opener{padding-left:98px}
+      .part-opener .part-number{
+        position:absolute;inset:0 auto 12px 0;display:flex;flex-direction:column;
+        align-items:center;justify-content:center;gap:4px;width:78px;padding-right:18px;
+        font:700 12px/1 'Pretendard',Arial,sans-serif;letter-spacing:.19em;
+        border-right:1px solid #b7cbe4
+      }
+      .part-opener .part-number b{font-size:49px;line-height:.95;letter-spacing:-.055em;font-weight:750}
+      .presenting #slideCard .part-opener h1{font-size:38px}
+      .presenting .part-opener .part-topic{font-size:19px}
+    }
+    @media(min-width:761px) and (max-height:810px){
+      body:not(.presenting) #slideCard .part-opener h1{font-size:29px}
+      body:not(.presenting) .part-opener .part-topic{font-size:15px}
+      body:not(.presenting) .part-opener .part-number b{font-size:41px}
+    }
+    @media(max-width:760px) and (orientation:portrait){
+      .chapter-row{font-size:10px;gap:6px;line-height:1.35}
+      .chapter-row::before{width:12px}
+      .chapter-row small{font-size:10px;white-space:nowrap}
+      .part-opener .part-number,.part-opener .part-topic{font-size:clamp(10.5px,3.3vw,12px)}
+      .part-opener .part-number{letter-spacing:.045em}
+      .part-opener .part-topic{padding-left:7px;border-left:1px solid #aac1de}
+      #slideCard .part-opener h1{font-size:clamp(21px,5.6vw,27px);margin-top:9px;text-wrap:balance}
+    }
+    #overviewGrid .starts-part{border-top:3px solid var(--accent)}
+    .starts-part .thumb-meta{color:var(--accent);font-weight:700}
   </style>
 </head>
 <body>
@@ -589,13 +596,13 @@
         <button class="mini-control" id="catalog-reset">초기화</button>
       </div>
       <div class="row"><strong id="catalog-count" aria-live="polite"></strong>
-        <button onclick="showComparison()">네 모델 비교로 이동 →</button>
+        <button onclick="showModelStructure()">Decision 모델 구조로 이동 →</button>
       </div>
       <div tabindex="0" class="catalog-results" aria-label="저장소 검색 결과"></div>
     </div>
   </dialog>
 
-  <!-- Keep the four meter layers inert until slide 10 or the overview needs them. -->
+  <!-- Keep the four meter layers inert until the principles slide or the overview needs them. -->
   <template id="meter-assets">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
@@ -730,7 +737,7 @@
     ["morriszjm/AnyJev-Tacitus-31B","google/gemma-4-31B-it","616d51437306694b0c13e56b8ed5d1f79874cabb"]],
   ["범용 결정","AnyJev 관련 학습 모델. 도구 자체와 구분","apache-2.0","https://github.com/nokia-applied-research/AnyJev","LICENSE",
     ["morriszjm/Tacit-4B","Qwen/Qwen3-4B","af3fa1dc3cd98f937ab2ccedd4df8613fce5f1e5"]],
-  ["범용 결정","직접 학습한 MoE 결정 모델","apache-2.0","","",
+  ["범용 결정","직접 학습한 MoE Decision 모델","apache-2.0","","",
     ["sKT-Ai-Labs/Speed-2-Decider-Pro","미기재","72ce4694dfa8ab738893eb28fd28a96d3aff3f54"]],
   ["범용 결정","RSI-Jev. 텍스트 및 VL 세대 구분","apache-2.0","https://github.com/Shanghua-Gao/RSI-Jev","",
     ["shgao/rsi-jev-v3.0-qwen3.5-2b","Qwen/Qwen3.5-2B-Base","c778b68dd5c20e67ac7ca8d8ef1f9a1258a687a5"]],
@@ -740,7 +747,7 @@
     ["vllm-sr/Decision-2.0-Nox-4B","Qwen/Qwen3.5-4B-Base","ae269ecf34a0b3a89026bc1afd9c995279212fad"]],
   ["선택형","실험판. 모델 카드에 미세조정 가중치 라이선스 확정 전으로 기재","미표기","https://github.com/togethercomputer/tev1","",
     ["togethercomputer/Tev1-4B-experimental","Qwen/Qwen3.5-4B","0b7becf017daa0e5eb222f8ce7483c8c8259c52f"]],
-  ["소형 결정","VTX 전용 소형 결정 모델","apache-2.0","","LICENSE",
+  ["소형 결정","VTX 전용 소형 Decision 모델","apache-2.0","","LICENSE",
     ["VTXAI/VTX-JEV-1","미기재","79abe5512ec65479953f119d593708fee492f5c7"]],
   ["소형 결정","Qwen3-0.6B. AnkitAI의 TinyJev와 별개","apache-2.0","","",
     ["lostargon/Tiny-Jev","Qwen/Qwen3-0.6B","62449fb3272d68fb8c8fe8a33082566643a76d0b"]],
@@ -835,12 +842,12 @@
 
   <script>
     const selectedTab = {};
-    function tabbed(group, labels, renderPanel) {
+    function tabbed(group, labels, renderPanel, intro='') {
       return {group,renderPanel,renderVisual(preview=false){
         const selected=selectedTab[group]??0;
         const tabs=labels.map((label,i)=>preview?`<span>${label}</span>`:
           `<button data-panel="${group}" data-index="${i}" aria-pressed="${selected===i}">${label}</button>`).join('');
-        return `<div class="panel-set"><div class="panel-nav">${tabs}</div><div class="panel-view">${renderPanel(selected)}</div></div>`;
+        return `<div class="panel-set"><div class="panel-nav">${intro}${tabs}</div><div class="panel-view">${renderPanel(selected)}</div></div>`;
       }};
     }
 
@@ -863,15 +870,17 @@
     const groupFilter = document.getElementById('catalog-group');
     const licenseFilter = document.getElementById('catalog-license');
     const results = catalog.querySelector('.catalog-results');
-    // Shared fields are stored once for adjacent variants; each keeps its own Hub ID, base and revision.
-    const models=JSON.parse(document.getElementById('model-data').textContent).flatMap(
-      ([group,description,license,repo,file,...variants])=>variants.map(([id,base,sha])=>
-        [group,id,base,description,license,sha,repo,file]));
-    document.getElementById('repositoryTotal').textContent=models.length;
+    // Each group starts with five shared fields, followed by the individual model variants.
+    let modelGroups=JSON.parse(document.getElementById('model-data').textContent);
+    document.getElementById('model-data').remove();
+    document.getElementById('repositoryTotal').textContent=modelGroups.reduce((n,group)=>n+group.length-5,0);
     const catalogCount=document.getElementById('catalog-count');
     let catalogEntries;
     function prepareCatalog() {
       if(catalogEntries)return;
+      const models=modelGroups.flatMap(([group,description,license,repo,file,...variants])=>
+        variants.map(([id,base,sha])=>[group,id,base,description,license,sha,repo,file]));
+      modelGroups=null;
       for (const [control,index] of [[groupFilter,0],[licenseFilter,4]]) {
         const values = [...new Set(models.map(row=>row[index]))].sort((a,b)=>a.localeCompare(b,'ko'));
         values.forEach(value=>control.add(new Option(value,value)));
@@ -908,7 +917,7 @@
         if(entry.node.hidden!==hidden)entry.node.hidden=hidden;
         if(!hidden)count++;
       }
-      catalogCount.textContent = `저장소 ${count} / ${models.length}개`;
+      catalogCount.textContent = `저장소 ${count} / ${catalogEntries.length}개`;
       results.classList.toggle('empty',!count);
       results.scrollTop = 0;
     }
@@ -923,7 +932,7 @@
       syncPlayback();
       searchBox.focus();
     }
-    function showComparison() {
+    function showModelStructure() {
       catalog.close();
       goToSlide(slides.findIndex(s=>s.renderVisual===openModels));
     }
@@ -956,73 +965,40 @@
     function icon(name,x,y,size=26,color=accent){
       return `<g aria-hidden="true" transform="translate(${x-size/2} ${y-size/2}) scale(${size/24})" color="${color}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${symbols[name]}</g>`;
     }
-    function modelNode(x,y,w,h,name,detail=''){
+    function modelNode(x,y,w,h,name,detail){
       const mid=x+w/2;
       return panelRect(x,y,w,h,'#163864','#163864',12)
-        +(detail?icon('model',mid,y+h*.25,25,'#96d6ff'):art('reverseMark',mid-11,y+19,22,32))
-        +txt(mid,y+h*(detail?.6:.77),name,detail?22:29,'white',780)
-        +(detail?txt(mid,y+h*.84,detail,16,'#d8eaff',550):'');
+        +icon('model',mid,y+h*.25,25,'#96d6ff')
+        +txt(mid,y+h*.6,name,22,'white',780)
+        +txt(mid,y+h*.84,detail,16,'#d8eaff',550);
     }
     const question='이 문의를 어느 팀에 보낼까?';
     const teams=['교환·반품팀','배송팀','결제팀'];
+    const teamTasks=['상품 교환과 반품','배송 조회와 지연','청구와 결제 오류'];
     const keys=['returns','shipping','billing'];
-    const exchangeMessage='“운동화가 다른 사이즈로 왔어요. 교환해 주세요.”';
+    const exchangeLines=['“운동화 사이즈가 잘못 왔어요.','10 사이즈로 교환해 주세요.”'];
+    const exchangeMessage=exchangeLines.join(' ');
     const check=(x,y,wait=140)=>`<g transform="translate(${x} ${y})">
       <circle r="12.5" fill="${azure}"/>
       <path class="pen" d="M-5.8 0l4 4 8-9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" pathLength="100" stroke-dasharray="100" style="--wait:${wait}ms"/>
     </g>`;
     const graphics={
-      "tsMark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAyMSAzMiIgd2lkdGg9IjIxIj4NCjxwYXRoIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTEwLjM2MDQgMC4wNzEzMDk0QzEwLjU0OTUgLTAuMDU0NDY4OCAxMC43MDY1IC0wLjAwODI5MTUgMTAuNzU2OCAwLjE2NjAzNkwxNS41NzAzIDIuNzkyMDFMMTUuMzMwMSAzLjIzMDQ5TDE1Ljc0OCAyLjk1MzE1VjguODA5NTlMMjAuNTQyIDExLjQyNDhMMjAuMjIzNiAxMi4wMDc4TDIwLjc0MjIgMTEuNjYzMVYyMy42MTMzQzIwLjc0MjIgMjMuODg5NCAyMC41NTU5IDI0LjIzNzUgMjAuMzI2MiAyNC4zOTA2TDEwLjM4MjggMzEuMDIwNVYzMC40MDI0TDEwLjEyMDEgMzAuODg0OEw1LjMyMzI0IDI4LjI2ODZDNS4xMjM1MyAyOC4zNjUgNC45NzE2OSAyOC4yNjIgNC45NzE2OCAyOC4wMTE3VjIyLjE1MzNMMC4zOTg0MzggMTkuNjU5MkMwLjE3NjIyMSAxOS43OTcxIDAgMTkuNjk3MyAwIDE5LjQyNzhWNy40Nzc1NkMwLjAwMDE4MzM5NyA3LjIwMTQ4IDAuMTg2MzYzIDYuODUzMzEgMC40MTYwMTYgNi43MDAyMkwxMC4zNjA0IDAuMDcxMzA5NFpNNi4yNjk1MyAyNy42NDU1TDEwLjQ5MDIgMjkuOTQ3M0wxOS40MzM2IDIzLjk4NTRMMTUuMjExOSAyMS42ODM2TDYuMjY5NTMgMjcuNjQ1NVpNMTAuNzc1NCAxMi43NDMyVjE4LjIxNzhDMTAuNzc1MyAxOC40OTM4IDEwLjU4OSAxOC44NDIgMTAuMzU5NCAxOC45OTUxTDUuODAzNzEgMjIuMDMyMlYyNi45NTcxTDE0LjkxNSAyMC44ODE5VjkuOTgzNDJMMTAuNzc1NCAxMi43NDMyWk0xNS43NDcxIDIwLjgyNzJDMTUuNzQ3MSAyMC44Mjk3IDE1Ljc0NjEgMjAuODMyNCAxNS43NDYxIDIwLjgzNUwxOS45MTAyIDIzLjEwNjVWMTIuMjE4OEwxNS43NDcxIDkuOTQ4MjZWMjAuODI3MlpNMS4zMzk4NCAxOS4wMzMyTDUuNDAxMzcgMjEuMjQ5TDkuNDM0NTcgMTguNTU5Nkw1LjM3MzA1IDE2LjM0NDdMMS4zMzk4NCAxOS4wMzMyWk0wLjgzMjAzMSA3LjQyMjg3VjE4LjM3MzFMNC45NzE2OCAxNS42MTMzVjEwLjEzODdDNC45NzE3OSA5Ljg2MjY0IDUuMTU4MDYgOS41MTQ1MiA1LjM4NzcgOS4zNjEzNUw5Ljk0NDM0IDYuMzI0MjRWMS4zNDg2NUwwLjgzMjAzMSA3LjQyMjg3Wk01LjgwMzcxIDE1LjQzOTVMOS45NDMzNiAxNy42OTczVjEyLjkxMzFMNS44MDM3MSAxMC42NTUzVjE1LjQzOTVaTTYuMjcxNDggOS43NzE1TDEwLjMzNSAxMS45ODgzQzEwLjM0MzMgMTEuOTgyMiAxMC4zNTA5IDExLjk3NTQgMTAuMzU5NCAxMS45Njk3TDE0LjM3NCA5LjI5MTA0TDEwLjMxMzUgNy4wNzcxN0w2LjI3MTQ4IDkuNzcxNVpNMTAuNzc2NCA2LjE4OTQ3TDE0LjkxNiA4LjQ0NzI5VjMuNTczMjZMMTAuNzc2NCAxLjMxNjQzVjYuMTg5NDdaIiBmaWxsPSIjMUUxRTFFIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjwvcGF0aD4NCjwvc3ZnPg==",
-      "tsLogo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgNzM0IDE0NCIgd2lkdGg9IjczNCI+DQo8cGF0aCBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik03Ni40NTc2IDE3LjU2NTFWNDIuMzk4NEw5OC44MTUyIDU2LjkyMjVMOTguODIxMyAxMTEuOTExTDQ5LjQwNDYgMTQ0TDIyLjM2MzcgMTI2LjQ0MVYxMDAuOTJMMCA4Ni4zOTYzVjMyLjA5NTNMMi4xMjg3MiAzMC43MDg2TDQ5LjQxMDYgMEw3Ni40NTc2IDE3LjU2NTFaTTM1LjYwNDQgMTIzLjg5OUw0OS4zOTg1IDEzMi44NThMODUuNTYyNCAxMDkuMzYyTDcxLjc3NDQgMTAwLjQxTDM1LjYwNDQgMTIzLjg5OVpNNTQuMDc1NiA2MS45OTQ5Vjg2LjQwMjRMMzEuNzA1OCAxMDAuOTI3VjExNS4yOTJMNjcuMTE1NSA5Mi4yOTZWNTMuNTI4Nkw1NC4wNzU2IDYxLjk5NDlaTTc2LjQ1NzYgOTIuMzA4Mkw4OS40NzMyIDEwMC43NjJWNjEuOTg4OEw3Ni40NTc2IDUzLjUzNDdWOTIuMzA4MlpNMTMuMjQ2NyA4My44NjAxTDI3LjAzNDcgOTIuODE5MUw0MC44Mjg5IDgzLjg2MDFMMjcuMDQwOCA3NC45MDcyTDEzLjI0NjcgODMuODYwMVpNOS4zNDIwNCAzNy4xNjE3Vjc1LjI2TDIyLjM2MzcgNjYuNzk5OFY0Mi4zOTIzTDQ0LjczOTYgMjcuODU2MVYxNC4xNjUyTDkuMzQyMDQgMzcuMTYxN1pNMzEuNzA1OCA2Ni43OTM3TDQ0LjczMzUgNzUuMjUzOVY2MS45ODg4TDMxLjcwNTggNTMuNTI4NlY2Ni43OTM3Wk0zNS42MDQ0IDQ0LjkyMjVMNDkuNDEwNiA1My44ODc1TDYzLjIwNDggNDQuOTI4NUw0OS40MDQ2IDM1Ljk2MzVMMzUuNjA0NCA0NC45MjI1Wk01NC4wODE3IDI3Ljg1NjFMNjcuMTE1NSAzNi4zMjIzVjIyLjYzNzZMNTQuMDgxNyAxNC4xNjUyVjI3Ljg1NjFaIiBmaWxsPSIjMUUxRTFFIiBmaWxsLW9wYWNpdHk9IjAuODYiIGZpbGwtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPg0KPHBhdGggZD0iTTczMy42NDYgMjcuNzgxOFYxMTguNzEySDcxOC42OTlWMjcuNzgxOEg3MzMuNjQ2WiIgZmlsbD0iIzFFMUUxRSIgZmlsbC1vcGFjaXR5PSIwLjg2Ij48L3BhdGg+DQo8cGF0aCBkPSJNNjYxLjkxOSAyNy43ODE4SDY3OC42MUw3MTMuOTg1IDExOC43MTJINjk4LjA0MUw2ODkuMDczIDk1LjA0NUg2NTAuODMzTDY0MS45ODkgMTE4LjcxMkg2MjYuNTQzTDY2MS45MTkgMjcuNzgxOFpNNjY5Ljg5IDQ0LjM0ODVMNjU1LjgxNSA4MS45NjYxSDY4NC4wOUw2NjkuODkgNDQuMzQ4NVoiIGZpbGw9IiMxRTFFMUUiIGZpbGwtb3BhY2l0eT0iMC44NiI+PC9wYXRoPg0KPHBhdGggZD0iTTYwMS42MjIgOTguMTU5MUM1OTkuNjI5IDExMS4xMTQgNTg5LjA0MSAxMjAuMjA3IDU3My43MiAxMjAuMjA3QzU1NS41MzQgMTIwLjIwNyA1NDIuODI5IDEwNi4zOCA1NDIuODI5IDg2LjQ1MDNDNTQyLjgyOSA2Ny4wMTg3IDU1Ni4wMzIgNTIuNDQ1IDU3My43MiA1Mi40NDVDNTkyLjI3OSA1Mi40NDUgNjAyLjYxOCA2Ni43Njk2IDYwMi42MTggODQuODMxQzYwMi42MTggODYuODI0IDYwMi40OTMgODguMTk0MiA2MDIuMTIgOTAuMTg3Mkg1NTYuNTMxQzU1Ny43NzYgMTAyLjc2OCA1NjUuMTI1IDEwOC42MjIgNTczLjcyIDEwOC42MjJDNTgxLjk0MSAxMDguNjIyIDU4Ni45MjMgMTA0LjUxMiA1ODguNjY3IDk4LjE1OTFINjAxLjYyMlpNNTczLjU5NSA2NC4wMjkzQzU2My44OCA2NC4wMjkzIDU1OC42NDggNzAuNzU1NiA1NTcuMDI5IDc5LjU5OTRINTg4LjY2N0M1ODguNTQzIDcxLjM3ODQgNTgzLjE4NyA2NC4wMjkzIDU3My41OTUgNjQuMDI5M1oiIGZpbGw9IiMxRTFFMUUiIGZpbGwtb3BhY2l0eT0iMC44NiI+PC9wYXRoPg0KPHBhdGggZD0iTTUxNS42NTUgNDYuMjE2OUM1MTUuNjU1IDM0LjEzNDQgNTIzLjAwNCAyNy43ODE4IDUzNS4wODcgMjcuNzgxOEg1NDIuMzExVjM5LjYxNTFINTM2LjQ1N0M1MzEuOTczIDM5LjYxNTEgNTI5Ljg1NSA0MS42MDgxIDUyOS44NTUgNDYuMjE2OVY1My45Mzk3SDU0Mi4zMTFWNjUuNzczMUg1MjkuODU1VjExOC43MTJINTE1LjY1NVY2NS43NzMxSDUwNy40MzRWNTMuOTM5N0g1MTUuNjU1VjQ2LjIxNjlaIiBmaWxsPSIjMUUxRTFFIiBmaWxsLW9wYWNpdHk9IjAuODYiPjwvcGF0aD4NCjxwYXRoIGQ9Ik00ODMuNTAxIDc4LjM1MzhDNDg3LjczNiA3Ny43MzEgNDg5Ljk3OCA3NS43MzggNDg5Ljk3OCA3Mi4wMDEyQzQ4OS45NzggNjcuMTQzMyA0ODUuNzQzIDYzLjUzMSA0NzguMjcgNjMuNTMxQzQ3MC40MjIgNjMuNTMxIDQ2NS44MTQgNjcuMzkyNCA0NjUuMDY2IDczLjYyMDVINDUwLjc0MkM0NTEuOTg3IDYyLjAzNjMgNDYxLjcwMyA1Mi40NDUgNDc4LjM5NCA1Mi40NDVDNDk1Ljk1NyA1Mi40NDUgNTAzLjkyOSA2MS40MTM1IDUwMy45MjkgNzUuOTg3MlYxMDUuNTA4QzUwMy45MjkgMTA5Ljg2OCA1MDQuMTc4IDExNC4xMDMgNTA0LjY3NiAxMTguNzEySDQ5MS4wOTlDNDkwLjYwMSAxMTYuMjIxIDQ5MC4zNTIgMTEzLjQ4IDQ5MC4yMjcgMTEwLjc0QzQ4Ni42MTUgMTE2LjM0NSA0NzkuMDE3IDEyMC4yMDcgNDcwLjU0NyAxMjAuMjA3QzQ1OC4zNCAxMjAuMjA3IDQ0Ny44NzcgMTEyLjk4MiA0NDcuODc3IDEwMC42NUM0NDcuODc3IDg3LjU3MTQgNDU3LjcxNyA4Mi4zMzk4IDQ3MC42NzEgODAuMzQ2OEw0ODMuNTAxIDc4LjM1MzhaTTQ2MS40NTQgMTAwLjAyOEM0NjEuNDU0IDEwNi4yNTYgNDY2LjE4NyAxMDkuMzcgNDcyLjY2NCAxMDkuMzdDNDgxLjg4MiAxMDkuMzcgNDg5Ljk3OCAxMDMuODg5IDQ4OS45NzggOTMuMDUyMVY4Ny40NDY4TDQ3NC4wMzUgOTAuMDYyNkM0NjYuOTM1IDkxLjMwODIgNDYxLjQ1NCA5My40MjU4IDQ2MS40NTQgMTAwLjAyOFoiIGZpbGw9IiMxRTFFMUUiIGZpbGwtb3BhY2l0eT0iMC44NiI+PC9wYXRoPg0KPHBhdGggZD0iTTM3MS4yMjUgOTAuMzExOEgzODcuMTY5QzM4OC45MTMgMTAyLjAyMSAzOTcuMjU5IDEwNy4yNTIgNDA5LjcxNSAxMDcuMjUyQzQyMC44IDEwNy4yNTIgNDI5LjM5NSAxMDIuMzk0IDQyOS4zOTUgOTMuNTUwNEM0MjkuMzk1IDg2LjMyNTggNDI1LjI4NSA4My4wODcyIDQxNS45NDMgODEuMjE4OEwzOTcuMTM0IDc3LjM1NzRDMzg0LjY3OCA3NC44NjYxIDM3NC4zMzkgNjguMzg4OSAzNzQuMzM5IDUzLjgxNTJDMzc0LjMzOSAzOC4yNDUgMzg3LjY2NyAyNi4yODcxIDQwNy43MjIgMjYuMjg3MUM0MjguNTIzIDI2LjI4NzEgNDQxLjQ3OCAzNy4zNzMxIDQ0My4zNDYgNTQuOTM2M0g0MjcuOUM0MjYuOTA0IDQ1Ljg0MzMgNDE5LjgwNCAzOS4yNDE1IDQwNy40NzMgMzkuMjQxNUMzOTYuNjM2IDM5LjI0MTUgMzg4LjkxMyA0NC45NzEzIDM4OC45MTMgNTIuNTY5NkMzODguOTEzIDU5LjE3MTQgMzkyLjY1IDYyLjE2MDggNDAxLjEyIDYzLjkwNDdMNDE5LjQzIDY3LjM5MjRDNDM0LjUwMiA3MC4zODE5IDQ0NC4zNDIgNzguMTA0NyA0NDQuMzQyIDkyLjQyOTNDNDQ0LjM0MiAxMDkuNDk0IDQyOC42NDggMTIwLjIwNyA0MDkuNTkgMTIwLjIwN0MzODcuNzkyIDEyMC4yMDcgMzcyLjk2OSAxMDkuMzcgMzcxLjIyNSA5MC4zMTE4WiIgZmlsbD0iIzFFMUUxRSIgZmlsbC1vcGFjaXR5PSIwLjg2Ij48L3BhdGg+DQo8cGF0aCBkPSJNMzY5LjAzOSA5OC4xNTkxQzM2Ny4wNDYgMTExLjExNCAzNTYuNDU4IDEyMC4yMDcgMzQxLjEzNyAxMjAuMjA3QzMyMi45NTEgMTIwLjIwNyAzMTAuMjQ2IDEwNi4zOCAzMTAuMjQ2IDg2LjQ1MDNDMzEwLjI0NiA2Ny4wMTg3IDMyMy40NSA1Mi40NDUgMzQxLjEzNyA1Mi40NDVDMzU5LjY5NyA1Mi40NDUgMzcwLjAzNSA2Ni43Njk2IDM3MC4wMzUgODQuODMxQzM3MC4wMzUgODYuODI0IDM2OS45MTEgODguMTk0MiAzNjkuNTM3IDkwLjE4NzJIMzIzLjk0OEMzMjUuMTkzIDEwMi43NjggMzMyLjU0MiAxMDguNjIyIDM0MS4xMzcgMTA4LjYyMkMzNDkuMzU4IDEwOC42MjIgMzU0LjM0MSAxMDQuNTEyIDM1Ni4wODQgOTguMTU5MUgzNjkuMDM5Wk0zNDEuMDEzIDY0LjAyOTNDMzMxLjI5NyA2NC4wMjkzIDMyNi4wNjUgNzAuNzU1NiAzMjQuNDQ2IDc5LjU5OTRIMzU2LjA4NEMzNTUuOTYgNzEuMzc4NCAzNTAuNjA0IDY0LjAyOTMgMzQxLjAxMyA2NC4wMjkzWiIgZmlsbD0iIzFFMUUxRSIgZmlsbC1vcGFjaXR5PSIwLjg2Ij48L3BhdGg+DQo8cGF0aCBkPSJNMjQzLjE5MSAxNDIuMzc5VjUzLjkzOThIMjU3LjY0VjYzLjAzMjhDMjYxLjI1MiA1Ny4xNzg0IDI2OC42MDEgNTIuNDQ1IDI3Ny42OTQgNTIuNDQ1QzI5NC43NTkgNTIuNDQ1IDMwNS44NDUgNjcuNjQxNSAzMDUuODQ1IDg2LjMyNThDMzA1Ljg0NSAxMDUuMDEgMjk0Ljc1OSAxMjAuMjA3IDI3Ny42OTQgMTIwLjIwN0MyNjguNjAxIDEyMC4yMDcgMjYxLjI1MiAxMTUuNDczIDI1Ny42NCAxMDkuNjE5VjE0Mi4zNzlIMjQzLjE5MVpNMjc0LjIwNiAxMDguNjIyQzI4NS4xNjggMTA4LjYyMiAyOTEuMjcxIDk5LjY1MzkgMjkxLjI3MSA4Ni4zMjU4QzI5MS4yNzEgNzIuOTk3NyAyODUuMTY4IDY0LjAyOTMgMjc0LjIwNiA2NC4wMjkzQzI2My4zNyA2NC4wMjkzIDI1Ny4wMTcgNzIuOTk3NyAyNTcuMDE3IDg2LjMyNThDMjU3LjAxNyA5OS42NTM5IDI2My4zNyAxMDguNjIyIDI3NC4yMDYgMTA4LjYyMloiIGZpbGw9IiMxRTFFMUUiIGZpbGwtb3BhY2l0eT0iMC44NiI+PC9wYXRoPg0KPHBhdGggZD0iTTIxMy4yNyAxMjYuNDM1QzIwOS41MzMgMTM2LjUyNCAyMDQuMDUyIDE0Mi4zNzkgMTkxLjQ3MiAxNDIuMzc5SDE4NS40OTNWMTMwLjU0NUgxOTEuMDk4QzE5Ni40NTQgMTMwLjU0NSAxOTkuNjkzIDEyOC41NTIgMjAxLjE4OCAxMjMuNDQ1TDIwMi4xODQgMTIwLjMzMUwxNzcuODk1IDUzLjkzOThIMTkyLjk2N0wyMDkuMTU5IDEwMy4wMTdMMjI0Ljk3OSA1My45Mzk4SDIzOS41NTJMMjEzLjI3IDEyNi40MzVaIiBmaWxsPSIjMUUxRTFFIiBmaWxsLW9wYWNpdHk9IjAuODYiPjwvcGF0aD4NCjxwYXRoIGQ9Ik0xOTcuODY3IDQxLjEwOTlIMTY3Ljg0OFYxMTguNzEySDE1Mi45MDFWNDEuMTA5OUgxMjIuODgyVjI3Ljc4MThIMTk3Ljg2N1Y0MS4xMDk5WiIgZmlsbD0iIzFFMUUxRSIgZmlsbC1vcGFjaXR5PSIwLjg2Ij48L3BhdGg+DQo8L3N2Zz4=",
-      "reverseMark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIG92ZXJmbG93PSJ2aXNpYmxlIiB2aWV3Qm94PSIwIDAgMTYuNDg3IDI0Ij48cGF0aCBkPSJNIDEyLjc1NiAyLjkyOCBMIDEyLjc1NiA3LjA2NyBMIDE2LjQ4NiA5LjQ4NyBMIDE2LjQ4NyAxOC42NTIgTCA4LjI0NCAyNCBMIDMuNzMyIDIxLjA3MyBMIDMuNzMyIDE2LjgyIEwgMCAxNC4zOTkgTCAwIDUuMzUgTCAwLjM1NSA1LjExOCBMIDguMjQ0IDAgWiBNIDUuOTQgMjAuNjUgTCA4LjI0MiAyMi4xNDQgTCAxNC4yNzUgMTguMjI3IEwgMTEuOTc1IDE2LjczNSBaIE0gOS4wMjIgMTAuMzMyIEwgOS4wMjIgMTQuNCBMIDUuMjkgMTYuODIyIEwgNS4yOSAxOS4yMTYgTCAxMS4xOTcgMTUuMzgzIEwgMTEuMTk3IDguOTIxIFogTSAxMi43NTYgMTUuMzg0IEwgMTQuOTI4IDE2Ljc5NCBMIDE0LjkyOCAxMC4zMzIgTCAxMi43NTYgOC45MjIgWiBNIDIuMjEgMTMuOTc2IEwgNC41MTEgMTUuNDcgTCA2LjgxMiAxMy45NzYgTCA0LjUxMiAxMi40ODUgWiBNIDEuNTU5IDYuMTkzIEwgMS41NTkgMTIuNTQ0IEwgMy43MzEgMTEuMTM0IEwgMy43MzEgNy4wNjYgTCA3LjQ2NCA0LjY0MyBMIDcuNDY0IDIuMzYgTCAxLjU2IDYuMTkzIFogTSA1LjI5MSAxMS4xMzIgTCA3LjQ2MyAxMi41NDIgTCA3LjQ2MyAxMC4zMzIgTCA1LjI5MiA4LjkyMSBMIDUuMjkyIDExLjEzMiBaIE0gNS45NCA3LjQ4NyBMIDguMjQ0IDguOTgxIEwgMTAuNTQ0IDcuNDg4IEwgOC4yNDQgNS45OTQgWiBNIDkuMDI0IDQuNjQzIEwgMTEuMTk2IDYuMDU0IEwgMTEuMTk2IDMuNzc0IEwgOS4wMjQgMi4zNTkgWiIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPjwvc3ZnPg=="
+      "tsMark": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 height=%2232%22 viewBox=%220 0 21 32%22 width=%2221%22%3E%0D%0A%3Cpath clip-rule=%22evenodd%22 d=%22M10.3604 0.0713094C10.5495 -0.0544688 10.7065 -0.0082915 10.7568 0.166036L15.5703 2.79201L15.3301 3.23049L15.748 2.95315V8.80959L20.542 11.4248L20.2236 12.0078L20.7422 11.6631V23.6133C20.7422 23.8894 20.5559 24.2375 20.3262 24.3906L10.3828 31.0205V30.4024L10.1201 30.8848L5.32324 28.2686C5.12353 28.365 4.97169 28.262 4.97168 28.0117V22.1533L0.398438 19.6592C0.176221 19.7971 0 19.6973 0 19.4278V7.47756C0.000183397 7.20148 0.186363 6.85331 0.416016 6.70022L10.3604 0.0713094ZM6.26953 27.6455L10.4902 29.9473L19.4336 23.9854L15.2119 21.6836L6.26953 27.6455ZM10.7754 12.7432V18.2178C10.7753 18.4938 10.589 18.842 10.3594 18.9951L5.80371 22.0322V26.9571L14.915 20.8819V9.98342L10.7754 12.7432ZM15.7471 20.8272C15.7471 20.8297 15.7461 20.8324 15.7461 20.835L19.9102 23.1065V12.2188L15.7471 9.94826V20.8272ZM1.33984 19.0332L5.40137 21.249L9.43457 18.5596L5.37305 16.3447L1.33984 19.0332ZM0.832031 7.42287V18.3731L4.97168 15.6133V10.1387C4.97179 9.86264 5.15806 9.51452 5.3877 9.36135L9.94434 6.32424V1.34865L0.832031 7.42287ZM5.80371 15.4395L9.94336 17.6973V12.9131L5.80371 10.6553V15.4395ZM6.27148 9.7715L10.335 11.9883C10.3433 11.9822 10.3509 11.9754 10.3594 11.9697L14.374 9.29104L10.3135 7.07717L6.27148 9.7715ZM10.7764 6.18947L14.916 8.44729V3.57326L10.7764 1.31643V6.18947Z%22 fill=%22%231E1E1E%22 fill-rule=%22evenodd%22%3E%3C/path%3E%0D%0A%3C/svg%3E",
+      "tsLogo": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 height=%22144%22 viewBox=%220 0 734 144%22 width=%22734%22%3E%0D%0A%3Cpath clip-rule=%22evenodd%22 d=%22M76.4576 17.5651V42.3984L98.8152 56.9225L98.8213 111.911L49.4046 144L22.3637 126.441V100.92L0 86.3963V32.0953L2.12872 30.7086L49.4106 0L76.4576 17.5651ZM35.6044 123.899L49.3985 132.858L85.5624 109.362L71.7744 100.41L35.6044 123.899ZM54.0756 61.9949V86.4024L31.7058 100.927V115.292L67.1155 92.296V53.5286L54.0756 61.9949ZM76.4576 92.3082L89.4732 100.762V61.9888L76.4576 53.5347V92.3082ZM13.2467 83.8601L27.0347 92.8191L40.8289 83.8601L27.0408 74.9072L13.2467 83.8601ZM9.34204 37.1617V75.26L22.3637 66.7998V42.3923L44.7396 27.8561V14.1652L9.34204 37.1617ZM31.7058 66.7937L44.7335 75.2539V61.9888L31.7058 53.5286V66.7937ZM35.6044 44.9225L49.4106 53.8875L63.2048 44.9285L49.4046 35.9635L35.6044 44.9225ZM54.0817 27.8561L67.1155 36.3223V22.6376L54.0817 14.1652V27.8561Z%22 fill=%22%231E1E1E%22 fill-opacity=%220.86%22 fill-rule=%22evenodd%22%3E%3C/path%3E%0D%0A%3Cpath d=%22M733.646 27.7818V118.712H718.699V27.7818H733.646Z%22 fill=%22%231E1E1E%22 fill-opacity=%220.86%22%3E%3C/path%3E%0D%0A%3Cpath d=%22M661.919 27.7818H678.61L713.985 118.712H698.041L689.073 95.045H650.833L641.989 118.712H626.543L661.919 27.7818ZM669.89 44.3485L655.815 81.9661H684.09L669.89 44.3485Z%22 fill=%22%231E1E1E%22 fill-opacity=%220.86%22%3E%3C/path%3E%0D%0A%3Cpath d=%22M601.622 98.1591C599.629 111.114 589.041 120.207 573.72 120.207C555.534 120.207 542.829 106.38 542.829 86.4503C542.829 67.0187 556.032 52.445 573.72 52.445C592.279 52.445 602.618 66.7696 602.618 84.831C602.618 86.824 602.493 88.1942 602.12 90.1872H556.531C557.776 102.768 565.125 108.622 573.72 108.622C581.941 108.622 586.923 104.512 588.667 98.1591H601.622ZM573.595 64.0293C563.88 64.0293 558.648 70.7556 557.029 79.5994H588.667C588.543 71.3784 583.187 64.0293 573.595 64.0293Z%22 fill=%22%231E1E1E%22 fill-opacity=%220.86%22%3E%3C/path%3E%0D%0A%3Cpath d=%22M515.655 46.2169C515.655 34.1344 523.004 27.7818 535.087 27.7818H542.311V39.6151H536.457C531.973 39.6151 529.855 41.6081 529.855 46.2169V53.9397H542.311V65.7731H529.855V118.712H515.655V65.7731H507.434V53.9397H515.655V46.2169Z%22 fill=%22%231E1E1E%22 fill-opacity=%220.86%22%3E%3C/path%3E%0D%0A%3Cpath d=%22M483.501 78.3538C487.736 77.731 489.978 75.738 489.978 72.0012C489.978 67.1433 485.743 63.531 478.27 63.531C470.422 63.531 465.814 67.3924 465.066 73.6205H450.742C451.987 62.0363 461.703 52.445 478.394 52.445C495.957 52.445 503.929 61.4135 503.929 75.9872V105.508C503.929 109.868 504.178 114.103 504.676 118.712H491.099C490.601 116.221 490.352 113.48 490.227 110.74C486.615 116.345 479.017 120.207 470.547 120.207C458.34 120.207 447.877 112.982 447.877 100.65C447.877 87.5714 457.717 82.3398 470.671 80.3468L483.501 78.3538ZM461.454 100.028C461.454 106.256 466.187 109.37 472.664 109.37C481.882 109.37 489.978 103.889 489.978 93.0521V87.4468L474.035 90.0626C466.935 91.3082 461.454 93.4258 461.454 100.028Z%22 fill=%22%231E1E1E%22 fill-opacity=%220.86%22%3E%3C/path%3E%0D%0A%3Cpath d=%22M371.225 90.3118H387.169C388.913 102.021 397.259 107.252 409.715 107.252C420.8 107.252 429.395 102.394 429.395 93.5504C429.395 86.3258 425.285 83.0872 415.943 81.2188L397.134 77.3574C384.678 74.8661 374.339 68.3889 374.339 53.8152C374.339 38.245 387.667 26.2871 407.722 26.2871C428.523 26.2871 441.478 37.3731 443.346 54.9363H427.9C426.904 45.8433 419.804 39.2415 407.473 39.2415C396.636 39.2415 388.913 44.9713 388.913 52.5696C388.913 59.1714 392.65 62.1608 401.12 63.9047L419.43 67.3924C434.502 70.3819 444.342 78.1047 444.342 92.4293C444.342 109.494 428.648 120.207 409.59 120.207C387.792 120.207 372.969 109.37 371.225 90.3118Z%22 fill=%22%231E1E1E%22 fill-opacity=%220.86%22%3E%3C/path%3E%0D%0A%3Cpath d=%22M369.039 98.1591C367.046 111.114 356.458 120.207 341.137 120.207C322.951 120.207 310.246 106.38 310.246 86.4503C310.246 67.0187 323.45 52.445 341.137 52.445C359.697 52.445 370.035 66.7696 370.035 84.831C370.035 86.824 369.911 88.1942 369.537 90.1872H323.948C325.193 102.768 332.542 108.622 341.137 108.622C349.358 108.622 354.341 104.512 356.084 98.1591H369.039ZM341.013 64.0293C331.297 64.0293 326.065 70.7556 324.446 79.5994H356.084C355.96 71.3784 350.604 64.0293 341.013 64.0293Z%22 fill=%22%231E1E1E%22 fill-opacity=%220.86%22%3E%3C/path%3E%0D%0A%3Cpath d=%22M243.191 142.379V53.9398H257.64V63.0328C261.252 57.1784 268.601 52.445 277.694 52.445C294.759 52.445 305.845 67.6415 305.845 86.3258C305.845 105.01 294.759 120.207 277.694 120.207C268.601 120.207 261.252 115.473 257.64 109.619V142.379H243.191ZM274.206 108.622C285.168 108.622 291.271 99.6539 291.271 86.3258C291.271 72.9977 285.168 64.0293 274.206 64.0293C263.37 64.0293 257.017 72.9977 257.017 86.3258C257.017 99.6539 263.37 108.622 274.206 108.622Z%22 fill=%22%231E1E1E%22 fill-opacity=%220.86%22%3E%3C/path%3E%0D%0A%3Cpath d=%22M213.27 126.435C209.533 136.524 204.052 142.379 191.472 142.379H185.493V130.545H191.098C196.454 130.545 199.693 128.552 201.188 123.445L202.184 120.331L177.895 53.9398H192.967L209.159 103.017L224.979 53.9398H239.552L213.27 126.435Z%22 fill=%22%231E1E1E%22 fill-opacity=%220.86%22%3E%3C/path%3E%0D%0A%3Cpath d=%22M197.867 41.1099H167.848V118.712H152.901V41.1099H122.882V27.7818H197.867V41.1099Z%22 fill=%22%231E1E1E%22 fill-opacity=%220.86%22%3E%3C/path%3E%0D%0A%3C/svg%3E",
+      "reverseMark": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 overflow=%22visible%22 viewBox=%220 0 16.487 24%22%3E%3Cpath d=%22M 12.756 2.928 L 12.756 7.067 L 16.486 9.487 L 16.487 18.652 L 8.244 24 L 3.732 21.073 L 3.732 16.82 L 0 14.399 L 0 5.35 L 0.355 5.118 L 8.244 0 Z M 5.94 20.65 L 8.242 22.144 L 14.275 18.227 L 11.975 16.735 Z M 9.022 10.332 L 9.022 14.4 L 5.29 16.822 L 5.29 19.216 L 11.197 15.383 L 11.197 8.921 Z M 12.756 15.384 L 14.928 16.794 L 14.928 10.332 L 12.756 8.922 Z M 2.21 13.976 L 4.511 15.47 L 6.812 13.976 L 4.512 12.485 Z M 1.559 6.193 L 1.559 12.544 L 3.731 11.134 L 3.731 7.066 L 7.464 4.643 L 7.464 2.36 L 1.56 6.193 Z M 5.291 11.132 L 7.463 12.542 L 7.463 10.332 L 5.292 8.921 L 5.292 11.132 Z M 5.94 7.487 L 8.244 8.981 L 10.544 7.488 L 8.244 5.994 Z M 9.024 4.643 L 11.196 6.054 L 11.196 3.774 L 9.024 2.359 Z%22 fill=%22%23FFFFFF%22%3E%3C/path%3E%3C/svg%3E"
     };
     const art=(id,x,y,w,h)=>`<image href="${graphics[id]}" x="${x}" y="${y}" width="${w}" height="${h}" aria-hidden="true"/>`;
     function jevLabel(cx,cy,z){
       return art('tsMark',cx-1.36*z,cy-.59*z,.76*z,1.12*z)
         +txt(cx+.53*z,cy+z*.35,'Jev',z,ink,760);
     }
+    const jevBadge=y=>art('reverseMark',416,y-16,22,32)+txt(477,y+10,'Jev',27,'white',780);
     function probabilityMeter(){
       const assets=document.getElementById('meter-assets');
       if(assets)assets.replaceWith(assets.content);
       return '<use class="meter-base" href="#meter-0"/>'+[1,2,3].map(i=>
         `<g class="meter-row" style="--lift:${i===1?-13:-4}px"><use href="#meter-${i}"/></g>`
       ).join('');
-    }
-    function decisionReasons(){
-      const rows=[
-        ['응답 시간 단축','답변 순차 생성','선택지 동시 평가',
-          '<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2.5"/>'],
-        ['처리 비용 절감','출력 분량별 과금','답변 생성 생략',
-          '<ellipse cx="12" cy="6" rx="8.5" ry="3.3"/><path d="M3.5 6v12c0 4.4 17 4.4 17 0V6M3.5 12c0 4.4 17 4.4 17 0"/>'],
-        ['업무 자동화','답변에서 값 추출','선택 결과 즉시 사용',
-          '<rect x="2" y="9" width="6" height="6" rx="1.3"/><rect x="16" y="2" width="6" height="6" rx="1.3"/><rect x="16" y="16" width="6" height="6" rx="1.3"/><path d="M8 12h4m4-7h-2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/>'],
-        ['검토 대상 선별','확신도 별도 요청','선택지별 확률 제공',
-          '<path d="M2.5 4.5h19L14 13v6l-4 2v-8z"/>']
-      ];
-      return `<table class="reasons" aria-label="반복 분류에서 기대할 수 있는 효과와 모델별 처리 방식">
-        <colgroup><col><col><col></colgroup>
-        <thead><tr><th scope="col">기대 효과</th><th scope="col">생성형 LLM</th><th scope="col">Decision 모델</th></tr></thead>
-        <tbody>${rows.map(([benefit,llm,decision,mark])=>`<tr>
-          <th scope="row"><span><svg class="reason-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${mark}</svg>${benefit}</span></th>
-          <td>${llm}</td><td>${decision}</td>
-        </tr>`).join('')}</tbody>
-      </table>`;
-    }
-    function decisionExample(){
-      const task=['교환·반품 접수','배송 조회','중복 결제 처리'];
-      const options=teams.map((name,j)=>{
-        const x=13+j*304,center=x+143,chosen=keys[j]==='billing';
-        return box(x,5,286,154,chosen?accent:null)
-          +(chosen?edge(x,5,286,154)+check(x+253,33):'')
-          +icon(keys[j],center,43,35,chosen?azure:slate)
-          +txt(center,96,name,24,chosen?accent:ink,750)
-          +txt(center,132,task[j],18,chosen?accent:muted,560);
-      }).join('');
-      return `<div class="panel-set decision-intro">
-        <h2>주어진 선택지 중 <strong>가장 적합한 답을 고르는 AI</strong></h2>
-        <p>“같은 주문이 두 번 결제됐어요.”</p>
-        <div class="panel-view">${plot('교환·반품팀, 배송팀, 결제팀 중 중복 결제를 처리하는 결제팀을 선택합니다.',options,165)}</div>
-      </div>`;
     }
     // Sulat's Banking77 results. Latency is in ms and cost is in USD per message.
     const banking77={
@@ -1032,16 +1008,19 @@
     function bankResults(){
       const {llm,decision}=banking77;
       const percent=v=>v+'%';
+      const seconds=v=>(v/1000).toFixed(2)+'초',cost=v=>'$'+v.toFixed(5);
       const points=(j,g)=>Math.abs(j-g).toFixed(1).replace(/\.0$/,'')+'%p '+(j<g?'낮음':'높음');
+      const speed=(llm.ms/decision.ms).toFixed(1)+'배';
+      const savings=percent(((1-decision.cost/llm.cost)*100).toFixed(1));
+      const accuracyGap=points(decision.accuracy,llm.accuracy);
       const metrics=[
-        ['건당 응답 시간','ms',v=>(v/1000).toFixed(2)+'초',(j,g)=>'약 '+(g/j).toFixed(1)+'배 빠름'],
-        ['건당 비용','cost',v=>'$'+v.toFixed(5),(j,g)=>((1-j/g)*100).toFixed(1)+'% 절감'],
-        ['분류 정확도','accuracy',percent,points],
-        ['반복 일치율','repeat',percent,points]
+        ['건당 응답 시간','ms',seconds,`약 ${speed} 빠름`],
+        ['건당 비용','cost',cost,`${savings} 절감`],
+        ['분류 정확도','accuracy',percent,accuracyGap],
+        ['반복 일치율','repeat',percent,points(decision.repeat,llm.repeat)]
       ];
-      const rows=metrics.map(([name,key,format,delta])=>{
+      const rows=metrics.map(([name,key,format,diff])=>{
         const max=key==='accuracy'||key==='repeat'?100:Math.max(llm[key],decision[key]);
-        const diff=delta(decision[key],llm[key]);
         return `<tr><th scope="row">${name}</th>
           ${[llm,decision].map(model=>`<td>${format(model[key])}
             <span class="bank-track" aria-hidden="true"><i class="measure" style="width:${100*model[key]/max}%"></i></span>
@@ -1052,6 +1031,51 @@
         <colgroup><col><col><col><col></colgroup>
         <thead><tr><th scope="col">비교 항목</th><th scope="col">${llm.name}</th><th scope="col">${decision.name}</th><th scope="col">GPT 대비 Jev</th></tr></thead>
         <tbody>${rows.join('')}</tbody></table></div>`;
+    }
+    // One answer per conversation becomes one routing decision per incoming request.
+    function decisionBackground(){
+      const chat=panelRect(-76,-50,131,59,'#fff','#8ba6c8',11)
+        +line('M-52 -29H29M-52 -12H4',slate,5)
+        +panelRect(-28,-4,104,54,'#eaf3ff','#6391cf',11)
+        +line('M-10 14H56M-10 31H34',accent,5);
+      const queue=[-38,0,38].map((y,i)=>
+        timed(panelRect(-88,y-13,77,26,'#f3f7fc','#9fb9d7',5)
+          +line(`M-75 ${y}h${[45,31,51][i]}`,slate,4)
+          +arrowLine(-2,36,y,'#8ba6c8')+check(63,y,460+i*105),i*90)
+      ).join('');
+      const cost=priceStack()+`<circle cx="-31" cy="-5" r="44" fill="white" stroke="${slate}" stroke-width="3"/>`
+        +line('M-31 -33V-5L-11 7',slate,4)
+        +`<path d="M-31 -49A44 44 0 0 1 13 -5" fill="none" stroke="${azure}" stroke-width="4" pathLength="100" stroke-dasharray="100" class="pen" style="--wait:850ms"/>`;
+      function priceStack(){
+        return [40,26,12,-2].map((y,i)=>timed(
+          `<path d="M8 ${y-13}v13a34 10 0 0 0 68 0v-13" fill="#eaf3ff" stroke="${accent}" stroke-width="2"/>
+           <ellipse cx="42" cy="${y-13}" rx="34" ry="10" fill="#f5f9ff" stroke="${accent}" stroke-width="2"/>`,
+          730+i*105)).join('');
+      }
+      const stages=[
+        [chat,'대화형 AI','질문에 맞는 답변 작성'],
+        [queue,'업무 자동화','문의마다 담당 팀 선택'],
+        [cost,'반복 생성의 부담','답변 생성 시간과 비용 누적']
+      ];
+      const flow=stages.map(([drawing,title,detail],i)=>{
+        const x=145+315*i;
+        return (i?link(x-203,x-112,83,160+340*(i-1),azure,390):'')
+          +timed(`<g transform="translate(${x} 83)">${drawing}</g>`
+            +txt(x,180,title,24,ink,750)+txt(x,214,detail,19,slate,580),i*340);
+      }).join('');
+      return plot('AI를 업무 자동화에 활용하면 대량의 분류 요청을 반복해서 처리하게 됩니다. Jev는 매번 답변을 작성하는 부담을 줄이기 위해 선택 결과와 확률을 직접 제공합니다.',
+        flow+timed(box(44,258,832,78,accent)
+          +icon('decision',88,297,29,accent)+left(114,305,'Decision AI',24,accent,780)
+          +line('M276 277V317','#aec9ed',1.5)
+          +left(305,305,'문맥을 읽고 선택 결과와 확률을 바로 제공',23,ink,700),1170));
+    }
+    function showDecisionStudy(view,n){
+      const resultsVisible=n===2;
+      if(resultsVisible && view.closest('.zoomed'))setDiagramZoom(false);
+      const title=resultsVisible?'Jev와 GPT의 은행 문의 300건 분류 결과':slides[currentSlide].title;
+      slideCard.querySelector('h1').textContent=title;
+      slideCard.querySelector('.term-note').hidden=!resultsVisible;
+      view.innerHTML=resultsVisible?bankResults():decisionBackground();
     }
 
     // Choice documentation example. HTTP request shaped from the published SDK call.
@@ -1065,6 +1089,7 @@
     const choiceResponse={model:'jev-1.14.0',answers:{department:{type:'choice',choice:'returns',confidence:1.0,
       probabilities:{returns:1.0,shipping:0.0,billing:0.0}}},usage:{input_tokens:357,output_tokens:38}};
     const answer=choiceResponse.answers.department;
+    const chosenTeam=teams[keys.indexOf(answer.choice)];
     const prob=i=>Math.round(answer.probabilities[keys[i]]*100)+'%';
     const ioTabs=['입출력 예시','요청 JSON','응답 JSON'];
     function jevIO(i){
@@ -1079,15 +1104,15 @@
       return plot('운동화 사이즈 교환 문의와 세 팀의 업무를 입력합니다. Jev가 교환·반품팀과 팀별 예측 확률을 반환합니다.',`
         ${box(9,11,403,334)}
         ${icon('chat',46,42,25,slate)}${left(72,50,'입력',21,slate,750)}${line('M34 146H386',rule,1)}
-        ${left(34,96,'“운동화 사이즈가 잘못 왔어요.',20,ink,650)}
-        ${left(34,125,'10 사이즈로 교환해 주세요.”',20,ink,650)}
+        ${left(34,96,exchangeLines[0],20,ink,650)}
+        ${left(34,125,exchangeLines[1],20,ink,650)}
         ${left(34,175,'이 문의를 어느 팀에 보낼까?',17,slate,650)}
-        ${teams.map((name,j)=>left(34,220+43*j,name,17,ink,700)+left(155,220+43*j,['상품 교환과 반품','배송 조회와 지연','청구와 결제 오류'][j],17,muted,550)).join('')}
+        ${teams.map((name,j)=>left(34,220+43*j,name,17,ink,700)+left(155,220+43*j,teamTasks[j],17,muted,550)).join('')}
         ${jevLabel(460,151,21)}
         ${link(423,497,178,0,azure,580)}
         ${box(508,11,403,334,accent)}
         ${icon('decision',545,42,25,accent)}${left(571,50,'출력',21,accent,750)}${line('M533 146H885','#bfd4ef',1)}
-        ${left(533,108,'교환·반품팀',28,ink,800)}
+        ${left(533,108,chosenTeam,28,ink,800)}
         ${left(694,108,answer.choice,19,accent,650)}
         ${left(533,175,'정답일 확률',17,accent,650)}
         ${teams.map((team,j)=>{
@@ -1099,24 +1124,25 @@
       `);
     }
     function compareOutput(){
-      return plot('출력 방식 비교. 생성형 LLM은 토큰을 하나씩 예측하고 Jev는 각 팀이 정답일 확률을 함께 계산합니다.',`
+      return plot('출력 방식 비교. 생성형 LLM은 토큰을 하나씩 생성하고, Jev는 선택지 1, 2, 3이 각각 정답일 확률을 한 번에 출력합니다.',`
         ${txt(73,46,'출력 방식',17,muted,650)}
         ${txt(327,46,'생성형 LLM',23,slate,750)}
         ${jevLabel(717,37,24)}
         ${line('M10 8H910M10 333H910',ink,1.8)}
         ${txt(73,112,'예측 대상',17,muted,650)}
         ${txt(327,112,'다음 토큰',20,slate,700)}
-        ${txt(717,112,'각 팀이 정답일 확률',20,accent,700)}
+        ${txt(717,112,'각 선택지가 정답일 확률',20,accent,700)}
         ${line('M10 66H910',slate)}${line('M10 142H910M524 77V319',rule,1.1)}
-        ${txt(73,244,'계산 순서',17,muted,650)}
-        ${[201,321,441].map((x,j)=>timed(box(x-39,211,78,54,slate)+txt(x,245,'토큰 '+(j+1),17,slate,700),j*610)+(j<2?link(x+45,x+75,238,225+j*610,slate,400):'')).join('')}
-        ${txt(498,244,'…',20,slate)}
-        ${box(547,211,99,54,accent)}
-        ${txt(597,245,'문의',18,ink,650)}
-        ${teams.map((name,i)=>{
-          const y=185+i*53,d=`M646 238H679V${y}H711`;
+        ${txt(73,244,'출력 순서',17,muted,650)}
+        ${box(139,211,60,54,slate)}${txt(169,244,'입력',17,ink,650)}
+        ${[262,356,450].map((x,i)=>link(x-58,x-40,238,75+i*610,slate,400)
+          +timed(box(x-34,211,68,54,slate)+txt(x,244,'토큰 '+(i+1),17,slate,700),520+i*610)).join('')}
+        ${txt(501,244,'…',20,slate)}
+        ${box(565,211,60,54,accent)}${txt(595,244,'입력',17,ink,650)}
+        ${[1,2,3].map((number,i)=>{
+          const y=185+i*53,d=`M625 238H669V${y}H711`;
           return line(d,accent,1.7)+line(`M705 ${y-5}L711 ${y}L705 ${y+5}`,accent,1.7)
-            +pulse(d,azure,75,500)+timed(box(720,y-20,169,40,accent)+txt(804,y+6,name,17,accent,650),520);
+            +pulse(d,azure,75,400)+timed(box(720,y-20,169,40,accent)+txt(804,y+6,'선택지 '+number+'의 확률',17,accent,650),520);
         }).join('')}
       `);
     }
@@ -1157,66 +1183,51 @@
         <text class="mono-token" x="460" y="329" text-anchor="middle" fill="${stop?jade:ink}" font-size="23" font-weight="650" xml:space="preserve">${escapeText(built.slice(0,stop?built.length:built.length-chunk[1].length))}${stop?'':`<tspan fill="${azure}" class="settle" style="--wait:530ms">${escapeText(chunk[1])}▏</tspan>`}</text>
       `);
     }
+    // The same inquiry and three columns as the generation trace. All branches share one clock.
     function chooseFrame(n){
-      const evaluating=n>=2,ready=n===3;
-      return plot(ready?'교환 요청에 대해 세 팀이 정답일 확률이 함께 나옵니다.':'문의와 세 팀의 업무를 함께 읽습니다.',`
-        ${box(8,104,259,146,slate)}
-        ${icon('chat',137,138,28,slate)}
-        ${txt(137,189,'“운동화가 다른 사이즈로',18,ink,670)}
-        ${txt(137,220,'왔어요. 교환해 주세요.”',18,ink,670)}
-        ${n===1?link(276,338,177,110,azure,700):arrowLine(276,338,177,slate)}
-        ${modelNode(348,119,169,116,'Jev')}
-        ${teams.map((team,i)=>{
-          const y=70+i*107,c=evaluating?azure:'#a9bdd4',d=i===1?'M517 177H614':`M517 177H555Q568 177 568 ${i?190:164}V${i?271:83}Q568 ${y} 581 ${y}H614`;
-          return line(d,c,1.9)+line(`M607 ${y-6}l7 6-7 6`,c,1.9)
-            +(n===2?pulse(d,azure,40,860):'')
-            +box(625,y-39,285,78,evaluating?accent:null)
-            +icon(keys[i],654,y,25,evaluating?accent:slate)
-            +left(679,y+7,team,18,ink,680)
-            +(ready?timed(right(892,y+8,prob(i),23,accent,760),60):'');
+      const ready=n>=2,chosen=n===3;
+      const paths=['M587 187H599Q611 187 611 175V106Q611 94 623 94H646',
+        'M587 187H646','M587 187H599Q611 187 611 199V268Q611 280 623 280H646'];
+      const results=teams.map((name,i)=>{
+        const y=94+i*93,selected=chosen&&keys[i]===answer.choice;
+        const c=selected||n===2?azure:'#9fb4cc';
+        const value=right(888,y+7,ready?prob(i):'—',21,selected?accent:ready?ink:muted,720);
+        return line(paths[i],c,selected?2.8:1.8)+line(`M640 ${y-5}l6 5-6 5`,c,1.8)
+          +(n===2?pulse(paths[i],azure,60,800):'')
+          +box(657,y-35,250,70,selected?accent:null)
+          +icon(keys[i],683,y,24,selected?accent:slate)
+          +left(705,y+6,name,18,selected?accent:ink,680)
+          +(n===2?timed(value,820):value)
+          +(selected?edge(657,y-35,250,70,10,0)+timed(check(896,y-31,430),340):'');
+      }).join('');
+      const description=ready?teams.map((name,i)=>name+' '+prob(i)).join(', '):'문의와 팀별 업무를 함께 입력합니다.';
+      return plot(exchangeMessage+' '+description+(chosen?' 선택 결과는 '+chosenTeam+'입니다.':''),`<g class="jev-flow">
+        ${txt(460,27,exchangeMessage,21,ink,700)}
+        ${box(13,59,250,256,slate)}
+        ${icon('read',88,91,24,slate)}${txt(156,98,'입력',21,ink,720)}
+        ${txt(138,133,'문의와 팀별 업무',17,slate,620)}
+        ${line('M34 154H242',rule,1.2)}
+        ${teamTasks.map((s,i)=>{
+          const y=186+48*i;
+          return icon(keys[i],49,y,22,slate)+left(73,y+6,s,17,ink,600);
         }).join('')}
-      `);
-    }
-
-    // Selection replays the published response. No undocumented Jev layers are assumed.
-    function selectionFrame(n){
-      const best=keys.reduce((a,b)=>answer.probabilities[b]>answer.probabilities[a]?b:a);
-      const winner=teams[keys.indexOf(best)],chosen=n===3;
-      return plot(chosen?'정답일 확률이 가장 높은 '+winner+'을 고릅니다.':'Jev가 운동화 교환 요청을 담당할 팀을 고릅니다.',`
-        ${txt(460,32,exchangeMessage,21,ink,720)}
-        ${panelRect(372,58,176,60,'#163864','#163864',12)}
-        ${art('reverseMark',417,72,22,32)}
-        ${txt(485,97,'Jev',27,'white',780)}
-        ${line('M460 118V150',n===1?'#a8bcd1':azure,2.3)}
-        ${teams.map((team,i)=>{
-          const x=160+i*300,selected=chosen&&keys[i]===best;
-          const c=selected||n===2?azure:'#a8bcd1';
-          const branch=i===1?'M460 150V180':`M460 150H${x+(i===0?12:-12)}Q${x} 150 ${x} 162V180`;
-          const mark=`M${x-6} 173l6 7 6-7`;
-          return line(branch,c,selected?3:1.8)+line(mark,c,selected?3:1.8)
-            +(n===2?pulse('M460 118V150'+branch.slice(8),azure,0,700):'')
-            +box(x-132,191,264,87,selected?accent:null)
-            +(selected?edge(x-132,191,264,87)+check(x+104,214,250):'')
-            +icon(keys[i],x-83,234,31,selected?accent:slate)
-            +txt(x+15,242,team,21,selected?accent:chosen?muted:ink,selected?800:660)
-            +(n===2?edge(x-132,191,264,87,11,580):'');
-        }).join('')}
-        ${chosen?timed(txt(460,337,'정답일 확률이 가장 높은 선택지를 고릅니다.',26,ink,750),245):''}
-      `);
+        ${n===1?link(271,324,187,120,azure,720):arrowLine(271,324,187,azure)}
+        ${panelRect(333,131.5,254,111,'#163864','#163864',12)}
+        ${jevBadge(167)}
+        ${txt(460,214,'팀별 확률 예측',17,'#d8eaff',610)}
+        ${results}
+      </g>`);
     }
     // A delay schedules the next scene. Without one, only the current SVG plays.
     const scenes={
+      bank:{total:2,paint:showDecisionStudy},
       llm:{total:trace.length,draw:generateFrame,delay:n=>n===6?1940:1280},
-      jev:{total:3,draw:chooseFrame,delay:()=>2100},
-      decision:{total:3,draw:selectionFrame,delay:n=>n===1?1150:1540},
-      kevRead:{total:5,draw:n=>n===5?jointScores('kev'):processFrame('kev',n)},
-      layaRead:{total:3,draw:n=>parallelFrame('laya',n)},
-      ultraRead:{total:3,draw:n=>parallelFrame('ultra',n)},
-      karpoRead:{total:4,draw:n=>n===4?jointScores('karpo'):processFrame('karpo',n)},
-      pointer:{total:4,draw:pointerFrame},
-      layaScores:{total:3,draw:n=>scoreExample('laya',n)},
-      ultraScores:{total:3,draw:ultraFrame},
-      karpoScores:{total:3,draw:n=>scoreExample('karpo',n)},
+      jev:{total:3,draw:chooseFrame,delay:n=>n===1?1300:1780},
+      kevRead:{total:4,draw:n=>processFrame('kev',n)},
+      layaRead:{total:2,draw:n=>parallelFrame('laya',n)},
+      ultraRead:{total:2,draw:n=>parallelFrame('ultra',n)},
+      karpoRead:{total:3,draw:n=>processFrame('karpo',n)},
+      ...Object.fromEntries(['kev','laya','ultra','karpo'].map(id=>[id+'Head',{total:3,draw:n=>headDiagram(id,n)}])),
       principles:{total:2,draw:principleFrame,delay:()=>2850}
     };
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -1237,16 +1248,36 @@
       }
     }
     document.addEventListener('visibilitychange',syncPlayback);
+    const playbackIcons={
+      reset:['처음부터','M5 5v14M19 5 9 12l10 7Z'],
+      prev:['이전 단계','m15 5-7 7 7 7'],
+      next:['다음 단계','m9 5 7 7-7 7'],
+      prevTab:['이전 탭','m12 6-6 6 6 6m7-12-6 6 6 6'],
+      nextTab:['다음 탭','m5 6 6 6-6 6m7-12 6 6-6 6'],
+      prevSlide:['이전 장','M4 5v14m16-7H8m6-6-6 6 6 6'],
+      nextSlide:['다음 장','M20 5v14M4 12h12m-6-6 6 6-6 6'],
+      play:['재생','M7 4.5 19 12 7 19.5Z'],
+      pause:['일시정지','M8 5v14M16 5v14'],
+      restart:['다시 재생','M3.5 5v5h5M4 10a8.3 8.3 0 1 1 .9 6'],
+      replay:['현재 장면 다시 보기','M3.5 5v5h5M4 10a8.3 8.3 0 1 1 .9 6']
+    };
+    function setPlaybackIcon(button,action){
+      if(button.dataset.action===action)return;
+      const [label,path]=playbackIcons[action];
+      button.dataset.action=action;
+      button.title=label;
+      button.setAttribute('aria-label',label);
+      button.innerHTML=`<svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+        fill="none" stroke="currentColor" stroke-width="${action==='pause'?3.2:2.1}" stroke-linejoin="round" stroke-linecap="round">
+        <path d="${path}"/></svg>`;
+    }
     function motionView(kind){
       const scene=scenes[kind];
+      const moves=['reset','prev',scene.delay?'toggle':'replay','next'];
       return `<div class="panel-set motion" data-scene="${kind}"${scene.delay?'':' data-stepped'}>
         <div class="panel-view"></div>
         <div class="playbar" role="group" aria-label="재생 제어">
-          <button class="mini-control" data-move="reset">처음부터</button>
-          <button class="mini-control" data-move="prev">이전 단계</button>
-          ${scene.delay?'<button class="mini-control" data-move="toggle">재생</button>':
-            '<button class="mini-control" data-move="replay" aria-label="현재 장면 다시 보기">다시 보기</button>'}
-          <button class="mini-control" data-move="next">다음 단계</button>
+          ${moves.map(move=>`<button type="button" class="mini-control" data-move="${move}"></button>`).join('')}
           <span class="count">장면 1 / ${scene.total}</span>
         </div>
       </div>`;
@@ -1264,23 +1295,33 @@
       if(changed){
         m.dataset.step=String(step);
         m.dataset.mode=delay&&(command==='next'||command==='prev')?'still':'run';
-        m.querySelector('.panel-view').innerHTML=draw(step);
+        const view=m.querySelector('.panel-view');
+        if(scene.paint)scene.paint(view,step);
+        else view.innerHTML=draw(step);
         remaining=delay?.(step)??0;
       }else if(delay&&m.dataset.mode!=='still'){
         m.dataset.mode=playing?'run':'hold';
       }
       m.querySelector('.count').textContent='장면 '+step+' / '+total;
-      m.querySelector('[data-move=prev]').disabled=step===1;
-      m.querySelector('[data-move=next]').disabled=step===total;
-      if(!delay)return;
-      m.querySelector('[data-move=toggle]').textContent=playing?'일시정지':step===total?'다시 재생':'재생';
-      syncPlayback();
+      const prev=m.querySelector('[data-move=prev]'),next=m.querySelector('[data-move=next]');
+      const {group,modelTabCount}=slides[currentSlide];
+      const tab=selectedTab[group]??0;
+      prev.disabled=Boolean(delay)&&step===1;
+      next.disabled=Boolean(delay)&&step===total;
+      setPlaybackIcon(m.querySelector('[data-move=reset]'),'reset');
+      setPlaybackIcon(prev,!delay&&step===1?(tab>0?'prevTab':'prevSlide'):'prev');
+      setPlaybackIcon(next,!delay&&step===total?(tab+1<modelTabCount?'nextTab':'nextSlide'):'next');
+      if(delay){
+        setPlaybackIcon(m.querySelector('[data-move=toggle]'),playing?'pause':step===total?'restart':'play');
+        syncPlayback();
+      }else setPlaybackIcon(m.querySelector('[data-move=replay]'),'replay');
     }
-    function startVisibleMotion(){
+    function startVisibleMotion(fromEnd=false){
       stopClock();
       playing=false;
-      if(!slideCard.querySelector('.motion'))return;
-      step=1;
+      const m=slideCard.querySelector('.motion');
+      step=fromEnd&&m?.hasAttribute('data-stepped')?scenes[m.dataset.scene].total:1;
+      if(!m)return;
       playing=!reduced.matches;
       paintMotion();
     }
@@ -1341,90 +1382,183 @@
     }
     function principleFrame(n){
       const ready=n===2;
-      const read='글과 질문을 함께 읽고 뜻을 파악합니다.';
+      const read='본문과 질문, 선택지의 뜻을 파악합니다.';
       const evaluate='각 선택지가 정답일 확률을 예측합니다.';
-      return plot('선택형 질문의 개념도. '+read+(ready?' '+evaluate:''),`
+      const takeaway='본체가 문맥을 읽고, 출력층이 그 정보를 바탕으로 예측합니다.';
+      return plot('선택형 질문의 개념도. '+read+(ready?' '+evaluate+' '+takeaway:''),`
         ${txt(220,29,'문맥 이해',24,ink,755)}
         ${txt(458,31,'+',27,accent,650)}
         ${txt(699,29,'선택지별 확률 계산',24,ink,755)}
         <g class="principle-diagram">${probabilityDiagram(ready)}${contextDiagram(!ready)}</g>
-        ${txt(220,333,read,18,ink,650)}
-        ${txt(699,333,evaluate,18,ready?ink:muted,650)}
-      `);
+        ${txt(220,326,read,18,ink,650)}
+        ${txt(699,326,evaluate,18,ready?ink:muted,650)}
+        ${ready?timed(txt(460,379,takeaway,21,accent,740),1850):''}
+      `,394);
     }
 
+    // Toggle model details, head diagrams and citations together. The catalogue stays complete.
+    const enabledModels={kev:true,laya:true,ultra:false,karpo:false};
     const openModelRows=[
-      ['Kev','Qwen3.5-4B-Base','전체 내용과 각 선택지의 정보 비교','kev'],
-      ['Laya','mmBERT-base','같은 기준으로 선택지마다 채점','laya'],
-      ['UltraBERT-JEV','UltraBERT · 380M','‘yes’와 ‘no’의 점수 차이를 비교','ultra'],
-      ['Karpo','Gemma 4 · 31B','답변 자리에서 코드별로 채점','karpo']
+      ['Kev','Qwen3.5-4B-Base','전체 입력 벡터와 선택지 벡터 비교','kev'],
+      ['Laya','mmBERT-base','선택지 벡터마다 같은 신경망 적용','laya'],
+      ['UltraBERT-JEV','UltraBERT · 380M','빈칸마다 yes와 no의 점수 차이 계산','ultra'],
+      ['Karpo','Gemma 4 · 31B','답변 벡터 하나로 모든 코드 채점','karpo']
+    ].filter(([,,,id])=>enabledModels[id]);
+
+    // Simplified decoder example. A decision readout is trained for the target task.
+    const tokenBands=[
+      [2,4,1,3,2,5],[4,1,3,2,5,2],[1,5,2,4,3,1]
     ];
-    function openModelBridge(){
-      const lines=openModelRows.map(([name],i)=>{
-        const y=46+i*72;
-        const d=`M34 154C113 154 97 ${y} 181 ${y}H206`;
-        return line(d,'#8aaad4',1.8)+pulse(d,azure,170,660)
-          +`<circle cx="206" cy="${y}" r="5" fill="${accent}"/>`
-          +left(227,y+7,name,21,ink,700);
+    function vectorBand(x,y,values,light=false){
+      return values.map((v,i)=>`<rect x="${x+13*i}" y="${y-11}" width="10" height="22" rx="2"
+        fill="${light?'#b6e2ff':accent}" opacity="${.13+v*.16}"/>`).join('');
+    }
+    function languageStem(steady){
+      const row=i=>141+i*45;
+      const flow=(x1,x2,y,wait)=>steady?arrowLine(x1,x2,y,azure):link(x1,x2,y,wait,azure);
+      const inputs=tokenBands.map((band,i)=>{
+        const y=row(i);
+        return panelRect(30,y-15,76,30,'#f0f5fb','#ccdaea',6)
+          +txt(68,y+6,'토큰 '+(i+1),16,ink,620)+arrowLine(115,136,y,'#819aba')
+          +vectorBand(147,y,band)+flow(254,295,y,200+i*75);
       }).join('');
-      return `<div class="model-bridge">
-        <div class="bridge-grid">
-          <div>
-            <div class="bridge-lead">Jev의 세부 계산 방식은 비공개입니다.</div>
-            <h2><strong>오픈소스 모델 4종</strong>의<br>구조를 비교합니다.</h2>
-          </div>
-          <svg viewBox="0 0 400 308" role="img" aria-label="${openModelRows.map(([name])=>name).join(', ')}">
-            ${lines}<circle cx="34" cy="154" r="15" fill="white" stroke="${accent}" stroke-width="1.5"/>
-            <circle cx="34" cy="154" r="7.5" fill="${accent}"/>
-          </svg>
-        </div>
-      </div>`;
+      // At each decoder position, only current and previous token information is available.
+      const traces=tokenBands.map((_,i)=>tokenBands.slice(i).map((_,offset)=>{
+        const d=`M362 ${row(i)}C414 ${row(i)} 411 ${row(i+offset)} 456 ${row(i+offset)}`;
+        return line(d,'#749ac6',1.8)+(steady?'':pulse(d,'#a9ebff',770+i*80,640));
+      }).join('')).join('');
+      const contexts=[[3,1,4,2,5,2],[2,4,2,3,1,5],[5,3,1,4,2,4]].map((band,i)=>
+        `<circle cx="348" cy="${row(i)}" r="13" fill="#d9eeff"/>`
+        +txt(348,row(i)+5,String(i+1),14,ink,750)+vectorBand(459,row(i),band,true)
+      ).join('');
+      return box(8,22,238,290)
+        +txt(127,58,'01   입력층',18,muted,700)+txt(127,94,'Embedding',25,ink,760)
+        +line('M30 112H224',rule,1)+inputs+txt(127,282,'토큰을 벡터로 변환',18,ink,680)
+        +panelRect(304,22,264,290,'#163864','#163864',11)
+        +txt(436,58,'02   문맥 이해',18,'#c7e1fc',700)+txt(436,94,'Transformer',25,'white',760)
+        +line('M326 112H546','#41658c',1)+traces+contexts
+        +txt(436,282,'문맥을 반영한 벡터 생성',18,'white',680);
+    }
+    function outputModule(decision,still=false){
+      const c=decision?accent:slate;
+      const panel=box(626,22,286,290,decision?accent:undefined)
+        +txt(769,58,'03   출력층',18,c,700)
+        +txt(769,94,decision?'Decision Head':'LM Head',25,decision?accent:ink,760)
+        +line('M648 112H890',decision?'#b9d4f5':rule,1);
+      if(decision){
+        const options=[.76,.17,.07].map((v,i)=>{
+          const y=141+45*i;
+          return left(648,y+6,'선택지 '+'ABC'[i],16,i?slate:accent,700)
+            +panelRect(728,y-7,155,14,'#d7e5f6','none',3)
+            +timed(panelRect(728,y-7,155*v,14,i?'#86a9d8':accent,'none',3),1740,'measure');
+        }).join('');
+        return panel+options+txt(769,282,'선택지별 점수 계산',19,accent,720);
+      }
+      const bars=[12,31,17,9,22,42,11,21,76,32,18,14,25,8,19,35,14,23,9,27,16,12,28,7]
+        .map((h,i)=>panelRect(649+10*i,211-h,7,h,i===8?accent:'#9db4d0','none',2)).join('');
+      return panel+(still?bars:timed(bars,1560))+line('M647 215H890',rule,1)
+        +txt(769,240,'어휘 전체의 토큰별 점수',16,slate,600)
+        +txt(769,282,'다음 토큰 예측',19,ink,720);
+    }
+    function architectureView(decision){
+      const title='입력층에서 토큰을 벡터로 바꾸고 Transformer가 문맥을 반영합니다. ';
+      const head=decision
+        ?`<g class="head-out" aria-hidden="true">${outputModule(false,true)}</g>
+           <g class="head-in">${outputModule(true)}</g>`
+        :outputModule(false);
+      return plot(title+(decision?'LM Head 대신 학습된 Decision Head가 각 선택지의 점수를 계산합니다.':'LM Head는 다음에 올 토큰을 예측합니다.'),
+        languageStem(decision)+link(576,618,166,decision?1380:1400,azure,420)+head,334);
+    }
+
+
+    // A compact view of how each model turns contextual information into scores.
+    function decisionBlocks(id){
+      const pointer=id==='kev';
+      const ys=pointer?[114,156,198]:[119,178,237];
+      const layer=panelRect(124,58,194,211,'#edf5ff','#86aee0',11)
+        +txt(221,88,overviewCopy[id].head,20,accent,750);
+      const options=ys.map((y,i)=>{
+        const label=labelFor(i);
+        const a=nodeColumn(150,y,3,10);
+        const b=nodeColumn(pointer?209:220,y,pointer?3:4,10);
+        const out=[[289,y]];
+        return box(7,y-15,83,30)+txt(48,y+5,'선택지 '+label,15,ink,670)
+          +link(94,140,y,20,azure,420)
+          +neuralLinks(a,b,450,600)+neurons(a,slate,4.6)+neurons(b,accent,4.6)
+          +(pointer?signal(`M216 ${y}H279`,1020,430):neuralLinks(b,out,1020,430))
+          +neurons(out,accent,7.5)+link(297,353,y,1510,azure,420)
+          +timed(txt(395,y+6,label+' 점수',17,ink,700),1870);
+      }).join('');
+      let basis='';
+      if(pointer){
+        const a=nodeColumn(150,242,3,10),b=nodeColumn(209,242,3,10);
+        basis=box(7,227,83,30,accent)+txt(48,247,'전체 입력',15,accent,720)
+          +link(94,140,242,20,azure,420)+neuralLinks(a,b,450,600,1)
+          +neurons(a,slate,4.6)+neurons(b,accent,4.6)
+          +ys.map(y=>signal(`M216 242H246Q258 242 258 230V${y+22}L283 ${y+5}`,1000,480)).join('');
+      }
+      return layer+options+basis;
     }
     function openModels(){
-      const cols=[22,216,466,620];
-      const scope=['현재 위치까지','앞뒤 함께','앞뒤 함께','두 방식 혼합'];
-      return plot('네 모델의 문맥 처리 과정과 선택지 평가 방식',`
-        ${line('M10 9H910',ink,2)}
-        ${['모델','기반 모델','문맥 처리','선택지 평가 방식'].map((s,i)=>left(cols[i],48,s,18,muted,650)).join('')}
-        ${panelRect(10,67,900,67,'#edf5ff','none',0)}
-        ${line('M10 66H910',slate)}
-        ${openModelRows.map(([name,base,desc],i)=>{
-          const y=66+69*i;
-          return left(cols[0],y+42,name,20,i?ink:accent,750)+left(cols[1],y+42,base,17,slate,600)
-            +left(cols[2],y+42,scope[i],17,ink,600)+left(cols[3],y+42,desc,17,ink,560)
-            +line(`M10 ${y+69}H910`,i===3?ink:rule,i===3?1.8:1);
-        }).join('')}
-      `);
+      const active=openModelRows;
+      const caption=active.map(([name,base,desc])=>name+' · '+base+' · '+desc).join('. ');
+      const panels=active.map(([name,base,desc,id],i)=>{
+        const x=active.length===1?240:8+(i%2)*464;
+        const diagram=(id==='kev'||id==='laya')?decisionBlocks(id)
+          :`<g transform="translate(0 70) scale(.47)">${networks[id](true)}</g>`;
+        return `<g transform="translate(${x} ${Math.floor(i/2)*337})">
+          ${left(8,31,name,25,ink,780)}${right(428,30,base,18,slate,650)}
+          ${line('M8 44H428',rule,1.3)}${diagram}
+          ${txt(218,304,desc,18,ink,690)}
+        </g>`;
+      }).join('');
+      const rows=Math.ceil(active.length/2);
+      return plot(caption,panels,rows*337-12);
     }
     // Fields below describe the logical input, before each model arranges its tokens.
     const labelFor=i=>'ABC'[i];
     const optionLabels=['선택지 A','선택지 B','선택지 C'];
+    // Keep the names from the context diagram on the corresponding readout inputs.
+    const choiceVectors=optionLabels.map(s=>s+' 벡터');
+    const vectorLabels={
+      kev:[...choiceVectors,'전체 입력 벡터'],
+      laya:choiceVectors,
+      ultra:['A 빈칸 벡터','B 빈칸 벡터','C 빈칸 벡터','그 외 위치'],
+      karpo:['답변 벡터']
+    };
     const overviewCopy={
       kev:{
-        read:['각 위치에서 앞에 나온 내용만 참고해','그 자리의 의미를 파악합니다.'],
-        head:'포인터',score:['입력 맨 끝에서 얻은 공통 기준으로','세 선택지를 한꺼번에 비교합니다.']
+        focus:'Kev의 선택지 벡터에는 해당 선택지까지 읽은 내용만 담깁니다',
+        read:['각 선택지 끝 → 선택지 벡터','모든 선택지 뒤 → 전체 입력 벡터'],
+        head:'포인터',score:['전체 입력과 선택지 벡터를 각각 변환','변환한 정보를 비교해 선택지별 채점']
       },
       laya:{
-        read:['각 선택지 앞에 표시를 둡니다.', '표시 앞뒤의 내용을 함께 읽습니다.'],
-        head:'공유 채점층',score:['세 표시의 벡터를 한꺼번에 받아','같은 기준으로 점수를 매깁니다.']
+        focus:'Laya는 첫 번째 선택지의 벡터에도 뒤에 나오는 선택지를 반영합니다',
+        read:['모든 선택지에서 앞뒤 문맥을 함께 읽기','선택지 앞의 표시 → 선택지 벡터'],
+        head:'공유 채점층',score:['모든 선택지에 같은 신경망 적용','선택지 벡터마다 점수 하나씩 산출']
       },
       ultra:{
-        read:['각 선택지 앞에 빈칸을 둡니다.','빈칸 앞뒤의 내용을 함께 읽습니다.'],
-        head:'어휘 출력층',score:['모든 위치의 단어 점수를 계산한 뒤','각 빈칸에서 yes와 no를 비교합니다.']
+        focus:'Laya처럼 앞뒤 문맥을 읽고, 빈칸마다 yes와 no의 점수를 비교합니다',
+        read:['각 선택지 앞에 빈칸 배치','앞뒤 문맥을 반영한 빈칸 벡터'],
+        head:'어휘 출력층',score:['각 위치의 벡터를 두 단계로 변환','yes와 no를 포함한 모든 토큰 채점']
       },
       karpo:{
-        read:['가까운 앞부분만 읽는 단계와','앞뒤를 함께 읽는 단계를 섞어 씁니다.'],
-        head:'선형 출력층',score:['질문마다 답변 자리의 벡터 하나로','여러 코드의 점수를 한 번에 냅니다.']
+        focus:'앞선 모델들은 선택지별 벡터를 쓰고, Karpo는 답변 벡터 하나로 채점합니다',
+        read:['앞만 읽는 층과 앞뒤를 읽는 층을 조합','질문마다 답변 벡터 하나 추출'],
+        head:'선형 출력층',score:['답변 벡터 하나에 코드별 가중치 적용','255개 코드의 점수를 한 번에 산출']
       }
     };
     function modelOverview(id,base){
-      const {read,head,score}=overviewCopy[id];
-      const stage=(x,number,role,name,detail,symbol,c)=>box(x,91,410,170,c)
-        +left(x+24,124,number+'    '+role,16,c,730)+icon(symbol,x+371,119,27,c)
+      const {focus,read,head,score}=overviewCopy[id];
+      const stage=(x,role,name,detail,symbol,c)=>box(x,91,410,170,c)
+        +left(x+24,124,role,16,c,730)+icon(symbol,x+371,119,27,c)
         +left(x+24,166,name,23,ink,755)
         +detail.map((s,i)=>left(x+24,206+27*i,s,18,ink,560)).join('');
       const down=(x,y,wait)=>line(`M${x} ${y}v21m-5 -5l5 5 5-5`,slate,1.7)+pulse(`M${x} ${y}v21`,azure,wait,430);
-      return plot('입력은 본문, 질문, 선택지와 설명입니다. '+base+'로 문맥을 읽고 '+head+' 방식으로 평가해 확률이 가장 높은 선택지를 고릅니다.',`
+      const result={ultra:'빈칸별 yes와 no의 점수 차이',karpo:'질문에 쓰인 코드의 점수'}[id];
+      return plot([focus,base,...read,'학습된 출력층 '+head,...score,...(result?[result]:[]),'확률이 가장 높은 선택지'].join('. '),`
+        ${txt(460,24,focus,20,ink,750)}
+        <g transform="translate(0 38)">
         ${box(11,3,898,58)}
         ${txt(69,39,'입력',19,accent,750)}${line('M125 15V49',rule,1.2)}
         ${icon('read',182,32,24,slate)}${left(207,39,'본문',19,ink,680)}
@@ -1433,35 +1567,38 @@
         ${txt(587,40,'+',23,muted,570)}
         ${icon('options',655,32,26,slate)}${left(681,39,'선택지와 설명',19,ink,680)}
         ${down(216,62,30)}
-        ${stage(11,'01','문맥 이해',base,read,'model',slate)}
+        ${stage(11,'01    문맥 이해',base,read,'model',slate)}
         ${link(431,488,176,540,azure,560)}
-        ${stage(499,'02','선택지 평가',head,score,id==='kev'?'pointer':'decision',accent)}
+        ${stage(499,'02    학습된 출력층',head,score,id==='kev'?'pointer':'decision',accent)}
         ${down(704,262,1180)}
         ${box(11,292,898,58)}
         ${txt(69,328,'출력',19,accent,750)}${line('M125 304V338',rule,1.2)}
-        ${txt(311,328,'선택지별 예측 확률',19,ink,660)}
-        ${link(454,522,321,1660,azure,550)}
-        ${txt(710,328,'확률이 가장 높은 선택지',19,accent,730)}
-      `);
+        ${result?txt(266,328,result,18,ink,660)+link(404,446,321,1560,azure,390)
+          +txt(535,328,'선택지별 확률',18,ink,660)+link(624,666,321,1960,azure,390)
+          +txt(786,328,'확률이 가장 높은 선택지',18,accent,730):
+          txt(311,328,'선택지별 예측 확률',19,ink,660)+link(454,522,321,1660,azure,550)
+          +txt(710,328,'확률이 가장 높은 선택지',19,accent,730)}
+        </g>
+      `,393);
     }
     // Label, opening text, content, closing text, emphasis.
     // Only this optional tab uses the concrete inquiry from the earlier Jev slides.
-    function inputExample(id){
+    function inputFormat(id){
       const caseText='운동화 사이즈가 달라 교환을 원합니다.';
       const teamJobs=['교환 및 반품','배송 조회와 지연','청구와 결제'];
-      const opts=(start,end='')=>teams.map((team,i)=>['선택지 '+(id==='ultra'?i+1:labelFor(i)),typeof start==='function'?start(i):start,team+'  ·  '+teamJobs[i],end,true]);
+      const opts=(start,end='')=>teams.map((team,i)=>[optionLabels[i],typeof start==='function'?start(i):start,team+'  ·  '+teamJobs[i],end,true]);
       const fields={
         kev:[['본문','<|fim_prefix|>',caseText],['질문','<|fim_middle|>',question],
-          ...opts('<|box_start|>','<|box_end|>'),['입력 맨 끝','<|fim_suffix|>','세 팀을 같은 기준으로 비교하기 위해 덧붙인 표시입니다.','',true]],
+          ...opts('<|box_start|>','<|box_end|>'),['특수 토큰','<|fim_suffix|>','이 위치에서 전체 입력 벡터를 얻습니다.','',true]],
         laya:[['질문','<bos>','choice question: '+question,'<eos>'],
           ...opts('<mask>'),['구분','<eos>','여기서 선택지 목록이 끝납니다.'],['본문','',caseText,'<eos>']],
         ultra:[['본문','State:',caseText],['질문','',question],['응답 지시','','맞는 팀에는 yes, 나머지 팀에는 no를 표시하라.'],
           ...opts(i=>'['+(i+1)+']  <|mask|>')],
         karpo:[['질문 목록','',question],['공통 본문','Context:',caseText],['질문','Question:',question],
-          ...opts(i=>'('+labelFor(i)+')'),['답변 시작','Answer: (','여는 괄호 위치에서 이 질문의 정보를 꺼냅니다.','',true]]
+          ...opts(i=>'('+labelFor(i)+')'),['답변 자리','Answer: (','여는 괄호 위치에서 이 질문의 답변 벡터를 얻습니다.','',true]]
       }[id];
       const dy=350/fields.length;
-      return plot('입력 예제. '+fields.map(r=>r.slice(0,4).join(' ')).join('. '),
+      return plot('입력 형태. '+fields.map(r=>r.slice(0,4).join(' ')).join('. '),
         fields.map(([label,mark,detail,end='',marked=false],i)=>{
           const y=3+i*dy,h=dy-7,mid=y+h/2+6;
           const last=id==='kev'&&i===5||id==='karpo'&&i===6;
@@ -1476,12 +1613,12 @@
     // An option's step is determined by its position, independently of the visible label.
     const processLayouts={
       kev:{
-        before:['본문','질문'],after:['입력 맨 끝'],
+        before:['본문','질문'],after:['<|fim_suffix|>'],
         title:'Qwen은 각 위치에서 그때까지 나온 내용만 참고합니다.',
-        notes:['A의 설명이 끝난 자리에는 뒤에 나올 B와 C의 정보가 없습니다.',
-          'B의 설명이 끝난 자리에는 앞에서 읽은 A의 정보도 담깁니다.',
-          'C의 끝은 A와 B도 참고할 수 있지만, 이 자리의 벡터는 C를 대표합니다.',
-          'Qwen은 뒤를 볼 수 없으므로 모든 선택지를 읽을 수 있는 맨 끝에 이 표시를 둡니다.']
+        notes:['A의 설명 끝에서는 뒤에 있는 B와 C를 볼 수 없습니다.',
+          'B의 설명 끝에서는 앞에 있는 A도 참고합니다.',
+          'C의 설명 끝에서는 A와 B도 참고합니다.',
+          '모든 선택지를 참고할 수 있도록 마지막에 <|fim_suffix|>를 둡니다.']
       },
       laya:{
         before:['질문'],after:['본문'],
@@ -1501,99 +1638,43 @@
         before:['질문 목록','본문','질문'],after:['답변 자리'],
         titles:['가까운 앞부분을 읽는 층에서 B가 참고하는 범위입니다.',
           '앞뒤를 함께 읽는 층에서는 같은 B 위치에서 C도 보입니다.',
-          '마지막 층에서 질문마다 답변 자리의 벡터 하나를 꺼냅니다.'],
+          '질문마다 답변 자리에서 답변 벡터 하나를 얻습니다.'],
         notes:['현재 위치를 포함해 최대 1,024개 토큰을 봅니다. 뒤에 있는 C는 직접 볼 수 없습니다.',
           'Gemma는 두 종류의 층을 반복해서 쌓아 문맥을 파악합니다.',
-          '이 질문의 선택지 A, B, C를 모두 채점하는 데 이 벡터 하나를 씁니다.']
+          '답변 벡터 하나로 이 질문의 선택지 A, B, C에 해당하는 코드별 점수를 모두 구합니다.']
       }
     };
-    // Highlight four positions in the same Qwen output. Only the final scene invokes the pointer.
-    const kevPositions=[...optionLabels.map(s=>s+' 설명 끝'),'입력 맨 끝'];
+    // Four positions from a single Qwen pass. The pointer reads them together.
     const kevCenter=i=>124+224*i;
     function kevPositionsView(n,heading,blocks,note){
-      const cards=kevPositions.map((label,i)=>{
+      const cards=vectorLabels.kev.map((label,i)=>{
         const x=kevCenter(i),active=i===n-1,shown=i<n;
         const strip=infoStrip(x-48,270,i);
         return box(x-103,185,206,109,active?accent:shown?slate:null)
-          +txt(x,215,i===3&&shown?'세 선택지의 공통 기준':label,17,active?accent:shown?ink:muted,710)
+          +txt(x,215,label,17,active?accent:shown?ink:muted,710)
           +txt(x,240,i===3?'<|fim_suffix|>':'<|box_end|>',15,muted,570)
           +(active?timed(strip,970):shown?strip:line(`M${x-48} 270h96`,rule,1.6));
       }).join('');
-      return plot([heading,kevPositions[n-1]+'의 문맥 벡터.',note].join(' '),`
+      return plot([heading,vectorLabels.kev[n-1],note].join(' '),`
         ${txt(460,30,heading,21,ink,740)}
         ${blocks}
         <g class="vector-step">${cards}</g>
         ${txt(460,338,note,18,ink,650)}
       `);
     }
-    // One shared timeline for the whole set of options. A row's index never controls timing.
-    // UltraBERT predicts vocabulary scores at every position, then selects the masks.
-    function jointScores(id,showProb=true){
-      const kev=id==='kev',laya=id==='laya',ultra=id==='ultra';
-      const continuing=showProb&&(laya||ultra);
-      const {title,source,head,detail,unit,caption}=scoreFlow[id];
-      const heading=continuing?title[1]:title[0];
-      const note=continuing?caption[1]:caption[0];
-      const {scores,probs}=modelNumbers[id];
-      const labels=kev?[...optionLabels,'공통 기준']:laya?optionLabels:
-        ultra?['A 앞 빈칸','B 앞 빈칸','C 앞 빈칸','그 외 위치']:[];
-      const rowY=i=>labels.length===4?108+i*51:113+i*71;
-      const rows=labels.length?labels.map((label,i)=>{
-        const y=rowY(i);
-        const basis=kev&&i===3,other=ultra&&i===3;
-        const content=box(11,y-21,249,42,basis?accent:other?null:slate)
-          +left(26,y+6,label,17,basis?accent:other?muted:ink,680)
-          +(other?txt(190,y+3,'···     ···     ···',21,muted,740):infoStrip(143,y,i));
-        if(other)return content;
-        const mode=kev?'data-point':'data-marker';
-        return `<g ${mode}="${i+1}" tabindex="0" role="button" aria-label="${label}의 문맥 보기">${content}</g>`;
-      }).join(''):box(11,87,249,195,slate)+txt(135,135,'Answer: (',23,ink,720)
-        +line('M135 151v24m-5 -5l5 5 5-5',slate)+infoStrip(87,211,3)+txt(135,258,'질문당 벡터 1개',17,slate,640);
-      const bundle=continuing||!labels.length?'':labels.map((_,i)=>{
-        const rise=(184-rowY(i))*.65;
-        return `<g class="vector-transfer" style="--rise:${rise}px">${infoStrip(143,rowY(i),i)}</g>`;
-      }).join('');
-      const flow=(x1,x2,y,wait,span)=>continuing?arrowLine(x1,x2,y,azure):link(x1,x2,y,wait,azure,span);
-      const outputs=scores.map((score,i)=>{
-        const y=113+71*i;
-        const label=showProb?labelFor(i):optionLabels[i];
-        const end=showProb?712:866;
-        const value=ultra?(showProb?'':ultraPairs[i].join(' − ')+'  =  ')+(score>0?'+':'')+score:
-          score.toFixed(kev?0:laya?2:1);
-        const pair=left(603,y+6,label,18,slate,690)+right(end,y+7,value,20,ink,735);
-        return flow(537,586,y,1010,510)+(continuing?pair:timed(pair,1490))
-          +(showProb?link(728,777,y,continuing?140:1900,azure,490)
-            +probabilityCell(844,y,probs[i],i===0,continuing?640:2400,laya?0:1):'');
-      }).join('');
-      return plot(heading+' '+note+' '+optionLabels.map((s,i)=>s+' '+scores[i]+(showProb?' ('+(100*probs[i]).toFixed(laya?0:1)+'%)':'')).join(', '),`
-        <g class="vector-step">
-          ${txt(460,28,heading,21,ink,740)}
-          ${txt(135,67,source,16,muted,670)}
-          ${txt(showProb?657:735,67,unit,16,muted,670)}
-          ${showProb?txt(844,67,'예측 확률',16,muted,670):''}
-          ${rows}
-          ${labels.length?line('M269 87h10v195h-10',slate,2):''}
-          ${flow(labels.length?280:270,331,184,130,625)}
-          ${bundle}
-          ${box(341,87,185,195,accent)}
-          ${icon(kev?'pointer':'model',433,123,30,accent)}
-          ${txt(433,174,head,21,accent,750)}
-          ${detail.map((t,i)=>txt(433,218+26*i,t,16,ink,640)).join('')}
-          ${outputs}
-          ${txt(460,334,note,18,ink,650)}
-        </g>`);
-    }
-    // Markers are inspection targets, not successive model invocations.
+    // Inspecting one marker never changes which positions the model processes.
     function parallelFrame(id,n){
-      if(n>1)return jointScores(id,n===3);
-      const laya=id==='laya';
+      const laya=id==='laya',ready=n===2;
       const {before,after,title,notes}=processLayouts[id];
       const focus=Number(slideCard.querySelector('.motion')?.dataset.inspected||0);
       const labels=[...before,...optionLabels,...after];
       const pitch=904/labels.length;
       const token=laya?'<mask>':'<|mask|>';
-      const note=focus?notes[focus-1]:laya?'세 표시에서 각 선택지의 문맥을 담은 벡터를 한꺼번에 꺼냅니다.':
-        '전체 위치의 벡터 중에서 선택지 앞에 있는 빈칸 세 곳을 표시했습니다.';
+      const note=focus?notes[focus-1]:!ready?(laya?'각 선택지 앞의 <mask>에서 선택지 벡터를 얻습니다.':
+        '각 선택지 앞의 <|mask|>에서 빈칸 벡터를 얻습니다.'):
+        laya?'위치마다 반영하는 정보의 비중이 달라 서로 다른 벡터가 나옵니다.':
+        '모든 위치 중 선택지 앞의 빈칸 세 곳을 표시했습니다.';
+      const showAttention=laya&&ready;
       const blocks=labels.map((label,i)=>{
         const x=12+pitch*i,w=pitch-8,j=i-before.length,option=j>=0&&j<3,active=option&&focus===j+1;
         const shape=panelRect(x,52,w,53,active?accent:option?'#edf5ff':'#f3f7fc',option?'#82abe0':'#bdcfe0',8)
@@ -1601,23 +1682,33 @@
           +(option?panelRect(x+6,62,5,33,active?'white':accent,'none',2):'');
         const block=option?`<g data-marker="${j+1}" tabindex="0" role="button" aria-pressed="${active}" aria-label="${label} 앞의 표시 살펴보기">${shape}</g>`:shape;
         const path=`M${x+w/2} 105V147`;
-        return block+line(path,'#8baed5')+pulse(path,azure,70,520);
+        return block+(showAttention?'':line(path,'#8baed5')+pulse(path,azure,70,520));
       }).join('');
+      // Illustrative attention strengths for the three simultaneous readouts.
+      const attention=showAttention?optionLabels.map((_,i)=>{
+        const widths=[[2,4,1,1,3],[3,1,4,2,1],[1,1,2,3,4]][i];
+        return widths.map((w,j)=>{
+          const x=8+pitch*(j+.5),end=160+i*300+22*(j-2);
+          const d=`M${x} 105C${x} 167 ${end} 177 ${end} 237`;
+          return line(d,w>=3?'#598bca':'#b9cee5',w)+(w>=3?pulse(d,azure,150,1020):'');
+        }).join('');
+      }).join(''):'';
       const vectors=optionLabels.map((s,i)=>{
         const x=160+i*300,active=focus===i+1;
         const path=`M${x} 199V237`;
-        return line(path,'#83a9d2',1.8)+pulse(path,azure,920,550)
+        return (showAttention?'':line(path,'#83a9d2',1.8)+pulse(path,azure,920,550))
           +box(x-135,237,270,62,active?accent:null)
-          +left(x-119,274,labelFor(i)+' 앞 '+token,16,active?accent:slate,680)
-          +timed(infoStrip(x+19,268,i),1440);
+          +(ready?left(x-119,274,vectorLabels[id][i],16,slate,680)+timed(infoStrip(x+19,268,i),1440):
+            txt(x,274,labelFor(i)+' 앞 '+token,17,active?accent:slate,680));
       }).join('');
-      const center=laya?'mmBERT로 문맥 읽기 → 질문 유형 반영':'UltraBERT · 앞뒤 문맥 읽기';
+      const center=laya?'mmBERT · 앞뒤 문맥 읽기':'UltraBERT · 앞뒤 문맥 읽기';
+      const heading=ready?(laya?'선택지의 위치에 따라 주목하는 부분이 달라집니다.':'세 빈칸 벡터를 한 번에 얻습니다.'):title;
       const arrows=['M46 173H251','M874 173H669'].map((p,i)=>line(p,'#98bce5',1.5)
         +line(i?'M675 167l-6 6 6 6':'M245 167l6 6-6 6',azure,1.8)+pulse(p,azure,510,470)).join('');
-      return plot(title+' '+note,`<g class="vector-step">
-        ${txt(460,28,title,21,ink,740)}
+      return plot(heading+' '+note,`<g class="vector-step">
+        ${txt(460,28,heading,21,ink,740)}
         ${blocks}
-        ${box(13,147,894,52,accent)}${arrows}${txt(460,180,center,18,accent,720)}
+        ${showAttention?attention:box(13,147,894,52,accent)+arrows+txt(460,180,center,18,accent,720)}
         ${vectors}
         ${txt(460,337,note,18,ink,650)}
       </g>`);
@@ -1630,7 +1721,7 @@
       const focus=karpo?(n===3?last:before.length+1):before.length+n-1;
       const atEnd=focus===last;
       const both=karpo&&n===2;
-      const heading=karpo?titles[n-1]:atEnd?'세 선택지와 별도로 공통 기준을 만들 자리가 필요합니다.':title;
+      const heading=karpo?titles[n-1]:atEnd?'전체 입력 벡터에는 본문, 질문, 모든 선택지가 반영됩니다.':title;
       const pitch=904/labels.length;
       const blocks=labels.map((label,i)=>{
         const x=12+pitch*i,w=pitch-8,active=i===focus,seen=both||i<=focus;
@@ -1650,7 +1741,7 @@
       const detail=atEnd?box(134,198,288,85,accent)
         +txt(278,231,'답변 자리',18,ink,690)+txt(278,264,'Answer: (',20,accent,700)
         +link(431,502,240,800,azure,520)+box(512,198,274,85,slate)
-        +timed(infoStrip(601,226,3),1300)+txt(649,267,'질문 전체의 문맥 벡터',17,ink,670):
+        +timed(infoStrip(601,226,3),1300)+txt(649,267,vectorLabels.karpo[0],17,ink,670):
         box(265,198,390,85,accent)+txt(460,230,'선택지 B의 설명 끝',18,ink,690)
         +timed(txt(460,263,n===1?'가까운 앞부분만 참고':'앞뒤 문맥을 함께 참고',19,accent,690),720);
       return plot(heading+' '+notes[n-1],`
@@ -1661,241 +1752,222 @@
       `);
     }
 
-    // All model diagrams use teaching values. They are not scores from a run.
-    function relative(weights){
-      const sum=weights.reduce((a,b)=>a+b,0);
-      return weights.map(x=>x/sum);
-    }
-    function likelihood(values){
-      const peak=Math.max(...values);
-      return relative(values.map(v=>Math.exp(v-peak)));
-    }
-    function probabilityCell(x,y,p,highlight,wait=0,digits=1){
-      const c=highlight?accent:slate;
-      return timed(txt(x,y+5,(100*p).toFixed(digits)+'%',21,c,750),wait)
-        +panelRect(x-51,y+16,102,6,'#e2eaf4','none',2)
-        +timed(panelRect(x-51,y+16,102*p,6,c,'none',2),wait+80,'measure');
-    }
-    // Illustrative 4-element projections. The published Kev-4B uses width 256 and T=2.41.
-    const pointerQuery=[2,1,1,2];
-    const pointerRows=[[1,2,0,1],[1,0,0,1],[0,1,1,0]].map((vector,i)=>{
-      const products=vector.map((v,k)=>v*pointerQuery[k]);
-      const dot=products.reduce((a,b)=>a+b,0);
-      return {label:labelFor(i),vector,products,dot,scaled:dot/Math.sqrt(vector.length)/2.41};
-    });
-    const pointerProbs=likelihood(pointerRows.map(o=>o.scaled));
-    const ultraPairs=[[3,1],[1,2],[0,2]];
-    const ultraGaps=ultraPairs.map(([yes,no])=>yes-no);
-    const ultraStrengths=ultraGaps.map(x=>1/(1+Math.exp(-x)));
-    const normalizedScores=scores=>({scores,probs:likelihood(scores)});
-    const modelNumbers={
-      kev:{scores:pointerRows.map(o=>o.dot),probs:pointerProbs},
-      laya:normalizedScores([2,.35,-.4]),
-      ultra:{scores:ultraGaps,probs:relative(ultraStrengths)},
-      karpo:normalizedScores([2.4,1,.4])
-    };
-    const scoreFlow={
-      kev:{
-        title:['포인터는 공통 기준과 세 선택지의 벡터를 한 번에 비교합니다.'],
-        source:'문맥 벡터 4개',head:'포인터',detail:['공통 기준과','각 선택지를 비교'],unit:'내적 예시',
-        caption:['같은 기준으로 구한 세 점수를 조정한 뒤 선택지별 확률로 바꿉니다.']
-      },
-      laya:{
-        title:['세 벡터를 하나의 채점층에 함께 보냅니다.','세 점수를 함께 비교해 선택지별 확률로 바꿉니다.'],
-        source:'표시에서 꺼낸 벡터 3개',head:'공유 채점층',detail:['같은 기준으로','각 벡터에 점수 부여'],unit:'점수 예시',
-        caption:['미리 학습한 채점 기준은 같지만, 벡터에 담긴 내용에 따라 점수가 달라집니다.',
-          '세 선택지의 확률을 모두 더하면 100%입니다.']
-      },
-      ultra:{
-        title:['모든 위치의 단어 점수를 한 번에 계산합니다.','세 빈칸의 점수 차이를 선택지별 확률로 바꿉니다.'],
-        source:'모든 위치의 벡터',head:'어휘 출력층',detail:['각 위치에 어울리는','단어별 점수 계산'],unit:'yes − no 예시',
-        caption:['세 빈칸에서만 yes와 no의 점수를 꺼내 차이를 구합니다.',
-          '각 차이를 0과 1 사이의 값으로 바꾼 뒤, 세 값의 합으로 나눕니다.']
-      },
-      karpo:{
-        title:['답변 자리의 벡터 하나로 255개 코드의 점수를 한 번에 계산합니다.'],
-        source:'답변 자리',head:'선형 출력층',detail:['코드마다 학습한','기준으로 채점'],unit:'코드 점수 예시',
-        caption:['이 질문에 쓰인 코드 A, B, C의 점수만 골라 확률로 바꿉니다.']
-      }
-    };
-    function numberTile(x,y,v,style='input',size=36){
-      const [bg,fg,border]={
-        input:['#e7f1ff',accent,'#8db4e9'],option:['#f2f6fa',ink,'#bacadd'],
-        result:[accent,'white',accent]
-      }[style];
-      return panelRect(x-size/2,y-size/2,size,size,bg,border,6)+txt(x,y+6,String(v),18,fg,720);
-    }
-    function vectorTiles(values,x,y,stepX,style,size){
-      return values.map((v,i)=>numberTile(x+i*stepX,y,v,style,size)).join('');
-    }
-    function innerProduct(index){
-      const o=pointerRows[index];
-      const inputs=left(491,87,'공통 기준',17,accent,700)+left(491,151,'선택지 '+o.label,17,slate,700);
-      const products=pointerQuery.map((v,k)=>{
-        const x=609+59*k,lag=160+k*155,path=`M${x} 165V192`;
-        const factor=(y,value,style,shift)=>`<g class="factor-pair" style="--lag:${lag}ms;--shift:${shift}px">
-          ${numberTile(x,y,value,style,37)}</g>`;
-        return factor(81,v,'input',5)+txt(x,120,'×',19,muted,650)+factor(145,o.vector[k],'option',-5)
-          +line(path,rule,1.4)+pulse(path,azure,lag+245,290)
-          +timed(numberTile(x,211,o.products[k],'result',37),lag+500)
-          +(k<3?timed(txt(x+29.5,217,'+',18,accent,700),1180):'');
-      }).join('');
-      return inputs+products+left(491,217,'곱의 합',17,accent,700)
-        +timed(txt(841,218,'=',21,muted,680)+txt(881,219,String(o.dot),27,accent,790),1420)
-        +line('M492 250H903',rule,1)
-        +pointerRows.map((item,i)=>{
-          const x=549+i*147,c=i===index?accent:muted;
-          return txt(x-19,287,item.label,17,c,650)+txt(x+19,288,String(item.dot),20,c,750);
-        }).join('');
-    }
-
     // The short strips represent different sets of numbers; the actual entries are not labelled concepts.
     function infoStrip(x,y,index){
       const bars=[[8,13,23,10,17,26,12,22,16,11],[22,9,17,26,10,13,20,10,16,24],
         [17,25,12,22,9,16,25,18,10,14],[26,12,19,15,22,10,18,23,14,19]][index];
       return bars.map((h,j)=>panelRect(x+10*j,y-h/2,6,h,j%3===1?'#77a6e6':accent,'none',2)).join('');
     }
-    // Same columns for all four heads. Each diagram keeps the actual number of
-    // readout vectors; tiles and bars illustrate values, not model activations.
-    const vectorRoles={
+    // A node represents a group of features. Parallel lanes share timing and learned weights.
+    const headSpecs={
       kev:{
-        title:'포인터는 각 선택지가 공통 기준에 얼마나 잘 맞는지 비교합니다.',
-        places:kevPositions,head:'포인터',result:'선택지 벡터와 기준 벡터',
-        note:'오른쪽에서 각 선택지와 기준의 같은 열에 있는 수끼리 곱하고, 그 결과를 더합니다.'
+        name:'Pointer Head',
+        titles:['포인터 안의 두 선형층이 입력을 변환합니다','변환한 전체 입력과 각 선택지를 함께 비교합니다'],
+        notes:['세 선택지 벡터는 같은 K층을, 전체 입력 벡터는 Q층을 거칩니다.','점수는 확률로 바꾸기 전, 각 선택지가 문맥에 얼마나 잘 맞는지 나타내는 값입니다.']
       },
       laya:{
-        title:'같은 채점층이 세 벡터를 받아 선택지마다 점수 하나를 냅니다.',
-        places:optionLabels.map((_,i)=>labelFor(i)+' 앞의 <mask>'),head:'공유 채점층',result:'선택지별 점수',
-        note:'채점 기준은 하나입니다. 각 벡터에 담긴 내용이 달라서 점수도 달라집니다.'
+        name:'MLP',
+        titles:['세 선택지 벡터가 같은 신경망을 통과합니다','공유 채점층이 선택지마다 점수를 하나씩 산출합니다'],
+        notes:['세 경로의 가중치는 같고 입력 벡터는 다릅니다.','GELU는 입력의 크기에 따라 신호를 얼마나 통과시킬지 조절합니다.']
       },
       ultra:{
-        title:'어휘 출력층은 각 위치에 어떤 단어가 어울리는지 점수로 나타냅니다.',
-        places:[...optionLabels.map((_,i)=>labelFor(i)+' 앞의 빈칸'),'그 외 위치'],head:'어휘 출력층',result:'단어별 점수',
-        note:'모든 위치에서 단어 점수를 구하지만, 채점에는 세 빈칸의 yes와 no만 씁니다.'
+        name:'MLM Head',
+        titles:['어휘 출력층이 각 위치에 맞는 토큰을 예측합니다','빈칸마다 yes 점수에서 no 점수를 뺍니다'],
+        notes:['선형 변환과 신호 조절을 두 번 거친 뒤, 어휘별 가중치로 토큰마다 점수를 냅니다.','yes가 no보다 우세할수록 해당 선택지의 점수가 높아집니다.']
       },
       karpo:{
-        title:'선형 출력층은 한 벡터에 코드마다 다른 채점 기준을 적용합니다.',
-        places:['Answer: ('],head:'선형 출력층',result:'코드별 점수',
-        note:'이 질문의 선택지는 세 개이므로 255개 점수 중 A, B, C만 사용합니다.'
+        name:'Linear Readout',
+        titles:['답변 벡터 하나가 모든 답변 코드에 연결됩니다','이번 질문에 쓰인 코드의 점수만 남깁니다'],
+        notes:['답변 벡터는 하나지만, 코드마다 적용하는 가중치가 다릅니다.','이 질문의 선택지는 세 개이므로 A·B·C의 점수만 확률로 바꿉니다.']
       }
     };
-    function vectorIntro(id){
-      const {title,places,head,result,note}=vectorRoles[id];
-      const kev=id==='kev',ultra=id==='ultra',karpo=id==='karpo';
-      const yAt=i=>id==='laya'?130+65*i:117+52*i;
-      const inputs=places.map((s,i)=>{
-        const y=karpo?195:yAt(i),key=kev&&i===3;
-        const strip=ultra&&i===3?txt(310,y+3,'···     ···     ···',20,muted,740):infoStrip(262,y,karpo?3:i);
-        return box(10,y-20,192,40,key?accent:null)+txt(106,y+6,s,17,key?accent:ink,670)
-          +link(209,250,y,90,azure,440)+timed(strip,515)
-          +link(369,411,y,810,azure,460);
-      }).join('');
-      const core=kev?box(421,94,185,149,accent)+txt(513,158,'세 선택지에',17,ink,650)
-          +txt(513,186,'같은 변환 적용',17,ink,650)
-          +box(421,252,185,42,accent)+txt(513,279,'공통 기준으로 변환',17,accent,700):
-        box(421,94,185,200,accent)+icon('model',513,137,32,accent)
-          +({laya:['미리 학습한','기준에 따라','숫자들을 조합'],
-            ultra:['위치마다','모든 단어의','점수를 계산'],
-            karpo:['같은 벡터로','255개 코드를','한 번에 채점']}[id]).map((s,i)=>txt(513,194+27*i,s,17,ink,650)).join('');
-      const results=Array.from({length:id==='laya'?3:4},(_,i)=>{
-        const y=yAt(i),spare=i===3&&!kev;
-        let cells;
-        if(kev){
-          cells=txt(689,y+6,i===3?'기준':labelFor(i),17,i===3?accent:slate,720)
-            +vectorTiles(i===3?pointerQuery:pointerRows[i].vector,739,y,48,i===3?'input':'option',33);
-        }else if(ultra){
-          cells=spare?txt(782,y+6,'채점에서 제외',16,muted,580):
-            txt(708,y+6,'yes',17,accent,730)+numberTile(755,y,ultraPairs[i][0],'input',34)
-            +txt(812,y+6,'no',17,slate,690)+numberTile(857,y,ultraPairs[i][1],'option',34);
-        }else{
-          cells=spare?txt(782,y+6,'그 외 252개 코드',16,muted,580):
-            box(680,y-20,204,40,i===0?accent:null)+left(700,y+6,(karpo?'코드 ':'선택지 ')+labelFor(i),17,slate,660)
-            +right(864,y+7,modelNumbers[id].scores[i].toFixed(karpo?1:2),20,i===0?accent:ink,740);
-        }
-        return link(614,657,y,1290,azure,440)+timed(cells,1700);
-      }).join('');
-      return plot([title,head,result,note].join(' '),`<g class="vector-step">
-        ${txt(460,29,title,21,ink,740)}
-        ${['정보를 꺼낸 위치','문맥 벡터',head,result].map((s,i)=>txt([106,310,513,783][i],72,s,17,i===2?accent:muted,710)).join('')}
-        ${inputs}${core}${results}
-        ${kev?edge(718,96,42,198,8,2140):''}
-        ${txt(460,336,note,18,ink,660)}
-      </g>`);
+    const laneY=[121,193,265];
+    const nodeColumn=(x,y,count,spacing=15)=>Array.from({length:count},(_,i)=>[x,y+(i-(count-1)/2)*spacing]);
+    const neurons=(points,c=accent,r=6)=>points.map(([x,y])=>
+      `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="white" stroke-width="1.4"/>`).join('');
+    function neuralLinks(a,b,wait,span=620,variant=0){
+      // Different line weights illustrate learned connections, not measured activations.
+      return a.map(([x,y],i)=>b.map(([u,v],j)=>{
+        const path=`M${x} ${y}L${u} ${v}`,level=(i*2+j+variant)%3;
+        return line(path,['#c0d3ec','#91b1d8','#6591c8'][level],1+level*.42)
+          +(wait==null?'':pulse(path,azure,wait,span));
+      }).join('')).join('');
     }
-    function pointerFrame(n){
-      const final=n===4;
-      const caption=final?'점수를 조정해 확률로 바꾸면 선택지 A의 확률이 가장 높습니다.':
-        ['같은 위치의 수끼리 곱한 뒤 모두 더합니다. 이 값이 두 묶음의 내적입니다.',
-        '선택지 B에서는 첫 번째와 네 번째 자리의 곱이 각각 2라서 합은 4입니다.',
-        '선택지 C에서는 두 번째와 세 번째 자리의 곱이 각각 1이라서 합은 2입니다.'][n-1];
-      const header=txt(222,30,'공통 기준과 선택지 벡터',21,ink,740)+txt(695,30,final?'선택지별 예측 확률':optionLabels[n-1]+'의 내적 확대',21,ink,740);
-      const rows=['공통 기준',...optionLabels].map((label,i)=>{
-        const y=78+i*62,selected=i===0||i===n;
-        return (selected?panelRect(10,y-26,420,52,'#eef5ff','none',7):'')
-          +left(27,y+6,label,17,selected?accent:slate,700)
-          +vectorTiles(i?pointerRows[i-1].vector:pointerQuery,211,y,61,selected?'input':'option',36);
+    function signal(path,wait,span=470,c=azure){
+      return line(path,'#80a5d2',1.8)+(wait==null?'':pulse(path,c,wait,span));
+    }
+    const vectorCard=(label,i,y,c=slate)=>box(10,y-22,192,44,c)
+      +left(21,y+6,label,16,c===accent?accent:ink,670)
+      +`<g transform="translate(133 ${y}) scale(.6 .82)">${infoStrip(0,0,i)}</g>`;
+    function scoreEnd(y,i,ready,wait){
+      const label=labelFor(i)+' 점수';
+      const score=box(799,y-23,109,46,ready?accent:null)+txt(853,y+6,label,18,ready?accent:muted,710);
+      return (ready?link(741,789,y,wait,azure,360):arrowLine(741,789,y,rule))
+        +(ready?timed(score,wait+310,'head-cell'):score);
+    }
+    const headLabel=id=>(id==='kev'?'포인터 신경망':overviewCopy[id].head)+' ('+headSpecs[id].name+')';
+    // Only the learned head belongs in the blue frame. Score extraction can follow it.
+    function headFrame(id,width,body){
+      const label=headLabel(id);
+      return `<g role="group" data-head="${id}" aria-label="${label}">
+        ${panelRect(224,42,width,275,'#edf5ff','#7ca7df',15)}
+        ${txt(224+width/2,68,label,18,accent,760)}
+        ${body}
+      </g>`;
+    }
+    function pointerNetwork(ready){
+      // K and Q are part of the pointer. Options share K, and Q sees the full input.
+      const ys=[109,161,213,278];
+      const inputs=ys.map((y,i)=>vectorCard(vectorLabels.kev[i],i,y,i===3?accent:slate)).join('');
+      const projections=ys.map((y,i)=>{
+        const q=i===3;
+        const a=nodeColumn(327,y,3,13),b=nodeColumn(468,y,3,13);
+        const route=q?'M475 278H637Q649 278 649 266V242':`M475 ${y}H565`;
+        return (ready?arrowLine(208,244,y,azure):link(208,244,y,20,azure,440))
+          +neuralLinks(a,b,ready?null:460,830,q?1:0)
+          +neurons(a,slate)+neurons(b,accent)
+          +signal(route,ready?60:null,680)
+          +(q?line('M644 248l5-5 5 5',azure):line(`M559 ${y-5}l6 5-6 5`,azure));
       }).join('');
-      const summary=()=>txt(547,81,'선택지',16,muted,690)+txt(695,81,'내적',16,muted,690)+txt(839,81,'예측 확률',16,muted,690)
-        +pointerRows.map((o,i)=>{
-          const y=126+i*69;
-          return txt(547,y+7,labelFor(i),18,i===0?accent:ink,690)+txt(695,y+7,String(o.dot),21,ink,710)
-            +link(723,774,y,50,azure,600)+probabilityCell(839,y,pointerProbs[i],i===0,660);
+      // Only the output scores cross the right edge. Softmax is shown separately.
+      return inputs+headFrame('kev',535,`
+        ${box(251,83,243,156)}
+        ${box(251,251,243,54)}
+        ${line('M304 87V235M304 255V301M310 135H482M310 187H482','#d5e3f2',1)}
+        ${txt(277,157,'K',20,accent,790)}${txt(277,180,'공유',14,slate,670)}
+        ${txt(277,285,'Q',20,accent,790)}
+        ${projections}
+        ${box(572,83,154,154,ready?accent:null)}
+        ${icon('pointer',649,122,32,accent)}
+        ${txt(649,164,'전체 입력과',17,ink,680)}${txt(649,191,'각 선택지 비교',17,ink,680)}
+        ${ready?edge(572,83,154,154,11,650):''}
+      `)+ys.slice(0,3).map((y,i)=>line(`M726 ${y}H741`,ready?azure:rule)+scoreEnd(y,i,ready,1080)).join('');
+    }
+    const scoringRows=[144,208,272];
+    const vectorInputs=id=>scoringRows.map((y,i)=>vectorCard(vectorLabels[id][i],i,y)).join('');
+    const feedVector=(y,ready,span)=>ready?arrowLine(209,239,y,azure):link(209,239,y,0,azure,span);
+    function sharedNetwork(ready){
+      const heads=[[294,'값 정규화'],[407,'가중합'],[538,'신호 조절 (GELU)'],[673,'가중합']];
+      const layers=box(246,83,491,222)
+        +heads.map(([x,s])=>txt(x,106,s,16,ink,670)).join('')
+        +line('M260 176H723M260 240H723','#d5e3f2',1)
+        +scoringRows.map((y,i)=>{
+          const a=nodeColumn(294,y,3),b=nodeColumn(407,y,4,13),c=nodeColumn(538,y,4,13),out=[[674,y]];
+          return feedVector(y,ready,370)
+            +neuralLinks(a,b,ready?null:420,640)
+            +b.map(([x,v])=>signal(`M${x} ${v}H538`,ready?40:null,630)).join('')
+            +neuralLinks(c,out,ready?750:null,650)
+            +neurons(a,slate)+neurons(b,'#507ebe')
+            +c.map(([x,v],j)=>neurons([[x,v]],accent,[4.4,7.5,5.7,6.7][(i+j)%4])).join('')
+            +neurons(out,accent,8)
+            +signal(`M682 ${y}H737`,ready?1390:null,320);
         }).join('');
-      return plot(caption,`<g class="vector-step">${header}${line('M458 52V301',rule,1.1)}${rows}
-        ${final?summary():innerProduct(n-1)}${txt(460,340,caption,18,ink,650)}</g>`);
+      return vectorInputs('laya')+headFrame('laya',535,layers)
+        +scoringRows.map((y,i)=>scoreEnd(y,i,ready,1670)).join('');
     }
-
-    // Both illustrated checkpoints use temperature 1 for these choice examples.
-    function scoreExample(id,n){
-      const laya=id==='laya';
-      const {scores,probs}=modelNumbers[id];
-      const weights=scores.map(x=>Math.exp(x));
-      const total=weights.reduce((a,b)=>a+b,0);
-      const caption=[laya?'채점층이 세 벡터에 매긴 점수입니다. 점수는 음수일 수도 있습니다.':
-        '이 질문에 쓰인 코드 A, B, C의 점수만 가져옵니다.',
-        '점수가 높을수록 더 큰 비중을 갖도록 세 점수를 모두 양수로 바꿉니다.',
-        '각 값을 세 값의 합으로 나누면 선택지별 확률이 됩니다.'][n-1];
-      const cols=[laya?'선택지':'선택지 코드',laya?'채점층 점수':'코드 점수','양수로 변환','전체 합으로 나누기','예측 확률'];
-      return plot(caption,`<g class="vector-step">
-        ${cols.map((s,i)=>txt([85,235,411,633,839][i],39,s,18,i===1?accent:muted,700)).join('')}
-        ${line('M15 63H905',ink,1.5)}
-        ${scores.map((val,i)=>{
-          const y=104+i*81;
-          const amount=weights[i].toFixed(3);
-          return txt(85,y+6,labelFor(i),19,ink,710)
-            +timed(box(187,y-21,96,42,accent)+txt(235,y+7,val.toFixed(laya?2:1),20,accent,720),n===1?180:0)
-            +(n>=2?link(298,347,y,70,azure,490)+timed(txt(411,y+7,amount,20,ink,700),n===2?580:0):'')
-            +(n===3?link(474,525,y,110,azure,490)
-              +timed(txt(633,y+7,amount+' ÷ '+total.toFixed(3),19,ink,660),610)
-              +link(733,778,y,940,azure,490)+probabilityCell(839,y,probs[i],i===0,1440,laya?0:1):'')
-            +line(`M15 ${y+41}H905`,rule,1);
-        }).join('')}
-        ${txt(460,341,caption,18,ink,650)}
+    function vocabularyNetwork(ready){
+      // All positions receive vocabulary scores. The decision uses only these three masks.
+      const layers=box(246,83,346,222)
+        +txt(326,106,'벡터 변환',16,ink,670)+txt(506,106,'어휘별 점수',16,ink,670)
+        +line('M258 176H580M258 240H580','#d5e3f2',1)
+        +scoringRows.map(y=>{
+          const a=nodeColumn(265,y,3),b=nodeColumn(327,y,4,13),c=nodeColumn(389,y,3);
+          const words=txt(432,y+5,'…',16,muted,650)+txt(577,y+5,'…',16,muted,650)
+            +['yes','no'].map((s,j)=>{
+              const x=476+57*j;
+              return box(x-24,y-13,48,26,ready?accent:slate)
+                +txt(x,y+5,s,16,ready?accent:ink,710)
+                +(ready?edge(x-24,y-13,48,26,4,50):'');
+            }).join('');
+          return feedVector(y,ready,330)
+            +neuralLinks(a,b,ready?null:325,530)+neuralLinks(b,c,ready?null:870,530,1)
+            +neurons(a,slate)+neurons(b,'#628dc9')+neurons(c)
+            +signal(`M396 ${y}H418`,ready?null:1360,260)
+            +(ready?words:timed(words,1540));
+        }).join('');
+      // Extracting the yes/no gap is a decision rule, outside the vocabulary decoder.
+      const gaps=txt(681,65,'점수 차이',17,slate,680)+scoringRows.map((y,i)=>{
+        const route=(x,side)=>`M${x} ${y+side*14}v${side*4}q0 ${side*6} 7 ${side*6}H599Q612 ${y+side*24} 612 ${y+side*11}V${y+side*8}H630`;
+        return signal(route(476,-1),ready?430:null,600)+signal(route(533,1),ready?430:null,600)
+          +box(631,y-19,100,38,ready?accent:slate)
+          +txt(681,y+5,'yes − no',16,ready?accent:muted,710)
+          +scoreEnd(y,i,ready,1110);
+      }).join('');
+      return vectorInputs('ultra')+headFrame('ultra',390,layers)+gaps;
+    }
+    function codeNetwork(ready){
+      const a=nodeColumn(297,208,6,27),codes=['A','B','C','D','…'];
+      const b=codes.map((_,i)=>[515,132+38*i]);
+      const input=box(10,116,192,182,slate)
+        +txt(106,157,'Answer: (',17,muted,630)+txt(106,198,vectorLabels.karpo[0],20,ink,720)
+        +infoStrip(58,240,3);
+      const readout=box(246,83,346,222)
+        +txt(358,106,'코드별 가중치',16,ink,670)+txt(534,106,'255개 코드',16,ink,670)
+        +feedVector(208,ready,475)
+        +neuralLinks(a,b,ready?null:510,850)+neurons(a,slate,7)
+        +b.map(([x,y],i)=>{
+          const color=ready&&i>=3?'#9babbf':accent;
+          return neurons([[x,y]],color,8)+txt(564,y+6,codes[i],18,color,735);
+        }).join('');
+      const selection=txt(681,65,'질문에 쓰인 코드',16,slate,680)
+        +scoringRows.map((y,i)=>{
+          const start=b[i][1];
+          return signal(`M581 ${start}C615 ${start} 620 ${y} 659 ${y}`,ready?120:null,680)
+            +box(660,y-18,42,36,ready?accent:slate)+txt(681,y+6,codes[i],17,ready?accent:muted,720)
+            +(ready?edge(660,y-18,42,36,6,680):'')
+            +line(`M703 ${y}H741`,ready?azure:rule)+scoreEnd(y,i,ready,990);
+        }).join('');
+      return input+headFrame('karpo',390,readout)+selection;
+    }
+    function probabilityView(id){
+      const ultra=id==='ultra';
+      const description=ultra?'시그모이드만 적용하면 세 값의 합이 1이 되지 않을 수 있습니다.':
+        '각 선택지의 점수가 높을수록 예측 확률도 높아집니다.';
+      const title=ultra?'빈칸별 판단을 하나의 확률 분포로 바꿉니다':'선택지별 점수를 예측 확률로 바꿉니다';
+      const convert=ultra?box(205,81,180,216,accent)+txt(295,126,'시그모이드',18,accent,740)
+        +line('M246 221H343M295 160V235','#a5bddf',1.2)
+        +line('M242 220C304 220 276 163 348 163',azure,2.8)
+        +pulse('M242 220C304 220 276 163 348 163',azure,400,700)
+        +txt(295,265,'0과 1 사이로 변환',16,ink,620)
+        +link(393,437,190,1100,azure,380)+box(446,81,174,216,accent)
+        +txt(533,144,'전체 합으로',18,ink,690)+txt(533,173,'각 값을 나눔',18,ink,690)
+        +timed(txt(533,242,'합계 100%',19,accent,740),1480):
+        box(234,81,351,216,accent)+txt(409,129,'소프트맥스',21,accent,750)
+        +laneY.map((_,i)=>{
+          const y=169+i*25;
+          return signal(`M275 ${y}H361Q372 ${y} 384 194H432Q447 ${y} 461 ${y}H545`,460,840);
+        }).join('')+txt(409,267,'세 점수를 함께 변환 · 합계 100%',17,ink,640);
+      const rows=laneY.map((y,i)=>{
+        const s=labelFor(i);
+        return box(11,y-23,139,46,slate)+txt(80,y+6,s+' 점수',18,ink,690)
+          +link(157,ultra?197:226,y,60,azure,385)
+          +link(ultra?628:593,668,y,ultra?1680:1290,azure,435)
+          +timed(box(676,y-23,110,46,accent)+txt(731,y+6,s+' 확률',17,accent,710),ultra?2090:1700,'head-cell');
+      }).join('');
+      return plot(title+' '+description+' 확률이 가장 높은 선택지를 고릅니다.',`<g class="vector-step">
+        ${txt(460,27,title,21,ink,740)}
+        ${txt(81,63,'선택지별 점수',16,slate,700)}
+        ${txt(731,63,'예측 확률',16,accent,700)}
+        ${rows}${convert}
+        ${line('M796 98h8v190h-8M804 193h14',slate,1.8)}
+        ${timed(icon('decision',863,157,36,accent)+txt(863,206,'확률이 가장',16,ink,690)
+          +txt(863,231,'높은 선택지',16,ink,690),ultra?2420:2060)}
+        ${txt(460,337,description,18,ink,630)}
       </g>`);
     }
-    function ultraFrame(n){
-      const values=ultraPairs,gaps=ultraGaps,strengths=ultraStrengths,p=modelNumbers.ultra.probs;
-      const caption=['각 빈칸에 yes와 no가 얼마나 잘 맞는지 두 점수를 읽습니다.',
-        'yes 점수에서 no 점수를 뺀 값이 클수록 정답일 가능성을 높게 봅니다.',
-        '각 차이를 0과 1 사이의 값으로 바꾼 뒤, 세 값의 합으로 나눕니다.'][n-1];
-      const cols=['빈칸 뒤의 선택지','yes','no','점수 차이','0~1로 변환','예측 확률'];
-      return plot(caption,`<g class="vector-step">
-        ${cols.map((s,i)=>txt([106,256,363,507,662,839][i],39,s,18,i===1||i===2?accent:muted,700)).join('')}
-        ${line('M15 63H905',ink,1.5)}
-        ${values.map(([yes,no],i)=>{
-          const y=104+i*81;
-          return txt(106,y+6,labelFor(i),18,ink,680)
-            +timed(numberTile(256,y,yes,'input',42)+numberTile(363,y,no,'option',42),n===1?140:0)
-            +(n>=2?txt(310,y+7,'−',21,muted,650)+link(400,453,y,70,azure,490)
-              +timed(txt(507,y+7,(gaps[i]>0?'+':'')+gaps[i],21,i===0?accent:ink,710),n===2?580:0):'')
-            +(n===3?link(547,598,y,110,azure,530)
-              +timed(txt(662,y+7,strengths[i].toFixed(3),19,ink,660),660)
-              +link(721,774,y,920,azure,550)+probabilityCell(839,y,p[i],i===0,1470):'')
-            +line(`M15 ${y+41}H905`,rule,1);
-        }).join('')}
-        ${txt(460,341,caption,18,ink,650)}</g>`);
+    const networks={kev:pointerNetwork,laya:sharedNetwork,ultra:vocabularyNetwork,karpo:codeNetwork};
+    function headDiagram(id,n){
+      if(n===3)return probabilityView(id);
+      const {titles,notes}=headSpecs[id];
+      const title=titles[n-1],note=notes[n-1],ready=n===2;
+      return plot([headLabel(id),title,note].join('. '),`<g class="vector-step">
+        ${txt(460,26,title,21,ink,750)}
+        ${txt(106,65,id==='karpo'?'문맥 처리 결과':'입력 벡터',17,muted,680)}
+        ${txt(853,65,'선택지별 점수',17,ready?accent:muted,710)}
+        ${networks[id](ready)}
+        ${txt(460,343,note,17,ink,630)}
+      </g>`);
     }
-
     function karpoBranches(){
       const title='같은 본문을 읽고 질문마다 답변 벡터 하나를 만듭니다.';
       const caption='두 벡터를 한 번에 채점한 뒤 각 질문에 쓰인 코드의 점수만 남깁니다.';
@@ -1927,64 +1999,112 @@
         ${txt(460,336,caption,18,ink,660)}
       </g>`);
     }
-    const softmaxNote='**소프트맥스** · 지수 함수로 각 점수를 양수로 바꾼 뒤 전체 합으로 나눕니다. 화면의 중간값은 소수 셋째 자리까지 반올림했습니다.';
     const modelPanels={
       kev:{
-        title:'Qwen 기반 의사결정 모델 Kev',
-        overview:'**포인터**는 입력으로 받은 선택지 가운데 어떤 답이 가장 잘 맞는지 비교하는 부분입니다.',
-        input:'**특수 토큰** · <|box_end|>는 각 팀 설명의 끝을 표시합니다. <|fim_suffix|>는 세 팀을 모두 읽은 뒤 공통 기준을 얻는 자리입니다.',
-        reading:'**문맥 벡터**는 한 위치에서 파악한 내용을 담은 숫자 묶음입니다. 처음 네 장면은 같은 입력의 서로 다른 위치를 차례로 보여 줍니다.',
-        role:'**벡터 변환** · 포인터는 각 벡터의 숫자 2,560개를 학습한 방식으로 조합해 256개로 줄입니다. 그림에서는 4개로 단순화했습니다.',
-        example:'**내적**은 같은 자리에 있는 두 수를 곱한 뒤 모두 더한 값입니다. 세 내적을 한 번에 계산하며, 화면에서는 한 쌍씩 확대합니다.'
+        title:'Qwen 기반 Decision 모델 Kev',
+        overview:'**벡터**는 모델이 읽은 정보를 담은 숫자 묶음입니다. **전체 입력 벡터**에는 본문과 질문, 모든 선택지의 설명이 들어 있습니다.',
+        input:'**<|box_end|>**는 각 선택지의 끝, **<|fim_suffix|>**는 전체 입력의 끝을 표시합니다.',
+        reading:'**선택지 순서**를 바꾸면 각 위치에서 볼 수 있는 내용도 달라집니다. Kev는 같은 질문에도 다른 답을 고를 수 있습니다.',
+        role:'**K와 Q**는 포인터가 학습한 두 선형층입니다. 연결선은 각 정보를 얼마나 반영할지 정하는 가중치를 나타냅니다.'
       },
       laya:{
-        title:'mmBERT 기반 의사결정 모델 Laya',
-        overview:'**mmBERT**는 여러 언어의 글을 앞뒤로 읽는 모델입니다. 채점층은 글에서 얻은 정보에 점수를 매기는 부분입니다.',
-        input:'**<mask>**는 각 팀의 정보를 꺼낼 자리입니다. <bos>는 시작을 알리고 <eos>는 질문, 선택지, 문의의 경계를 표시합니다.',
-        reading:'**문맥 벡터** · 질문 유형을 반영해 두 층을 더 거친 뒤 각 <mask>에서 벡터를 꺼냅니다. 선택지를 누르면 해당 위치를 볼 수 있습니다.',
-        role:'**다층 퍼셉트론(MLP)**은 각 문맥 벡터의 숫자 768개를 여러 단계로 조합해 점수 하나를 내는 채점층입니다.',
-        example:softmaxNote
+        title:'mmBERT 기반 Decision 모델 Laya',
+        overview:'**mmBERT**는 여러 언어의 글을 앞뒤로 읽는 모델입니다. Laya는 각 선택지 앞의 표시에서 문맥 정보를 꺼냅니다.',
+        input:'**<mask>**는 선택지 벡터를 얻는 위치입니다. <bos>는 시작, <eos>는 각 구간의 끝을 표시합니다.',
+        reading:'**어텐션**은 각 위치에서 다른 단어의 정보를 얼마나 반영할지 정합니다. 선의 굵기는 이해를 돕기 위한 예시입니다.',
+        role:'**MLP(다층 퍼셉트론)**는 여러 층으로 정보를 조합하는 신경망입니다. **가중합**은 각 값에 가중치를 곱해 더한 결과입니다.'
       },
       ultra:{
         title:'빈칸에 맞는 단어로 판단하는 UltraBERT-JEV',
-        overview:'**UltraBERT**는 앞뒤 문맥을 보고 빈칸에 들어갈 말을 예측하도록 학습한 모델입니다. 사용 버전은 380M sigmoid-norm입니다.',
-        input:'**<|mask|>**는 각 팀 설명 앞의 빈칸입니다. 응답 지시는 이해를 위해 한국어로 옮겼습니다.',
-        reading:'**빈칸** · 각 선택지 앞에 둔 <|mask|>입니다. 선택지를 누르면 그 빈칸에서 참고하는 내용을 볼 수 있습니다.',
-        role:'**어휘 출력층** · 각 위치의 벡터에 담긴 숫자 1,024개로 어휘 목록에 있는 49,152개 토큰의 점수를 구합니다. 오른쪽은 그중 두 단어의 점수입니다.',
-        example:'**yes와 no** · yes는 해당 선택지가 맞다는 뜻이고, no는 틀리다는 뜻입니다. 이 모델은 두 점수의 차이를 이용합니다.'
+        overview:'Laya는 선택지마다 점수 하나를 냅니다. **UltraBERT**는 빈칸에 들어갈 단어마다 점수를 냅니다. 여기서는 380M sigmoid-norm 버전을 사용합니다.',
+        input:'**<|mask|>**는 빈칸 벡터를 얻는 위치입니다. 실제 입력에서 A, B, C는 [1], [2], [3]입니다.',
+        reading:'**빈칸 벡터**는 각 선택지 앞의 <|mask|>에서 얻습니다. 어휘 출력층은 모든 위치의 벡터를 받습니다.',
+        role:'**MLM 헤드(어휘 출력층)**는 가려진 자리에 어울리는 토큰을 예측합니다. 각 위치에서 49,152개 토큰의 점수를 냅니다.'
       },
       karpo:{
-        title:'Gemma 4 기반 의사결정 모델 Karpo',
-        overview:'**코드**는 각 선택지를 구분하기 위해 붙인 A, B, C 같은 짧은 이름입니다.',
-        input:'**답변 자리** · 질문 목록을 먼저 보여 주고, 본문 뒤에서 각 질문에 선택지를 붙입니다. 대화 형식과 응답 지시는 생략했습니다.',
-        reading:'**두 종류의 층** · 처음 두 장면은 같은 B 위치에서 각 층이 직접 참고하는 내용을 보여 줍니다. 채점에는 답변 자리의 벡터만 씁니다.',
-        role:'**선형 출력층** · 답변 벡터의 숫자 5,376개에 코드마다 미리 학습한 가중치를 곱해 더합니다. 가중치는 각 숫자를 얼마나 반영할지 정합니다.',
-        example:softmaxNote
+        title:'Gemma 4 기반 Decision 모델 Karpo',
+        overview:'**답변 벡터**는 한 질문의 모든 선택지를 읽은 뒤 얻습니다. **코드**는 각 선택지를 구분하는 A, B, C 같은 기호입니다.',
+        input:'**답변 자리**는 모든 선택지 뒤에 붙은 여는 괄호입니다. Karpo는 이 위치에서 질문당 하나의 답변 벡터를 얻습니다.',
+        reading:'**Gemma 4**는 층에 따라 앞부분만 읽거나 앞뒤를 함께 읽습니다. 선택지 순서가 답에 미치는 영향은 별도로 검증해야 합니다.',
+        role:'**Linear Readout(선형 출력층)**은 답변 벡터 하나에 코드별 가중치를 적용해 255개 코드의 점수를 함께 구합니다.'
       }
     };
     function modelSlide([,base,,id]){
       const model=modelPanels[id];
       const tabs=[
         ['전체 구조',()=>modelOverview(id,base),model.overview],
-        ['입력 예제',()=>inputExample(id),model.input],
+        ['입력 형태',()=>inputFormat(id),model.input],
         ['문맥 처리 과정',()=>motionView(id+'Read'),model.reading],
-        [vectorRoles[id].head+'의 역할',()=>vectorIntro(id),model.role],
-        ['채점 예시',()=>motionView(id==='kev'?'pointer':id+'Scores'),model.example]
+        [overviewCopy[id].head+'의 역할',()=>motionView(id+'Head'),model.role]
       ];
       if(id==='karpo')tabs.push(['여러 질문 처리',karpoBranches,'**질문별 분리** · 각 질문은 공통 입력과 자신의 선택지만 참고할 수 있습니다. 다른 질문의 선택지로 이어지는 연결은 차단합니다.']);
       return {
-        section:'03 OPEN MODELS', title:model.title,
+        part:2, title:model.title, modelTabCount:tabs.length, sources:modelSources[id],
         overview:()=>modelOverview(id,base),
-      ...tabbed(id,tabs.map(t=>t[0]),i=>tabs[i][1]()),
+        ...tabbed(id,tabs.map(t=>t[0]),i=>tabs[i][1]()),
         note:()=>tabs[selectedTab[id]??0][2]
       };
     }
 
+    // Each comparison has its own workload and unit. The annual figure is explicitly a forecast.
+    const jevCases=[
+      {
+        title:'Brizz · AI 대화 기록 분류',
+        subtitle:'Jev가 대화를 읽고 요청이 해결됐는지, 다른 담당자에게 넘어갔는지 판단합니다.',
+        basis:'대화 분류 17,840건의 처리 비용',
+        previous:'Gemini',before:29.67,after:1.40,decimals:2,
+        outcome:'요청당 평균 응답 시간',value:'49초 → 3초',
+        source:['Brizz · 대화 분류 비용 비교','https://www.brizz.ai/blog/replacing-llm-classifier-with-jev']
+      },
+      {
+        title:'Jack & Jill · 채용 후보 1차 선별',
+        subtitle:'Jev로 채용 공고별 후보 6,000명의 적합도를 평가해 2,000명을 추립니다.',
+        basis:'채용 후보 1,000명당 1차 평가 비용',
+        previous:'Gemini 3.1 Flash Lite',before:.755,after:.092,decimals:3,
+        outcome:'향후 12개월 예상 절감액',value:'약 50만 달러',
+        note:'**예상 절감액**은 Jack & Jill이 채용 검색량 증가를 가정해 계산한 금액입니다.',
+        source:['TypeSafe · Jack & Jill 도입 사례','https://typesafe.ai/blog/jack-jill-jev-case-study']
+      }
+    ];
+    function caseChart({basis,previous,before,after,decimals,outcome,value}){
+      const price=cost=>'$'+cost.toFixed(decimals);
+      const savings=Math.round((1-after/before)*100)+'%';
+      const comparison=[[previous,before],['Jev',after]].map(([model,cost],i)=>{
+        const y=113+91*i,color=i?accent:slate;
+        return left(348,y,model,20,color,680)+right(889,y,price(cost),24,color,750)
+          +panelRect(348,y+16,541,18,'#e6edf5','none',3)
+          +timed(panelRect(348,y+16,541*cost/before,18,color,'none',3),100+370*i,'measure');
+      }).join('');
+      const label=`${basis}. ${previous} ${price(before)}, Jev ${price(after)}. 약 ${savings} 절감. ${outcome} ${value}.`;
+      return plot(label,`
+        ${line('M10 12H910',ink,2)}
+        ${line('M309 42V253',rule,1.2)}
+        ${txt(156,84,'Jev 도입 후',20,slate,650)}
+        ${timed(txt(156,180,savings,78,accent,790),590)}
+        ${txt(156,225,'비용 절감',25,ink,750)}
+        ${left(348,60,basis,22,ink,730)}
+        ${comparison}
+        ${panelRect(10,282,900,63,'#edf5ff','none',0)}
+        ${timed(right(428,322,outcome,20,ink,660)+line('M460 298V329','#b6ccea',1.4)
+          +left(492,323,value,25,accent,750),920)}
+      `);
+    }
+    function caseSlide(item){
+      return {part:3,title:item.title,subtitle:item.subtitle,
+        renderVisual:()=>caseChart(item),note:item.note,sources:[item.source]};
+    }
 
+    const pipelineDocs=['Hugging Face · 본체와 출력층','https://huggingface.co/learn/llm-course/en/chapter2/2'];
     const choiceDocs=['TypeSafe · Choice','https://docs.typesafe.ai/primitives/choice'];
     const typeBlog=['TypeSafe · Jev 출력 방식','https://typesafe.ai/blog/introducing-system-one-models-and-jev'];
     const kvDocs=['Hugging Face · KV 캐시','https://huggingface.co/docs/transformers/main/kv_cache'];
     const kevCard=['Kev 4B','https://huggingface.co/jaredpalmer/kev-4b'];
+    const modelCards={
+      kev:kevCard,
+      laya:['Laya','https://huggingface.co/convaiinnovations/laya-multilingual'],
+      ultra:['UltraBERT-JEV','https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm'],
+      karpo:['Karpo','https://huggingface.co/MachinePulseAI/karpo-decision-31B']
+    };
     const kevSource='https://github.com/jaredpalmer/kev/blob/293cfc6955b49602666c45cfba6f61c0d9379f9d/kev/model.py';
     const bankStudy=['Sulat · GPT-6.2 Sol','https://news.sulat.com/2026/12/17/typesafe-jev-launch/'];
     const layaSrc='https://github.com/NandhaKishorM/laya/blob/9b405a99f7b0de710d5bb27ff2621a7f86ef7db6/laya/';
@@ -1993,32 +2113,19 @@
     const ultraSrc='https://github.com/huggingface/transformers/blob/v5.20.2/src/transformers/models/ultrabert/modeling_ultrabert.py';
     const karpoSrc='https://github.com/machinepulse-ai/karpo-decision/blob/b43dd9cdea6c98399ef755b9a1ca32643d1ea1a3/src/karpo_decision/';
     const karpoHF='https://huggingface.co/MachinePulseAI/karpo-decision-31B/blob/1058445af377a288a9f0100adae06bd577ef9ce2/';
-    const slideSources={
-      2:[choiceDocs],
-      3:[['의사결정 모델 연구 28편 검토','https://arxiv.org/abs/2609.32160'],['TypeSafe · 업무 자동화','https://docs.typesafe.ai/concepts/how-to-build-with-system-one'],['TypeSafe · 예측 확률','https://docs.typesafe.ai/confidence']],
-      4:[choiceDocs,['TypeSafe · 모델','https://docs.typesafe.ai/models'],['EMNLP · LLM의 확신도','https://aclanthology.org/2023.emnlp-main.330/'],['TypeSafe AI · 로고','https://typesafe.ai/']],
-      5:[bankStudy],
-      6:[kvDocs,typeBlog,choiceDocs],
-      7:[['Qwen3-0.6B','https://huggingface.co/Qwen/Qwen3-0.6B'],['ONNX · Q4','https://huggingface.co/onnx-community/Qwen3-0.6B-ONNX'],kvDocs],
-      8:[choiceDocs,typeBlog],
-      9:[choiceDocs],
-      10:[['Qwen3.5 · 토큰 분리 예시','https://huggingface.co/Qwen/Qwen3.5-4B-Base/blob/main/tokenizer.json'],choiceDocs],
-      11:[typeBlog,['TypeSafe · 모델','https://docs.typesafe.ai/models']],
-      12:[kevCard,['Laya','https://huggingface.co/convaiinnovations/laya-multilingual'],['UltraBERT-JEV','https://huggingface.co/Athekunal/ultrabert-jev-380m-sigmoid-norm'],['Karpo','https://huggingface.co/MachinePulseAI/karpo-decision-31B']],
-      13:[kevCard,['입력 위치',kevSource+'#L87-L127'],['읽는 방향',kevSource+'#L364-L383'],['포인터',kevSource+'#L205-L223'],['확률 계산',kevSource+'#L397-L414']],
-      14:[['Laya',layaHF+'README.md#L209-L219'],['입력 구성',layaSrc+'common.py#L198-L266'],['입력 표시',layaHF+'tokenizer/tokenizer_config.json'],['읽는 방향과 채점',layaSrc+'common.py#L740-L816'],['확률 계산',layaSrc+'agent.py#L1451-L1495']],
-      15:[['UltraBERT-JEV',ultraHF+'README.md#L19-L22'],['입력과 점수',ultraHF+'README.md#L49-L68'],['입력 표시',ultraHF+'tokenizer_config.json'],['읽는 방향',ultraSrc+'#L379-L403'],['어휘 출력층',ultraSrc+'#L424-L490'],['벡터와 어휘 크기',ultraHF+'config.json#L14-L66'],['학습 설정',ultraHF+'training_config.yaml']],
-      16:[['Karpo 31B',karpoHF+'README.md#L127-L134'],['입력 형식',karpoSrc+'templates.py#L78-L107'],['답변 위치',karpoSrc+'blocks.py#L169-L232'],['문맥 처리',karpoSrc+'families/gemma/packed.py#L5-L24'],['벡터 추출',karpoSrc+'families/gemma/packed.py#L319-L351'],['벡터 크기',karpoHF+'config.json#L32'],['설정',karpoHF+'decision_config.json#L517-L524'],['코드별 점수',karpoSrc+'model/readout.py#L16-L40'],['확률 계산',karpoSrc+'decider.py#L123-L128']]
+    const modelSources={
+      kev:[kevCard,['입력 위치',kevSource+'#L87-L127'],['읽는 방향',kevSource+'#L364-L383'],['포인터',kevSource+'#L205-L223'],['확률 계산',kevSource+'#L397-L414'],['선택지 순서',kevCard[1]+'#limitations-and-trade-offs']],
+      laya:[['Laya',layaHF+'README.md#L209-L219'],['입력 구성',layaSrc+'common.py#L198-L266'],['입력 표시',layaHF+'tokenizer/tokenizer_config.json'],['읽는 방향과 채점',layaSrc+'common.py#L740-L816'],['확률 계산',layaSrc+'agent.py#L1451-L1495']],
+      ultra:[['UltraBERT-JEV',ultraHF+'README.md#L19-L22'],['입력과 점수',ultraHF+'README.md#L49-L68'],['입력 표시',ultraHF+'tokenizer_config.json'],['읽는 방향',ultraSrc+'#L379-L403'],['어휘 출력층',ultraSrc+'#L424-L490'],['벡터와 어휘 크기',ultraHF+'config.json#L14-L66'],['학습 설정',ultraHF+'training_config.yaml']],
+      karpo:[['Karpo 31B',karpoHF+'README.md#L127-L134'],['입력 형식',karpoSrc+'templates.py#L78-L107'],['답변 위치',karpoSrc+'blocks.py#L169-L232'],['문맥 처리',karpoSrc+'families/gemma/packed.py#L5-L24'],['벡터 추출',karpoSrc+'families/gemma/packed.py#L319-L351'],['벡터 크기',karpoHF+'config.json#L32'],['설정',karpoHF+'decision_config.json#L517-L524'],['코드별 점수',karpoSrc+'model/readout.py#L16-L40'],['확률 계산',karpoSrc+'decider.py#L123-L128']]
     };
-    function references(slide){
-      return '<div class="sources"><b>출처</b>'+slideSources[slide.number].map(([name,url])=>external(name,url)).join('')+'</div>';
+    function references({sources}){
+      return '<div class="sources"><b>출처</b>'+sources.map(([name,url])=>external(name,url)).join('')+'</div>';
     }
-
 
     // The slide, overview and presentation controls use the same title.
     const slides = [
       {
-        section: "COVER",
         titlePage: "표지",
         title: "Decision AI · 의사결정 특화 모델",
         renderVisual: () => `
@@ -2052,74 +2159,87 @@
           </div>`
       },
       {
-        section:'01 DECISION AI',
+        part:1,
         title:'Decision AI란?',
-        renderVisual:decisionExample
-      },
-      {
-        section:'01 DECISION AI',
-        title:'Decision 모델을 쓰는 이유',
-        renderVisual:decisionReasons,
-        note:'**반복 분류 기준** · 속도와 비용은 모델과 요금제에 따라 달라집니다.'
-      },
-      {
-        section:'02 JEV',
-        title:'TypeSafe의 의사결정 모델 Jev',
+        sources:[choiceDocs,['TypeSafe · 모델','https://docs.typesafe.ai/models'],['EMNLP · LLM의 확신도','https://aclanthology.org/2023.emnlp-main.330/'],['TypeSafe AI · 로고','https://typesafe.ai/']],
+        subtitle:'주어진 선택지 중 가장 적합한 답을 고르는 AI',
         brand:true,
-        ...tabbed('io',ioTabs,jevIO),
+        ...tabbed('io',ioTabs,jevIO,'<h2 class="panel-intro"><strong>Jev</strong>TypeSafe가 개발한 Decision 모델</h2>'),
         note:()=>['**Jev 1.14.0** · TypeSafe 공식 예시',
           '**요청** · state는 문의, instructions는 질문, criteria는 선택지와 설명입니다.',
           '**응답** · choice는 선택한 팀, probabilities는 팀별 예측 확률입니다.'][selectedTab.io||0]
       },
       {
-        section:'02 JEV',
-        title:'Jev와 GPT의 은행 문의 300건 분류 결과',
-        renderVisual:bankResults,
+        part:1,
+        title:'Decision 모델의 등장 배경',
+        sources:[['TypeSafe · Jev 개발 배경',typeBlog[1]],bankStudy],
+        motion:'bank',renderVisual:()=>motionView('bank'),overview:decisionBackground,
         note:'**Banking77** · 77개 유형 분류. 응답 시간은 중앙값, Jev 비용은 표준 요금 기준입니다. 반복 일치율은 100건을 다시 분류해 같은 답이 나온 비율입니다.'
       },
       {
-        section:'02 JEV',
+        part:1,
         title:'Jev는 왜 LLM보다 빨랐을까?',
-        subtitle:'Jev는 선택지를 동시에 평가해 토큰을 하나씩 생성하는 과정을 줄입니다.',
+        sources:[kvDocs,typeBlog,choiceDocs],
+        subtitle:'생성형 LLM은 토큰을 하나씩 생성하고, Jev는 선택지별 확률을 한 번에 출력합니다.',
         renderVisual:compareOutput,
         note:'**토큰**은 모델이 읽고 쓰는 글자나 단어의 조각입니다.'
       },
       {
-        section:'02 JEV',
+        part:1,
         title:'한 토큰씩 답변을 만드는 LLM',
+        sources:[['Qwen3-0.6B','https://huggingface.co/Qwen/Qwen3-0.6B'],['ONNX · Q4','https://huggingface.co/onnx-community/Qwen3-0.6B-ONNX'],kvDocs],
         motion:'llm',renderVisual:()=>motionView('llm'),
         note:'**실행 기록** · 8토큰과 종료 신호. ␣는 공백입니다.'
       },
       {
-        section:'02 JEV',
-        title:'선택지를 한 번에 평가하는 Jev',
+        part:1,
+        title:'선택지별 확률을 한 번에 출력하는 Jev',
+        sources:[choiceDocs,typeBlog],
         motion:'jev',renderVisual:()=>motionView('jev'),
-        note:'**TypeSafe 공식 응답 재현**'
+        note:'**TypeSafe 공식 응답 재현** · 예측 확률이 가장 높은 팀을 선택합니다.'
       },
       {
-        section:'02 JEV',
-        title:'Jev의 선택 기준',
-        motion:'decision',renderVisual:()=>motionView('decision')
+        part:2,
+        title:'선택지별 확률은 어떻게 계산될까?',
+        sources:[['Qwen3.5 · 토큰 분리 예시','https://huggingface.co/Qwen/Qwen3.5-4B-Base/blob/main/tokenizer.json'],choiceDocs],
+        motion:'principles',renderVisual:()=>motionView('principles')
       },
       {
-        section:'02 JEV',
-        title:'선택형 질문에서 Decision 모델의 역할',
-        motion:'principles',renderVisual:()=>motionView('principles'),
-        note:'**개념도** · 문장을 토큰으로 나누는 방식과 선택지를 평가하는 방식은 모델마다 다릅니다.'
+        part:2,
+        title:'생성형 LLM의 구조',
+        pipeline:true, replay:true,
+        renderVisual:()=>architectureView(false),
+        note:'**벡터**는 정보를 표현하는 숫자 묶음입니다. **LM Head**는 문맥을 바탕으로 다음에 올 토큰의 점수를 계산하는 출력층입니다.',
+        sources:[pipelineDocs,['Hugging Face · 토큰 생성','https://huggingface.co/docs/transformers/en/llm_tutorial']]
       },
       {
-        section:'03 OPEN MODELS',
-        title:'모델마다 선택지를 평가하는 방식은 어떻게 다를까?',
-        renderVisual:openModelBridge
+        part:2,
+        title:'Decision 모델의 구조',
+        pipeline:true, replay:true,
+        renderVisual:()=>architectureView(true),
+        note:'**구조 예시** · 실제 모델은 새 출력층을 학습하고, 필요에 따라 입력 형식과 본체도 조정합니다.',
+        sources:[pipelineDocs,kevCard,['Kev · 포인터 구현',kevSource+'#L244-L276']]
       },
       {
-        section:'03 OPEN MODELS',
-        title:'공개 의사결정 모델 4종의 선택 방식',
-        renderVisual:openModels,
-        note:'**기반 모델**이 본문과 질문, 선택지 설명을 읽습니다. 다음 네 장의 점수와 확률은 계산을 설명하기 위한 수치입니다.'
+        part:2,
+        title:'오픈소스 모델의 Decision Head',
+        subtitle:'Jev의 내부 구조는 비공개입니다. Kev와 Laya의 공개 코드를 통해 선택지를 채점하는 과정을 살펴봅니다.',
+        replay:true, renderVisual:openModels,
+        sources:openModelRows.map(([,,,id])=>modelCards[id]),
+        note:'**소프트맥스**는 선택지별 점수를 합계 100%의 예측 확률로 바꾸는 계산입니다.'
       },
-      ...openModelRows.map(modelSlide)
+      ...openModelRows.map(modelSlide),
+      ...jevCases.map(caseSlide)
     ];
+
+    const partTopics={
+      1:'Decision AI의 등장과 필요성',
+      2:'Decision 모델의 구조와 작동 원리',
+      3:'실제 적용 사례와 도입 효과'
+    };
+    const twoDigits=n=>String(n).padStart(2,'0');
+    const partLabel=s=>s.part?'PART '+twoDigits(s.part):'COVER';
+    const startsPart=idx=>slides[idx].part && slides[idx].part!==slides[idx-1]?.part;
 
     // Slide navigation
     let currentSlide = 0;
@@ -2128,21 +2248,18 @@
     const slideTotal = document.getElementById('slideTotal');
     const presentTools = document.getElementById('presentTools');
     const presentNumber = document.getElementById('presentNumber');
-    let bodyCount = 1;
-    for (const slide of slides) {
-      if (!slide.titlePage) slide.number = ++bodyCount;
-    }
-    const slideLabel = idx => slides[idx].titlePage || String(slides[idx].number).padStart(2, '0');
-    slideTotal.textContent = ' / ' + bodyCount;
-    document.getElementById('overviewTotal').textContent = bodyCount;
+    const slideLabel = idx => slides[idx].titlePage || twoDigits(idx+1);
+    slideTotal.textContent = ' / ' + slides.length;
+    document.getElementById('overviewTotal').textContent = slides.length;
     const sectionBadge = document.getElementById('sectionBadge');
     const progressBar = document.getElementById('progressBar');
     const dotNav = document.getElementById('dotNav');
     const overviewModal = document.getElementById('overviewModal');
     const overviewGrid = document.getElementById('overviewGrid');
     let pendingRender;
-    function renderSlideContent(idx, skipTransition = false) {
+    function renderSlideContent(idx, skipTransition = false, direction = 0) {
       const s = slides[idx];
+      if(direction&&s.modelTabCount)selectedTab[s.group]=direction<0?s.modelTabCount-1:0;
       stopClock();
       playing=false;
       clearTimeout(pendingRender);
@@ -2150,13 +2267,18 @@
       slideCounter.textContent = slideLabel(idx);
       slideTotal.hidden = Boolean(s.titlePage);
       presentNumber.textContent = slideLabel(idx) + (s.titlePage ? '' : slideTotal.textContent);
-      sectionBadge.textContent = s.section;
+      sectionBadge.textContent = partLabel(s);
       progressBar.style.width = `${idx / (slides.length - 1) * 100}%`;
       const injectHTML = () => {
         slideCard.classList.toggle('is-cover',Boolean(s.titlePage));
         slideCard.innerHTML = s.titlePage ? s.renderVisual() : `
-          <div class="slide-heading">
-            <div class="chapter-row">${escapeText(s.section)}<small>${slideLabel(idx)} / ${bodyCount}</small></div>
+          <div class="slide-heading${startsPart(idx)?' part-opener':''}">
+            <div class="chapter-row">
+              <span class="part-number">PART <b>${twoDigits(s.part)}</b></span>
+              <span class="part-topic">${escapeText(partTopics[s.part])}</span>
+              <small>${slideLabel(idx)} / ${slides.length}</small>
+            </div>
+            ${s.replay?'<button class="diagram-replay mini-control" type="button"></button>':''}
             <h1>${s.brand?`<img class="heading-brand" src="${graphics.tsLogo}" alt="TypeSafe AI">`:''}${escapeText(s.title)}</h1>
             ${s.subtitle?'<p>'+escapeText(s.subtitle)+'</p>':''}
           </div>
@@ -2169,8 +2291,9 @@
           ${s.note ? `<div class="term-note" aria-live="polite">${explainNote(s)}</div>` : ''}
           ${references(s)}
         `;
+        if(s.replay)setPlaybackIcon(slideCard.querySelector('.diagram-replay'),'replay');
         updateDots();
-        startVisibleMotion();
+        startVisibleMotion(direction<0);
 
         slideCard.classList.remove('slide-hidden');
       };
@@ -2181,7 +2304,7 @@
       slideCard.classList.add('slide-hidden');
       pendingRender = setTimeout(injectHTML, 85);
     }
-    function selectPanel(button) {
+    function selectPanel(button,fromEnd=false) {
       const {panel,index}=button.dataset;
       if(!panel||button.getAttribute('aria-pressed')==='true'||slideCard.classList.contains('slide-hidden'))return;
       const holder = slideCard.querySelector('.canvas-body');
@@ -2189,18 +2312,22 @@
       selectedTab[panel]=Number(index);
       holder.querySelector('[data-panel][aria-pressed=true]').setAttribute('aria-pressed','false');
       button.setAttribute('aria-pressed','true');
-      holder.querySelector('.panel-view').outerHTML=`<div class="panel-view">${slide.renderPanel(selectedTab[panel])}</div>`;
-      startVisibleMotion();
+      const view=holder.querySelector('.panel-view');
+      view.innerHTML=slide.renderPanel(selectedTab[panel]);
+      view.scrollTop=0;
+      startVisibleMotion(fromEnd);
       const note = slideCard.querySelector('.term-note');
       if (note) note.innerHTML = explainNote(slide);
-      if (!holder.querySelector('svg')) {
-        holder.classList.remove('zoomed');
-        const zoom = slideCard.querySelector('.zoom-figure');
-        zoom.setAttribute('aria-pressed','false');
-        zoom.textContent='도표 확대';
-      }
+      if (holder.classList.contains('zoomed')&&!holder.querySelector('svg:not(.control-icon)'))setDiagramZoom(false);
     }
-
+    function setDiagramZoom(active){
+      const holder=slideCard.querySelector('.canvas-body');
+      const button=slideCard.querySelector('.zoom-figure');
+      holder.classList.toggle('zoomed',active);
+      holder.scrollLeft=0;
+      button.setAttribute('aria-pressed',String(active));
+      button.textContent=active?'전체 보기':'도표 확대';
+    }
     slideCard.addEventListener('keydown',e=>{
       const point=e.target.closest('[data-point],[data-marker]');
       if(point&&(e.key==='Enter'||e.key===' ')){
@@ -2225,18 +2352,23 @@
       }
       const button = e.target.closest('button');
       if (!button) return;
-      if(button.dataset.move){moveMotion(button.dataset.move);return;}
-      if (button.classList.contains('zoom-figure')) {
-        const holder = slideCard.querySelector('.canvas-body');
-        const zoomed = holder.classList.toggle('zoomed');
-        holder.scrollLeft=0;
-        button.setAttribute('aria-pressed',String(zoomed));
-        button.textContent=zoomed ? '전체 보기' : '도표 확대';
+      if(button.classList.contains('diagram-replay')){
+        for(const anim of slideCard.querySelector('.plot').getAnimations({subtree:true})){
+          anim.currentTime=0;
+          anim.play();
+        }
+        return;
       }
+      const move=button.dataset.move;
+      if(move){
+        if(button.closest('.motion[data-stepped]')&&(move==='prev'||move==='next')){
+          navigateDeck(move==='next'?1:-1);
+        }else moveMotion(move);
+        return;
+      }
+      if(button.classList.contains('zoom-figure'))setDiagramZoom(button.getAttribute('aria-pressed')!=='true');
       else selectPanel(button);
     });
-
-
 
     function initDots() {
       slides.forEach((s, i) => {
@@ -2256,48 +2388,63 @@
       activeDot=next;
       activeDot.setAttribute('aria-current','true');
     }
+    const manualSteps=slide=>slide.modelTabCount||(slide.motion&&!scenes[slide.motion].delay);
     function navigateDeck(direction) {
-      const m=slideCard.querySelector('.motion[data-stepped]');
-      if(m&&!slideCard.classList.contains('slide-hidden')){
-        const target=step+direction;
-        if(target>=1&&target<=scenes[m.dataset.scene].total){
+      // Manual scenes precede the next tab or slide. Reverse in the same order.
+      const slide=slides[currentSlide];
+      if(manualSteps(slide)){
+        if(slideCard.classList.contains('slide-hidden'))return;
+        const m=slideCard.querySelector('.motion[data-stepped]');
+        if(m&&step+direction>=1&&step+direction<=scenes[m.dataset.scene].total){
           moveMotion(direction>0?'next':'prev');
           return;
         }
+        const tab=(selectedTab[slide.group]??0)+direction;
+        if(slide.modelTabCount&&tab>=0&&tab<slide.modelTabCount){
+          const target=slideCard.querySelector(`[data-panel][data-index="${tab}"]`);
+          selectPanel(target,direction<0);
+          return;
+        }
       }
-      goToSlide((currentSlide+direction+slides.length)%slides.length);
+      goToSlide((currentSlide+direction+slides.length)%slides.length,direction);
     }
     function nextSlide() { navigateDeck(1); }
     function prevSlide() { navigateDeck(-1); }
-    function goToSlide(idx) {
+    function goToSlide(idx,direction=0) {
       if (idx >= 0 && idx < slides.length) {
+        const sameLayout=slides[currentSlide].pipeline && slides[idx].pipeline;
         currentSlide = idx;
-        renderSlideContent(currentSlide);
+        renderSlideContent(idx,sameLayout,direction);
       }
     }
-    function updatePreview(slide,index) {
-      const preview=overviewGrid.children[index].querySelector('.preview');
+    function updatePreview(item) {
+      const slide=slides[item.dataset.slide];
+      const preview=item.querySelector('.preview');
       const key=String(slide.overview?0:selectedTab[slide.group]??0);
       if(preview.dataset.rendered===key)return;
       const scene=scenes[slide.motion];
       preview.innerHTML=slide.overview?slide.overview():scene?scene.draw(scene.total):slide.renderVisual(true);
       preview.dataset.rendered=key;
     }
+    const previews=window.IntersectionObserver && new IntersectionObserver(entries=>{
+      for(const entry of entries)if(entry.isIntersecting)updatePreview(entry.target);
+    },{root:overviewGrid,rootMargin:'80px 0px'});
     function populateOverview() {
       if(!overviewGrid.children.length){
         overviewGrid.innerHTML=slides.map((s,i)=>`
-          <button type="button" data-slide="${i}" aria-current="false">
+          <button type="button" data-slide="${i}" class="${startsPart(i)?'starts-part':''}" aria-current="false">
             <div>
               <div class="row thumb-meta font-mono-tech">
                 <span>${slideLabel(i)}</span>
-                <span>${s.section}</span>
+                <span>${partLabel(s)}</span>
               </div>
               <div class="thumb-title">${s.title}</div>
             </div>
             <div class="thumb" inert aria-hidden="true"><div class="preview"></div></div>
           </button>`).join('');
+        if(previews)for(const item of overviewGrid.children)previews.observe(item);
       }
-      slides.forEach(updatePreview);
+      if(!previews)for(const item of overviewGrid.children)updatePreview(item);
       overviewGrid.querySelector('[aria-current=true]')?.setAttribute('aria-current','false');
       overviewGrid.children[currentSlide].setAttribute('aria-current','true');
     }
@@ -2334,9 +2481,7 @@
     let hideToolsTimer;
     function sizePresentation() {
       if (!isPresenting()) return;
-      if (innerWidth > innerHeight && slideCard.querySelector('.canvas-body.zoomed')) {
-        slideCard.querySelector('.zoom-figure').click();
-      }
+      if(innerWidth>innerHeight && slideCard.querySelector('.canvas-body.zoomed'))setDiagramZoom(false);
       const scale = Math.min(root.clientWidth / 1280, innerHeight / 720);
       root.style.setProperty('--stage-scale',String(scale));
     }
@@ -2348,7 +2493,8 @@
       window.scrollTo(0,0);
     }
     function syncFullScreen() {
-      setPresentation(Boolean(nativeScreen()));
+      const active=Boolean(nativeScreen());
+      if(active!==isPresenting())setPresentation(active);
     }
     async function toggleFullScreen() {
       if (nativeScreen()) {
@@ -2413,7 +2559,7 @@
         goToSlide(e.key === 'Home' ? 0 : slides.length-1);
       } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === ' ') {
         e.preventDefault();
-        if(e.repeat&&slideCard.querySelector('.motion[data-stepped]'))return;
+        if(e.repeat&&manualSteps(slides[currentSlide]))return;
         navigateDeck(e.key==='ArrowLeft'?-1:1);
       }
     }
@@ -2431,10 +2577,8 @@
         else prevSlide();
       }
     }, { passive: true });
-    document.addEventListener('DOMContentLoaded', function () {
-      initDots();
-      renderSlideContent(0, true);
-    });
+    initDots();
+    renderSlideContent(0, true);
   </script>
 </body>
 </html>

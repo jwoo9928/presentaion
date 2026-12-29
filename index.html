@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Presentations — jwoo9928</title>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --canvas: #f7f7f4;
@@ -14,9 +14,7 @@
             --muted: #807d72;
             --primary: #f54e00;
             --secondary: #0f766e;
-            --accent: #b45309;
             --hairline: #e6e5e0;
-            --badge: #e6e5e0;
         }
         @media (prefers-color-scheme: dark) {
             :root {
@@ -27,9 +25,7 @@
                 --muted: #6b7280;
                 --primary: #f54e00;
                 --secondary: #10b981;
-                --accent: #f59e0b;
                 --hairline: #222530;
-                --badge: #222530;
             }
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -67,15 +63,6 @@
             margin-bottom: 44px;
             max-width: 640px;
         }
-        .section-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--muted);
-            margin-bottom: 16px;
-        }
         .list { display: flex; flex-direction: column; gap: 16px; }
         .ppt-card {
             display: block;
@@ -103,18 +90,6 @@
             font-weight: 700;
             color: var(--ink);
         }
-        .tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            padding: 3px 9px;
-            border-radius: 9999px;
-        }
-        .tag-rec { background: rgba(245,78,0,0.12); color: var(--primary); border: 1px solid rgba(245,78,0,0.3); }
-        .tag-alt { background: var(--badge); color: var(--muted); }
-        .ppt-desc { font-size: 14.5px; color: var(--body); line-height: 1.55; margin-bottom: 14px; }
         .ppt-meta {
             display: flex;
             align-items: center;
@@ -166,7 +141,7 @@
                     <span class="ppt-title">Decision AI · 의사결정 특화 모델</span>
                 </div>
                 <div class="ppt-meta">
-                    <span>총 16장 · 공개 모델 4종 비교 · 저장소 137개</span>
+                    <span>총 14장 · Decision 모델의 구조 · Jev 도입 사례 2건 · 저장소 137개</span>
                     <span>한국어</span>
                     <span class="open">열기 →</span>
                 </div>
